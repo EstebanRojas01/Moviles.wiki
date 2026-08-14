@@ -24,11 +24,22 @@
 | 6 | Have you used any app or resource to search for restaurants/cafés near you? How was that experience? | Benchmark existing tools and expectations |
 | 7 | If there were a single place to find all the food options near campus, what would you expect it to have? | Elicit ideal solution / feature wishlist |
   
-### Interview 2 — [Interviewer] — [Problem addressed]
- 
+### Interview 2 — Camilo Molina — Clothing waste in the fashion industry
+
 | # | Question | Purpose |
 |---|----------|---------|
-| 1 | TODO | TODO |
+| 1 | Tell me a bit about yourself, how often do you buy clothes, and what does your closet look like in terms of things you actually wear? | Get to know the interviewee and establish their relationship with clothing consumption |
+| 2 | What do you currently do with clothes you no longer wear? | Understand current behavior and disposal habits |
+| 3 | Walk me through the last time you got rid of clothes. What did you do, step by step? | Elicit a specific situation (critical incident, What–How–Why) |
+| 4 | Are there clothes sitting in your closet right now that you don't wear but haven't gotten rid of? Why are they still there? | Surface the "limbo pile" and the friction that keeps items stuck |
+| 5 | How do you decide whether a piece of clothing is good enough to donate versus throw away? | Understand decision criteria and perceived quality thresholds |
+| 6 | Have you ever donated clothes? How did you find out where to take them, and how did that go? | Understand discovery channels and pain points in the existing process |
+| 7 | What made it easy or hard? Tell me about anything that got in the way. | Identify concrete barriers (transport, schedules, distance, information) |
+| 8 | Do you know what happens to clothes after you donate them? How do you feel about that? | Explore trust, transparency, and motivation |
+| 9 | Have you tried selling or giving away clothes online (Marketplace, apps, WhatsApp groups)? How was that experience? | Benchmark existing alternatives and expectations |
+| 10 | If you wanted to donate clothes tomorrow, what's the first thing you would do? | Reveal the default mental model and where it breaks down |
+
+**Participation evidence:** TODO 
  
 
 ### Interview 3 — [Interviewer] — [Problem addressed]
