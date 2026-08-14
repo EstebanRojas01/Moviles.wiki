@@ -38,8 +38,6 @@
 | 8 | Do you know what happens to clothes after you donate them? How do you feel about that? | Explore trust, transparency, and motivation |
 | 9 | Have you tried selling or giving away clothes online (Marketplace, apps, WhatsApp groups)? How was that experience? | Benchmark existing alternatives and expectations |
 | 10 | If you wanted to donate clothes tomorrow, what's the first thing you would do? | Reveal the default mental model and where it breaks down |
-
-**Participation evidence:** TODO 
  
 
 ### Interview 3 — [Interviewer] — [Problem addressed]
@@ -75,7 +73,7 @@
 | Interview | Full audio | Transcript |
 |-----------|------------|------------|
 | Interview 1 | [Escuchar audio](https://github.com/user-attachments/assets/3f9b6183-0a8a-4b39-913f-f41b70d8d568) | Does not apply |
-| Interview 2 | TODO (link) | TODO (link) |
+| Interview 2 | https://drive.google.com/file/d/1XmO0-VB5iVhIAm2Imjoi34vFlL5uveWV/view?usp=sharing | https://docs.google.com/document/d/1EsOIAHubcI_9iSx7gIzhJMsHmopD1myoLwG54GYZwF0/edit?usp=sharing |
 | Interview 3 | TODO (link) | TODO (link) |
 | Interview 4 | TODO (link) | TODO (link) |
 | Interview 5 | TODO (link) | TODO (link) |
