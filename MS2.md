@@ -30,8 +30,33 @@
 | 1 | TODO | TODO |
  
 **Participation evidence:** TODO
+
+### Interview 3 — [Interviewer] — [Problem addressed]
  
-<!-- Repeat "Interview N" block for each team member -->
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | TODO | TODO |
+| 2 | TODO | TODO |
+ 
+**Participation evidence:** TODO (photo, screenshot, link)
+
+### Interview 4 — [Interviewer] — [Problem addressed]
+ 
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | TODO | TODO |
+| 2 | TODO | TODO |
+ 
+**Participation evidence:** TODO (photo, screenshot, link)
+
+### Interview 5 — [Interviewer] — [Problem addressed]
+ 
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | TODO | TODO |
+| 2 | TODO | TODO |
+ 
+**Participation evidence:** TODO (photo, screenshot, link)
  
 ---
  
@@ -43,6 +68,9 @@
 |-----------|------------|------------|
 | Interview 1 | TODO (link) | TODO (link) |
 | Interview 2 | TODO (link) | TODO (link) |
+| Interview 3 | TODO (link) | TODO (link) |
+| Interview 4 | TODO (link) | TODO (link) |
+| Interview 5 | TODO (link) | TODO (link) |
  
 ---
  
@@ -64,9 +92,37 @@
 | Situation | What | How | Why |
 |-----------|------|-----|-----|
 | 1 | TODO | TODO | TODO |
+| 2 | TODO | TODO | TODO |
+| 3 | TODO | TODO | TODO |
+| 4 | TODO | TODO | TODO |
+
+### Situations — Interview 3
  
-<!-- Repeat for each interview -->
+| Situation | What | How | Why |
+|-----------|------|-----|-----|
+| 1 | TODO | TODO | TODO |
+| 2 | TODO | TODO | TODO |
+| 3 | TODO | TODO | TODO |
+| 4 | TODO | TODO | TODO |
+
+### Situations — Interview 4
  
+| Situation | What | How | Why |
+|-----------|------|-----|-----|
+| 1 | TODO | TODO | TODO |
+| 2 | TODO | TODO | TODO |
+| 3 | TODO | TODO | TODO |
+| 4 | TODO | TODO | TODO |
+
+### Situations — Interview 5
+ 
+| Situation | What | How | Why |
+|-----------|------|-----|-----|
+| 1 | TODO | TODO | TODO |
+| 2 | TODO | TODO | TODO |
+| 3 | TODO | TODO | TODO |
+| 4 | TODO | TODO | TODO |
+  
 ---
  
 ## 5. Journey Maps (2 pts)
