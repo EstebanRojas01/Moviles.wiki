@@ -90,10 +90,10 @@
  
 | Situation | What | How | Why |
 |-----------|------|-----|-----|
-| 1 | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
+| 1. Discovering her current go-to spot | Tried a new arepa place near the SD building for the first time | A classmate invited her along during a break between classes | To share a break with a friend; ended up preferring it over her previous usual spot |
+| 2. Falling back on the known place | When she doesn't know what's available nearby, she just goes to her usual arepa spot | She doesn't actively search or explore other options | With no easy way to discover new places, sticking to what's known avoids the effort and uncertainty of exploring |
+| 3. Weighing whether to try somewhere new | Before trying a new place, she wants to know the food type, price, and distance | She informally weighs these factors in her head before deciding to walk over | To avoid wasting time and effort going somewhere that turns out not to be worth it |
+| 4. Relying only on word of mouth | Has never used an app or resource to search for restaurants/cafés near campus | She discovers places exclusively through recommendations from friends | No such app or resource exists within her awareness, so word of mouth is the only option available to her |
  
 ### Situations — Interview 2
  
