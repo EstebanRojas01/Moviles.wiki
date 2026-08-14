@@ -23,16 +23,13 @@
 | 5 | What information would you want before deciding where to go eat (price, type of food, distance, hours)? | Identify criteria/features desired in a solution |
 | 6 | Have you used any app or resource to search for restaurants/cafés near you? How was that experience? | Benchmark existing tools and expectations |
 | 7 | If there were a single place to find all the food options near campus, what would you expect it to have? | Elicit ideal solution / feature wishlist |
- 
-**Participation evidence:** TODO (photo, screenshot, link)
- 
+  
 ### Interview 2 — [Interviewer] — [Problem addressed]
  
 | # | Question | Purpose |
 |---|----------|---------|
 | 1 | TODO | TODO |
  
-**Participation evidence:** TODO
 
 ### Interview 3 — [Interviewer] — [Problem addressed]
  
@@ -41,7 +38,6 @@
 | 1 | TODO | TODO |
 | 2 | TODO | TODO |
  
-**Participation evidence:** TODO (photo, screenshot, link)
 
 ### Interview 4 — [Interviewer] — [Problem addressed]
  
@@ -50,7 +46,6 @@
 | 1 | TODO | TODO |
 | 2 | TODO | TODO |
  
-**Participation evidence:** TODO (photo, screenshot, link)
 
 ### Interview 5 — [Interviewer] — [Problem addressed]
  
@@ -59,7 +54,6 @@
 | 1 | TODO | TODO |
 | 2 | TODO | TODO |
  
-**Participation evidence:** TODO (photo, screenshot, link)
  
 ---
  
