@@ -94,13 +94,15 @@
 | 4. Relying only on word of mouth | Has never used an app or resource to search for restaurants/cafés near campus | She discovers places exclusively through recommendations from friends | No such app or resource exists within her awareness, so word of mouth is the only option available to her |
  
 ### Situations — Interview 2
- 
+
 | Situation | What | How | Why |
 |-----------|------|-----|-----|
-| 1 | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
+| 1. Accumulating until the basket fills | Puts clothes he no longer wears into a basket and waits until it's full before anything happens | No set date or goal; the timing is driven by volume, not by a decision | Donating one item at a time doesn't justify the trip, so he waits until the effort feels worthwhile |
+| 2. Delegating the drop-off to his father | His father takes the full basket to a church and handles the entire donation | He doesn't know which church it is or how the process works; he only contributes the clothes | His father already has the channel figured out, so asking costs far less than finding out himself |
+| 3. Keeping clothes "just in case" | Holds on to clothes he doesn't wear because he might want to wear them someday | Leaves them in the closet indefinitely, without revisiting the decision | Discarding means admitting the item no longer works for him; postponing costs nothing |
+| 4. Filtering what is worth donating | Sorts out which items are good enough to donate before they go into the basket | Applies his own criteria: not torn, not too faded, in generally good condition | He wants the donation to genuinely help; giving something unusable would feel like passing off trash |
+
+
 
 ### Situations — Interview 3
  
