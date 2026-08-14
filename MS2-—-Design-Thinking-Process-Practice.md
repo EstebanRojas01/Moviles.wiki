@@ -74,7 +74,7 @@
  
 | Interview | Full audio | Transcript |
 |-----------|------------|------------|
-| Interview 1 | TODO (link) | TODO (link) |
+| Interview 1 | [Escuchar audio](https://github.com/user-attachments/assets/3f9b6183-0a8a-4b39-913f-f41b70d8d568) | TODO (link) |
 | Interview 2 | TODO (link) | TODO (link) |
 | Interview 3 | TODO (link) | TODO (link) |
 | Interview 4 | TODO (link) | TODO (link) |
