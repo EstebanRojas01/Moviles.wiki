@@ -227,6 +227,17 @@ Students do not lack food options near campus; they lack a reliable and centrali
 | **Opportunities** | Surface available friends automatically when a gap appears, without requiring her to initiate | Show a real-time list of who is on campus and free right now, without needing to ask | Replace the waiting loop with a passive availability status others can see without replying | Eliminate the reply dependency — if she can see someone is free, no message is needed | Reduce the friction between "I have time" and "I'm actually with someone" | Let her see patterns over time: who she connects with, when, and how often |
 | **Evidence** | I4-Q7 — gaps are rare; when she has one she messages everyone she knows who shares it | I4-S4 — friends may have no phone or signal; coincidences are lost without visibility | I4-S1 — coordinates via WhatsApp or in person during shared classes | I4-Q5 — has skipped plans "muchas veces" because coordination felt like too much effort | I4-S2 — when no one responds she falls back to homework or readings | I4-S4 — missed connections recur because there is no passive way to signal availability |
  
+#### Evidence Key — Interview 4 (Laura Valentina Montero)
+| Code | Situation |
+|------|-----------|
+| **I4-S1** | Laura coordinates plans with friends through WhatsApp or by talking to them when they share a class |
+| **I4-S2** | When friends don't respond or aren't available, she falls back to doing homework or reading before the next class |
+| **I4-S3** | She would use the app immediately — her first reaction was "súper genial" because she would know who's free without having to wait for a reply |
+| **I4-S4** | Friends sometimes don't have their phone nearby, are busy, or have no signal — so potential meetups are lost even when both people happen to be free |
+| **I4-Q5** | She has skipped making plans "muchas veces" because the coordination effort felt too high relative to the benefit |
+| **I4-Q7** | Her schedule runs back to back, so free gaps are rare; when she does have a long one, she messages everyone she knows who shares it |
+| **I4-Q9** | She would distrust the app if availability status were outdated — the core value is knowing someone is free right now, not ten minutes ago |
+
 ---
 
 ## 6. Brainstorming Process (1 pt)
