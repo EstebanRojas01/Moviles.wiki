@@ -350,7 +350,7 @@ Although the prototype includes a consistent visual identity, it is considered a
 | **Prototype stage** | First low-fidelity prototype / blueprint |
 | **Design tool** | Google Stitch |
 | **Prototype link** | [View the UniEat prototype in Google Stitch](https://stitch.withgoogle.com/projects/12917237623612741830) |
-| **Video link** | [Watch the prototype presentation](INSERT-VIDEO-LINK-HERE) |
+| **Video link** | [Watch the prototype presentation](https://drive.google.com/file/d/1-qDrUuimXXW0DOLCnjUqbkCPdArqZaW2/view?usp=sharing) |
 | **Estimated video duration** | Approximately 5 minutes |
 
 ### How the Solution Emerged
@@ -429,4 +429,4 @@ The video presents:
 - The relationship between the features and the research findings.
 - Evidence of each team member's participation.
 
-[Watch the prototype presentation](INSERT-VIDEO-LINK-HERE)
+[Watch the prototype presentation](https://drive.google.com/file/d/1-qDrUuimXXW0DOLCnjUqbkCPdArqZaW2/view?usp=sharing)
