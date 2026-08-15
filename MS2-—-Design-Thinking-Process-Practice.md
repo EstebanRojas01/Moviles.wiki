@@ -230,8 +230,6 @@ Students do not lack food options near campus; they lack a reliable and centrali
 > **How might we help university students quickly discover, compare, and locate diverse food options near campus using trustworthy and centralized information?**
 
 **Brainstorming tool:** Padlet  
-**Date:** [INSERT DATE]  
-**Participants:** [INSERT TEAM MEMBERS]  
 **Padlet board:** [Open the brainstorming board](INSERT-PADLET-LINK-HERE)
 
 ### Procedure Followed
