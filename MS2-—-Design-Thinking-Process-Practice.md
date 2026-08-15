@@ -95,7 +95,7 @@
  
 ## 3. Interview Summary (2 pts)
  
-**Summary audio (podcast-style, max. 5 min):** TODO (link)
+**Summary audio (podcast-style, max. 5 min):** [Listen](https://github.com/user-attachments/assets/7fbc58d2-134a-4c96-8f0b-8126a9e1594d)
  
 | Interview | Full audio | Transcript |
 |-----------|------------|------------|
