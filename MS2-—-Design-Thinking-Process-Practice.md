@@ -229,9 +229,9 @@ Students do not lack food options near campus; they lack a reliable and centrali
  
 | Solution | Origin (situation / journey map / interview) |
 |----------|-------------------------------------------------|
-| 1 | TODO |
-| 2 | TODO |
-| 3 | TODO |
+| 1. "The friend who knows" podium — informal recognition (badge/meme) for whoever gives the most accurate recommendations, gamifying the trusted-friend role | Combined journey map: trust comes from social validation, not anonymous reviews; Situation 4 (Interview 1) — relies exclusively on word of mouth |
+| 2. "Craving" mailbox — students drop a note with what they're craving that day (e.g. "something sweet and cheap") and others respond with recommendations, like a food-themed pen-pal exchange | Situation 2 (Interview 1) — defaults to the known place when no info is available; Journey Map discovery stage — relies on asking friends |
+| 3. Weekly recommendations board — a physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Shared decision criteria across both interviews (price, food type, distance); Journey Map opportunity — centralize recommendations that already come from real people |
  
 ---
  
