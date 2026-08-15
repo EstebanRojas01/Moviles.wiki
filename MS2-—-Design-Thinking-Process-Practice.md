@@ -319,9 +319,103 @@ This direction addresses the complete journey identified in the research: discov
 
 ---
  
-## 7. Video — Low-Fidelity Prototype (1 pt)
- 
-**Video link:** TODO
- 
-**Solution presented:** TODO
- 
+## 7. First Solution — Low-Fidelity Prototype Video
+
+### Proposed Solution
+
+The first solution proposed by the team is **UniEat**, a centralized mobile experience designed to help university students discover, compare, choose, and locate food establishments near campus.
+
+The prototype responds to the main insight obtained from **Interviews 1 and 3** and **Journey Map 1**:
+
+> Students do not lack food options; they lack a reliable and centralized way to discover, compare, and locate them.
+
+Although the prototype includes a consistent visual identity, it is considered an initial blueprint because its information, navigation, and interactions are still illustrative and must be validated with users.
+
+### Prototype Information
+
+| Item | Description |
+|---|---|
+| **Solution name** | UniEat |
+| **Prototype stage** | First low-fidelity prototype / blueprint |
+| **Design tool** | Google Stitch |
+| **Prototype link** | [View the UniEat prototype in Google Stitch](https://stitch.withgoogle.com/projects/12917237623612741830) |
+| **Video link** | [Watch the prototype presentation](INSERT-VIDEO-LINK-HERE) |
+| **Estimated video duration** | Approximately 5 minutes |
+
+### How the Solution Emerged
+
+The solution was developed from the information collected during **Interviews 1 and 3**, the combined journey map, and the team's brainstorming process.
+
+The research showed that students:
+
+- Use fragmented sources to discover food establishments.
+- Depend heavily on recommendations from friends and classmates.
+- Consider price, distance, food type, available time, quality, and service speed.
+- May return to familiar establishments when information is incomplete.
+- Can experience difficulties locating unfamiliar or poorly identified places.
+
+Based on these findings, the team formulated the following design question:
+
+> **How might we help university students discover, compare, and locate nearby food options in a quick, trustworthy, and centralized way?**
+
+During the brainstorming process, each team member contributed ideas through a Padlet board. The ideas were reviewed and organized into themes such as food discovery, comparison, trusted recommendations, affordability, location, accessibility, and quick decision-making.
+
+The final concept combined ideas such as:
+
+- **Campus Food Explorer**
+- **Student Picks**
+- **Quick Match**
+- **Menu and Budget Board**
+- **Hidden Gems Spotlight**
+- **[Insert any additional selected Padlet idea]**
+
+These ideas were integrated into a single proposed solution: **UniEat**.
+
+### Main Prototype Features
+
+| Feature | Description | Research or Brainstorming Origin |
+|---|---|---|
+| **Centralized Food Map** | Displays nearby food establishments in one place and allows students to explore their locations. | Campus Food Explorer; fragmented discovery and location difficulties |
+| **Category and Price Filters** | Allows students to compare establishments according to food type and approximate price range. | Quick Match; price and food type identified in both interviews |
+| **Open Now Filter** | Explores how students could avoid considering unavailable establishments when they have limited time. | Design hypothesis derived from time constraints |
+| **Establishment Cards** | Present essential information such as specialty, walking time, approximate price, and location. | Menu and Budget Board; comparison and location stages |
+| **Student Recommendations** | Highlights food options suggested by members of the university community. | Student Picks; dependence on word-of-mouth recommendations |
+| **Verified Reviews** | Proposes ratings, photographs, and comments from verified students to strengthen trust. | Student Picks; verification remains a hypothesis to validate |
+| **Dietary Filters** | Includes vegan, gluten-free, halal, and lactose-free alternatives. | Accessibility and inclusion hypothesis to be tested |
+| **Deal of the Day** | Displays a featured meal, its approximate price, discount, and establishment information. | Menu and Budget Board and Hidden Gems Spotlight |
+| **Lunch Roulette** | Recommends an option based on a budget between COP 5,000 and COP 30,000 and an available time of 15, 30, or 45 minutes. | Quick Match; budget, time, distance, and indecision findings |
+
+### Proposed User Flow
+
+1. The student recognizes the need to find food.
+2. The student opens UniEat and explores nearby establishments.
+3. The student filters the results by category, price, availability, or dietary needs.
+4. The student compares information and recommendations.
+5. The student selects an establishment or uses the Lunch Roulette.
+6. UniEat displays the selected place, approximate price, and walking time.
+7. The student locates the establishment and can later share their experience.
+
+### Prototype Screens
+
+| Screen | Purpose |
+|---|---|
+| **Food Map** | Centralize nearby establishments and support location |
+| **Recommendations** | Present food options suggested by students |
+| **Deal of the Day** | Highlight affordable offers and local establishments |
+| **Student Reviews** | Provide community opinions, ratings, and photographs |
+| **Dietary Filters** | Narrow the results according to dietary requirements |
+| **Lunch Roulette** | Support quick decisions based on budget and available time |
+
+### Video Presentation
+
+The video presents:
+
+- The problem identified through the interviews.
+- The principal findings from Journey Map 1.
+- The team's brainstorming and selection process.
+- The proposed UniEat solution.
+- A walkthrough of the main prototype screens.
+- The relationship between the features and the research findings.
+- Evidence of each team member's participation.
+
+[Watch the prototype presentation](INSERT-VIDEO-LINK-HERE)
