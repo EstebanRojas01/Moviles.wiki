@@ -230,8 +230,6 @@ Students do not lack food options near campus; they lack a reliable and centrali
 > **How might we help university students quickly discover, compare, and locate diverse food options near campus using trustworthy and centralized information?**
 
 **Brainstorming tool:** Padlet  
-**Padlet board:** [Open the brainstorming board](INSERT-PADLET-LINK-HERE)
-
 ### Procedure Followed
 
 1. **Research review:** The team reviewed the main findings from **Interview 1**, **Interview 3**, and **Journey Map 1 — Discovering Food Options Near Campus**. Special attention was given to fragmented discovery channels, dependence on recommendations, missing comparison information, repeated use of familiar establishments, and difficulty locating hidden venues.
