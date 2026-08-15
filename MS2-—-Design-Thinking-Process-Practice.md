@@ -223,7 +223,7 @@ Students do not lack food options near campus; they lack a reliable and centrali
  
 ## 6. Brainstorming Process (1 pt)
  
-**Procedure followed:** TODO
+**Procedure followed:** The team used a shared [Padlet board](https://padlet.com/uniandes/brainstorming-ms2-ywj5q4looethskb6). Each member posted their ideas, the team discussed them together, and then voted to select the better solutions below.
  
 **Solutions generated:**
  
