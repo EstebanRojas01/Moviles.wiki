@@ -134,10 +134,10 @@
 
 | Situation | What | How | Why |
 |-----------|------|-----|-----|
-| 1 | Laura coordinates plans with friends primarily through WhatsApp, waiting for replies without knowing if anyone is available. | An app that shows real-time availability would eliminate that wait and make coordination immediate. | There is no way to know in real time if someone is free — the only option is to ask and wait. |
+| 1 | Laura coordinates plans with friends primarily through WhatsApp, waiting for replies without knowing if anyone is available. | An app that shows real-time availability would eliminate that wait and make coordination immediate. | There is no way to know in real time if someone is free, the only option is to ask and wait. |
 | 2 | She has frequently skipped making plans because the coordination effort felt too high. | Reducing coordination to a single glance at who is available would remove that friction entirely. | The process of texting, waiting, and confirming has an energy cost that sometimes outweighs the benefit of the plan itself. |
-| 3 | Sometimes her friends are free at the same time as her, but because they have no phone nearby or no signal, the coincidence is lost. | A passive availability status that doesn't require an active response — like marking "I'm free" — would solve that missed connection. | Communication depends on both parties being actively available on WhatsApp at the same moment. |
-| 4 | What would make her distrust the app is outdated information — someone appearing as free when they no longer are. | The app needs real-time availability updates, and possibly a "confirm you're still free" nudge to keep the data accurate. | If the app doesn't reflect real-time status accurately, it loses its core value completely. |
+| 3 | Sometimes her friends are free at the same time as her, but because they have no phone nearby or no signal, the coincidence is lost. | A passive availability status that doesn't require an active response, like marking "I'm free", would solve that missed connection. | Communication depends on both parties being actively available on WhatsApp at the same moment. |
+| 4 | What would make her distrust the app is outdated information, someone appearing as free when they no longer are. | The app needs real-time availability updates, and possibly a "confirm you're still free" nudge to keep the data accurate. | If the app doesn't reflect real-time status accurately, it loses its core value completely. |
 
 ### Situations — Interview 5
  
