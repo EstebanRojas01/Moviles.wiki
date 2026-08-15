@@ -309,4 +309,3 @@ This direction addresses the complete journey identified in the research: discov
  
 **Solution presented:** TODO
  
-**Evidence of each member's contribution:** TODO
