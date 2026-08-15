@@ -125,10 +125,10 @@
  
 | Situation | What | How | Why |
 |-----------|------|-----|-----|
-| 1 | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
+| 1. Choosing a place to eat after class | Looked for a simple place to eat near the university after finishing classes | Considered the location, price, food quality, and speed of service before choosing a familiar establishment | She wanted a convenient, tasty, and affordable option without traveling far or waiting too long |
+| 2. Discovering food options through friends | Learned about restaurants and food establishments available around the university | Asked her friends for recommendations and relied on places they had previously visited together | Recommendations from people she trusts reduce uncertainty and make her feel more confident about choosing a place |
+| 3. Struggling to locate a recommended establishment | Tried to find an establishment even though she already knew its name and had heard that the food was good | Searched around the area, but the establishment had no visible sign or recognizable facade and was somewhat hidden | Poor visibility and a lack of clear location information make promising establishments difficult to find |
+| 4. Evaluating unfamiliar food establishments | Considered whether an unfamiliar establishment was worth visiting | Checked Google reviews, TikTok videos and comments, recommendations from friends, and the appearance of the place's interior | Reviews, recommendations, approximate prices, and an attractive appearance help her determine whether a new place is trustworthy and fits her needs |
 
 ### Situations — Interview 4
 
