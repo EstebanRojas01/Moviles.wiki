@@ -79,8 +79,8 @@
  
 | Interview | Full audio | Transcript |
 |-----------|------------|------------|
-| Interview 1 | [Escuchar audio](https://github.com/user-attachments/assets/3f9b6183-0a8a-4b39-913f-f41b70d8d568) | Does not apply |
-| Interview 2 | https://drive.google.com/file/d/1XmO0-VB5iVhIAm2Imjoi34vFlL5uveWV/view?usp=sharing | https://docs.google.com/document/d/1EsOIAHubcI_9iSx7gIzhJMsHmopD1myoLwG54GYZwF0/edit?usp=sharing |
+| Interview 1 | [Listen](https://github.com/user-attachments/assets/3f9b6183-0a8a-4b39-913f-f41b70d8d568) | Does not apply |
+| Interview 2 | [Listen](https://drive.google.com/file/d/1XmO0-VB5iVhIAm2Imjoi34vFlL5uveWV/view?usp=sharing) | [Transcript](https://docs.google.com/document/d/1EsOIAHubcI_9iSx7gIzhJMsHmopD1myoLwG54GYZwF0/edit?usp=sharing) |
 | Interview 3 | TODO (link) | TODO (link) |
 | Interview 4 | TODO (link) | TODO (link) |
 | Interview 5 | TODO (link) | TODO (link) |
