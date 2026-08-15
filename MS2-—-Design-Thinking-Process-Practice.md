@@ -154,9 +154,66 @@
  
 > At least 2 journey maps, supported by the interview data.
  
-### Journey Map 1 — [User / Problem]
- 
-![Journey Map 1](TODO-image-link)
+### Journey Map 1 — Discovering Food Options Near Campus
+
+> **Research basis:** This composite journey synthesizes patterns from Interview 1 (Cristal) and Interview 3 (Allison). It does not imply that both participants followed every stage during every visit.
+>
+> **Emotion scale:** 1 = very negative, 3 = neutral, and 5 = very positive. These scores are analytical inferences based on the participants' behaviors and experiences, not direct self-ratings.
+
+**User:** A university student looking for a place to eat near campus.
+
+**Scenario:** The student becomes hungry during a break or after class and needs to discover, compare, locate, and select a nearby food establishment.
+
+**Goal:** Find a tasty, affordable, nearby option without spending too much time searching or risking a disappointing choice.
+
+#### Emotional Journey
+
+```mermaid
+journey
+    title Current Food Discovery Journey Near Campus
+    section Need arises
+      Need a meal after class or during a break: 3: Student
+    section Discover options
+      Ask friends and consult scattered sources: 4: Student
+    section Evaluate alternatives
+      Compare food type price distance and trust signals: 2: Student
+    section Choose or fall back
+      Try a recommendation or return to a familiar place: 3: Student
+    section Locate the venue
+      Walk and identify the storefront: 2: Student
+    section Experience and remember
+      Confirm quality affordability and service speed: 4: Student
+```
+
+#### Detailed Journey
+
+| Dimension | 1. Need Arises | 2. Discover Options | 3. Evaluate Alternatives | 4. Choose or Fall Back | 5. Locate the Venue | 6. Experience and Remember |
+|---|---|---|---|---|---|---|
+| **User goal** | Find a suitable place to eat during a break or after class | Become aware of the available food options near campus | Determine whether an unfamiliar establishment is worth visiting | Make a convenient decision with minimal risk | Reach and recognize the selected establishment without wasting time | Decide whether the establishment is worth visiting again |
+| **Actions and behaviors** | Looks for something nearby, affordable, and suitable for the available time | Asks friends or classmates, remembers familiar places, and follows recommendations; Allison also checks Google, TikTok, and the appearance of establishments | Compares food type, products, price, distance, quality, reviews, and service speed | Tries a new place when a trusted recommendation provides confidence; otherwise, returns to a familiar establishment | Walks toward the location and searches for a sign, entrance, facade, or other recognizable feature | Orders and evaluates the food, price, and speed of service; a positive experience can turn the establishment into a familiar option |
+| **Touchpoints** | Class schedule, campus location, break time | Friends, classmates, word of mouth, Google, TikTok, and physical exploration | Reviews, comments, recommendations, menus, prices, and location information | Previous experiences, remembered recommendations, and familiar establishments | Streets near campus, maps, storefronts, signs, logos, and facades | Food, service, establishment, personal memory, and recommendations |
+| **Needs and expectations** | Find something convenient without spending too much time or money | Receive trustworthy suggestions about nearby places | Know whether the establishment matches the student's budget, preferences, and available time | Feel confident enough to select an unfamiliar option | Know the exact location and how to recognize the entrance | Confirm that the establishment is tasty, affordable, and convenient |
+| **Pain points** | Limited time makes distance and service speed important | Information is fragmented and discovery depends heavily on recommendations or scattered platforms | Food type, price, distance, reviews, and other decision criteria are not available in one place | Missing information encourages students to repeatedly choose the same familiar establishments | Hidden locations, unclear directions, and barely visible signs or facades make some establishments difficult to find | Successful discoveries and recommendations remain dispersed instead of being preserved in one centralized resource |
+| **Emotion** | **3/5 — Focused** | **4/5 — Hopeful when a trusted recommendation is available** | **2/5 — Uncertain** | **3/5 — Relieved, but limited by familiarity** | **2/5 — Frustrated** | **4/5 — Satisfied when the choice is successful** |
+| **Opportunities** | Display options based on walking distance, available time, and price range | Create a centralized guide containing varied and trustworthy recommendations | Provide comparable cards with food type, menu, approximate prices, distance, reviews, service speed, and venue photos | Add filters that help students confidently consider unfamiliar establishments | Include exact map pins, walking directions, storefront photos, and recognizable landmarks | Allow students to save favorites, leave reviews, and share recommendations after visiting |
+| **Evidence** | **I1-Q5**, **I3-Q1**, **I3-Q2** | **I1-S1**, **I1-Q6**, **I3-S2**, **I3-S4** | **I1-S3**, **I3-S1**, **I3-S4**, **I3-Q9** | **I1-S2**, **I3-S1**, **I3-S2** | **I1-S3**, **I3-S3** | **I1-S1**, **I3-S1**, **I3-S2** |
+
+#### Evidence Key
+
+- **I1-S1:** Cristal discovered a new arepa establishment after a classmate invited her and later preferred it over her previous usual place.
+- **I1-S2:** When Cristal does not know which options are available, she returns to her familiar arepa establishment.
+- **I1-S3:** Cristal considers food type, products, price, and distance before trying somewhere new.
+- **I1-Q5:** Cristal considers distance to determine whether she has enough time to travel and wait.
+- **I1-Q6:** Cristal has never used an application or resource to search for nearby restaurants or cafés.
+- **I3-S1:** Allison considers location, price, food quality, and service speed when choosing where to eat.
+- **I3-S2:** Allison asks friends for recommendations and relies on establishments they have previously visited together.
+- **I3-S3:** Allison struggled to locate a recommended establishment because it was hidden and lacked a visible sign or recognizable facade.
+- **I3-S4:** Allison uses Google reviews, TikTok content, recommendations, and the appearance of the establishment when evaluating unfamiliar options.
+- **I3-Q9:** Allison suggested a visible list of recommended establishments containing approximate food prices.
+
+#### Main Insight
+
+Students do not lack food options near campus; they lack a reliable and centralized way to discover, compare, and locate them. Trusted recommendations encourage exploration, while incomplete information and difficult-to-find locations push students back toward familiar establishments.
  
 ### Journey Map 2 — [User / Problem]
  
