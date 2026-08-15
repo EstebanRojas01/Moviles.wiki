@@ -40,12 +40,19 @@
 | 10 | If you wanted to donate clothes tomorrow, what's the first thing you would do? | Reveal the default mental model and where it breaks down |
  
 
-### Interview 3 — [Interviewer] — [Problem addressed]
+### Interview 3 — Kevin Alvarez — No centralized guide to food options around campus
  
 | # | Question | Purpose |
 |---|----------|---------|
-| 1 | TODO | TODO |
-| 2 | TODO | TODO |
+| 1 | Can you tell me about the last time you looked for a place to eat or drink near the university? | Explore a recent and specific experience related to finding food options near campus |
+| 2 | What were you looking for on that occasion, and which factors were important to you? | Identify the participant's needs and main decision criteria |
+| 3 | How did you find out about the food and drink options available at that moment? | Understand the channels currently used to discover nearby establishments |
+| 4 | What information did you have before making your decision, and what information was difficult to find? | Identify information gaps that may make the decision process harder |
+| 5 | What made you choose that establishment instead of another option? | Understand the priorities and trade-offs involved in choosing a place |
+| 6 | Can you describe a situation in which it was difficult to find a place that matched your needs near the university? | Discover specific problems, frustrations, and barriers experienced by the participant |
+| 7 | How do you usually discover food or drink establishments that you have not visited before? | Understand current discovery habits and alternative methods used by the participant |
+| 8 | Which sources of information or recommendations do you trust when choosing a place, and why? | Explore the role of trust in recommendations, advertisements, and online information |
+| 9 | Based on your experiences, what could make finding and choosing a food establishment near the university easier? | Identify unmet needs and improvement opportunities without suggesting a specific solution |
  
 
 ### Interview 4 — [Interviewer] — [Problem addressed]
