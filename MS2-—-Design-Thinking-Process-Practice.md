@@ -73,12 +73,22 @@
 | 12 | What would give you confidence to use it, and what would make you distrust it? | Identify trust factors and deal-breakers |
 | 13 | What's the one thing that would make this app work or fail for you? | Identify the single most critical feature or risk |
 
-### Interview 5 — [Interviewer] — [Problem addressed]
- 
+### Interview 5 — Samuel Rozen — Uncertainty about parking availability at Uniandes
 | # | Question | Purpose |
-|---|----------|---------|
-| 1 | TODO | TODO |
-| 2 | TODO | TODO |
+|---|---|---|
+| 1 | How do you usually get to campus, and how often do you drive here in a normal week? | Establish context and confirm the person is a real user of the parking lot |
+| 2 | Walk me through what a typical arrival by car looks like, from the moment you leave home until you're in class. | Map the current journey and locate where friction appears |
+| 3 | Tell me about the last time you had trouble parking on campus. What happened? | Elicit a specific situation (critical incident, What–How–Why) |
+| 4 | How do you decide what time to leave home when you're driving? | Understand planning behavior and hidden buffer time |
+| 5 | Before arriving, do you have any idea whether the lot will be full? How do you form that expectation? | Identify the information gap and the mental models used to fill it |
+| 6 | What do you do when you get here and the line is long or the lot is full? | Understand current workarounds (street parking, private lots, leaving, waiting) |
+| 7 | Roughly how long have you waited in line, and how did that affect the rest of your day? | Quantify the cost of the problem in time and consequences |
+| 8 | Has this ever made you late to a class, exam, or meeting? Tell me about it. | Measure severity and validate that the pain is real, not hypothetical |
+| 9 | Do you ever ask someone, or check something, to find out how the lot looks before coming? | Benchmark existing informal channels (friends, WhatsApp groups, guards) |
+| 10 | Have you used any app or system for parking somewhere else (a mall, another campus, the city)? How was that experience? | Benchmark existing tools and set expectations for a solution |
+| 11 | If you could know something about the parking lot before leaving home, what would be most useful to you? | Identify desired information and criteria without proposing a solution |
+| 12 | If you could reserve a spot in advance, what would you expect in return, and what would worry you? | Explore willingness to adopt, trust factors, and perceived fairness |
+| 13 | Thinking back over this semester, what's the one thing that would most improve parking for you? | Surface the single highest-priority need in the user's own words |
  
  
 ---
@@ -93,7 +103,7 @@
 | Interview 2 | [Listen](https://drive.google.com/file/d/1XmO0-VB5iVhIAm2Imjoi34vFlL5uveWV/view?usp=sharing) | [Transcript](https://docs.google.com/document/d/1EsOIAHubcI_9iSx7gIzhJMsHmopD1myoLwG54GYZwF0/edit?usp=sharing) |
 | Interview 3 | Does not apply | [Transcript](https://docs.google.com/document/d/1zymZUzDpk6FoFQC2G8hgseqRQBPAwPZ6_LM3A8N2Icc/edit?usp=sharing) |
 | Interview 4 | [Listen](https://drive.google.com/file/d/1psZxWaEP_2cuayIeVaM7AvQru1TmNDsE/view?usp=drive_link)| [Transcript](https://docs.google.com/document/d/1rlff931rMzLadOzcw8t5TpHi67-_HGYB-ZMwm8mG07A/edit?usp=drive_link) |
-| Interview 5 | TODO (link) | TODO (link) |
+| Interview 5 | N/A | [Transcript](https://docs.google.com/document/d/1ihaWcsufeZ96bKj7R9SB9t15QGHGYU-eAC3yDe82LH8/edit?usp=sharing)|
  
 ---
  
@@ -139,14 +149,15 @@
 | 3 | Sometimes her friends are free at the same time as her, but because they have no phone nearby or no signal, the coincidence is lost. | A passive availability status that doesn't require an active response, like marking "I'm free", would solve that missed connection. | Communication depends on both parties being actively available on WhatsApp at the same moment. |
 | 4 | What would make her distrust the app is outdated information, someone appearing as free when they no longer are. | The app needs real-time availability updates, and possibly a "confirm you're still free" nudge to keep the data accurate. | If the app doesn't reflect real-time status accurately, it loses its core value completely. |
 
-### Situations — Interview 5
- 
+## Situations — Interview 5
+
 | Situation | What | How | Why |
-|-----------|------|-----|-----|
-| 1 | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO |
+|---|---|---|---|
+| 1. Padding the departure time as insurance | Leaves home half an hour earlier than the trip actually requires whenever he drives | Adds the buffer on top of a commute time he already has measured accurately, purely to absorb the unknown wait at the entrance | Traffic is predictable but the parking line is not, so the only way to protect himself from being late is to sacrifice time in advance, every single time |
+| 2. Guessing availability from personal superstition | Forms an expectation of how full the lot will be before arriving | Relies on patterns he has built up himself (Tuesdays and Wednesdays are worse, after 8:30 is difficult) with no data to confirm them | No real-time information about the lot exists, so an informal mental rule is the only substitute available to him |
+| 3. Abandoning the line and paying for private parking | Left the queue after fifteen minutes without advancing and parked in a paid lot on 19th street, arriving late to class anyway | Made the decision inside the line, with no visibility into how long the remaining wait would be | Once already in the queue, waiting and leaving are both bets; without knowing the remaining time he ends up paying money and still losing the class |
+| 4. Avoiding the car entirely on high-stakes days | Does not bring the car on exam days, commuting by TransMilenio even though it takes considerably longer | Removes the variable by choosing the slower option whose duration he can predict | A longer but certain trip is preferable to an uncertain one; the cost of the problem is not only the wait but the loss of the car as a usable option |
+
   
 ---
  
