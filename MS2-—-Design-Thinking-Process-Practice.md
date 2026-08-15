@@ -220,19 +220,87 @@ Students do not lack food options near campus; they lack a reliable and centrali
 ![Journey Map 2](TODO-image-link)
  
 ---
- 
+
 ## 6. Brainstorming Process (1 pt)
- 
-**Procedure followed:** The team used a shared [Padlet board](https://padlet.com/uniandes/brainstorming-ms2-ywj5q4looethskb6). Each member posted their ideas, the team discussed them together, and then voted to select the better solutions below.
- 
-**Solutions generated:**
- 
+
+**Problem addressed:** No centralized guide to food options around campus.
+
+**Guiding question:**
+
+> **How might we help university students quickly discover, compare, and locate diverse food options near campus using trustworthy and centralized information?**
+
+**Brainstorming tool:** Padlet  
+**Date:** [INSERT DATE]  
+**Participants:** [INSERT TEAM MEMBERS]  
+**Padlet board:** [Open the brainstorming board](INSERT-PADLET-LINK-HERE)
+
+### Procedure Followed
+
+1. **Research review:** The team reviewed the main findings from **Interview 1**, **Interview 3**, and **Journey Map 1 — Discovering Food Options Near Campus**. Special attention was given to fragmented discovery channels, dependence on recommendations, missing comparison information, repeated use of familiar establishments, and difficulty locating hidden venues.
+
+2. **Individual ideation:** Each team member independently posted at least three ideas in their assigned Padlet column. One idea was placed on each note, together with the contributor's name and the interview finding, situation, or journey-map stage that inspired it.
+
+3. **Divergent thinking:** During the initial ideation stage, ideas were added without criticism or feasibility discussions. Team members were encouraged to propose conventional, ambitious, digital, and non-digital alternatives.
+
+4. **Idea sharing:** Each member briefly explained their proposals so the rest of the team could understand their purpose. Evaluation was postponed until every contribution had been presented.
+
+5. **Affinity grouping:** Related ideas were organized into the following categories:
+
+   - Discovery and visibility
+   - Comparison and quick decision-making
+   - Trust and student recommendations
+   - Location and navigation
+   - Saving and sharing discoveries
+
+6. **Duplicate review:** Exact duplicates were combined, while ideas with meaningful differences were preserved or merged into stronger concepts.
+
+7. **Voting and prioritization:** Each member received three votes. Ideas were evaluated according to user desirability, alignment with the research, potential impact, feasibility, and suitability for a low-fidelity prototype.
+
+8. **Selection:** The highest-priority ideas were shortlisted. Compatible ideas were combined into a more complete solution concept rather than being treated as mutually exclusive alternatives.
+
+### Prioritization Criteria
+
+| Criterion | Guiding Question |
+|---|---|
+| **User desirability** | Does the idea respond to a need identified in the interviews? |
+| **Research alignment** | Does it address a pain point or opportunity from Journey Map 1? |
+| **Potential impact** | Could it significantly improve discovery, comparison, or navigation? |
+| **Feasibility** | Can the team represent and test it through a low-fidelity prototype? |
+| **Accessibility** | Could students with different budgets and needs benefit from it? |
+
+### Solutions Generated and Shortlisted
+
 | Solution | Origin (situation / journey map / interview) |
-|----------|-------------------------------------------------|
-| 1. "The friend who knows" podium — informal recognition (badge/meme) for whoever gives the most accurate recommendations, gamifying the trusted-friend role | Combined journey map: trust comes from social validation, not anonymous reviews; Situation 4 (Interview 1) — relies exclusively on word of mouth |
-| 2. "Craving" mailbox — students drop a note with what they're craving that day (e.g. "something sweet and cheap") and others respond with recommendations, like a food-themed pen-pal exchange | Situation 2 (Interview 1) — defaults to the known place when no info is available; Journey Map discovery stage — relies on asking friends |
-| 3. Weekly recommendations board — a physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Shared decision criteria across both interviews (price, food type, distance); Journey Map opportunity — centralize recommendations that already come from real people |
- 
+|----------|----------------------------------------------|
+| **1. "The friend who knows" podium — informal recognition (badge/meme) for whoever gives the most accurate recommendations, gamifying the trusted-friend role | Combined journey map: trust comes from social validation, not anonymous reviews; Situation 4 (Interview 1) — relies exclusively on word of mouth |
+| **2. "Craving" mailbox — students drop a note with what they're craving that day (e.g. "something sweet and cheap") and others respond with recommendations, like a food-themed pen-pal exchange | Situation 2 (Interview 1) — defaults to the known place when no info is available; Journey Map discovery stage — relies on asking friends |
+| **3. Weekly recommendations board — a physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Shared decision criteria across both interviews (price, food type, distance); Journey Map opportunity — centralize recommendations that already come from real people |
+| **4. Campus Food Explorer:** A centralized guide with list and map views, exact location pins, walking directions, storefront photographs, food categories, approximate prices, and distance from campus. | **Interview 1, Situations 2 and 3:** students return to familiar places and need information about food type, price, and distance. **Interview 3, Situation 3:** Allison struggled to locate a hidden establishment. **Journey Map 1:** Discover Options, Evaluate Alternatives, and Locate the Venue. |
+| **5. Quick Match:** A recommendation tool that suggests establishments according to the student's budget, preferred food type, available time, maximum walking distance, and desired service speed. | **Interview 1, Situation 3:** Cristal considers food type, price, distance, and available time. **Interview 3, Situation 1:** Allison considers location, price, quality, and service speed. **Journey Map 1:** Need Arises and Evaluate Alternatives. |
+| **6. Student Picks:** A community section where students can leave short reviews, ratings, photographs, recommendations, and practical information about nearby establishments. | **Interview 1, Situation 1:** Cristal discovered a new place through a classmate. **Interview 3, Situations 2 and 4:** Allison trusts friends, Google reviews, TikTok content, and other users' comments. **Journey Map 1:** Discover Options and Experience and Remember. |
+
+
+### Selected Direction
+
+The team combined the strongest elements of the shortlisted ideas into a **centralized campus food guide**. The proposed concept would allow students to:
+
+- Discover establishments through a list or interactive map.
+- Compare food type, approximate prices, distance, and service speed.
+- View exact locations, storefront photographs, and walking directions.
+- Filter options according to their budget, preferences, and available time.
+- Consult recommendations and reviews from other students.
+- Save and share useful establishments.
+
+This direction addresses the complete journey identified in the research: discovering available options, comparing alternatives, making a confident decision, locating the establishment, and remembering or recommending a successful experience.
+
+### Evidence of the Activity
+
+[View the complete Padlet board](INSERT-PADLET-LINK-HERE)
+
+![Padlet brainstorming board](INSERT-GITHUB-IMAGE-LINK-HERE)
+
+> Each Padlet contribution includes the team member's name, allowing individual participation and the evolution from initial ideas to the selected concept to remain visible.
+
 ---
  
 ## 7. Video — Low-Fidelity Prototype (1 pt)
