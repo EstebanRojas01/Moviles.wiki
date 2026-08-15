@@ -295,7 +295,7 @@ This direction addresses the complete journey identified in the research: discov
 
 ### Evidence of the Activity
 
-[View the complete Padlet board](INSERT-PADLET-LINK-HERE)
+[View the complete Padlet board](https://padlet.com/uniandes/brainstorming-ms2-ywj5q4looethskb6)
 
 ![Padlet brainstorming board](INSERT-GITHUB-IMAGE-LINK-HERE)
 
