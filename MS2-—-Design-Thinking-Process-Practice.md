@@ -215,9 +215,17 @@ journey
 
 Students do not lack food options near campus; they lack a reliable and centralized way to discover, compare, and locate them. Trusted recommendations encourage exploration, while incomplete information and difficult-to-find locations push students back toward familiar establishments.
  
-### Journey Map 2 — [User / Problem]
- 
-![Journey Map 2](TODO-image-link)
+### Journey Map 2 — Free Time Matching at U
+
+| Dimension | 1. Free Time Opens Up | 2. Wonder Who's Available | 3. Reach Out | 4. Wait for a Response | 5. Meet Up or Fall Back | 6. Reflect on the Experience |
+|---|---|---|---|---|---|---|
+| **User goal** | Recognize that a gap exists and decide whether to use it socially | Identify which friends might be free at the same time on campus | Confirm availability and agree on a meeting point | Get a reply fast enough so the window doesn't close | Either connect with a friend or pivot to a productive solo activity | Make sense of whether campus social time is working for her |
+| **Actions** | Finishes a class and notices she has an unscheduled block; mentally runs through who might be around | Thinks about friends who share the same gap or whose schedule she knows; checks WhatsApp | Sends messages to several friends at once; waits to see who responds first | Checks her phone repeatedly; if no one replies in time, opens her laptop and starts working | Meets the friend on campus if someone responds; otherwise reads or does homework alone | Recalls missed connections and coincidences that could have happened but didn't |
+| **Touchpoints** | Class schedule, physical campus, personal routine | Memory of friends' schedules, shared classes, WhatsApp last-seen | WhatsApp messages, phone notifications | Phone, campus Wi-Fi, notifications | Campus common areas, cafeteria, library; or laptop and course materials | Personal memory, next class, social patterns over the week |
+| **Emotion** | 😐 3/5 — Hopeful | 😕 2/5 — Uncertain | 🙂 3/5 — Trying | 😤 2/5 — Frustrated | 😊 4/5 — Satisfied if she meets someone / 😌 3/5 — Resigned if alone | 🤔 3/5 — Neutral, but aware of what was missed |
+| **Pain points** | Gaps between classes are rare because her schedule runs back to back | There is no way to know who is free right now without asking each person individually | Sending messages to multiple people and waiting for replies has an energy cost that sometimes outweighs the benefit | Friends might have no phone nearby, no signal, or simply be occupied — the coincidence is lost | Has skipped making plans many times because the coordination effort felt too high | Good coincidences that could have become plans were never visible in the first place |
+| **Opportunities** | Surface available friends automatically when a gap appears, without requiring her to initiate | Show a real-time list of who is on campus and free right now, without needing to ask | Replace the waiting loop with a passive availability status others can see without replying | Eliminate the reply dependency — if she can see someone is free, no message is needed | Reduce the friction between "I have time" and "I'm actually with someone" | Let her see patterns over time: who she connects with, when, and how often |
+| **Evidence** | I4-Q7 — gaps are rare; when she has one she messages everyone she knows who shares it | I4-S4 — friends may have no phone or signal; coincidences are lost without visibility | I4-S1 — coordinates via WhatsApp or in person during shared classes | I4-Q5 — has skipped plans "muchas veces" because coordination felt like too much effort | I4-S2 — when no one responds she falls back to homework or readings | I4-S4 — missed connections recur because there is no passive way to signal availability |
  
 ---
 
