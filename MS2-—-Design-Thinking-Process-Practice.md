@@ -294,9 +294,7 @@ This direction addresses the complete journey identified in the research: discov
 
 ### Evidence of the Activity
 
-[View the complete Padlet board](https://padlet.com/uniandes/brainstorming-ms2-ywj5q4looethskb6)
-
-![Padlet brainstorming board](INSERT-GITHUB-IMAGE-LINK-HERE)
+[Padlet brainstorming board](https://padlet.com/uniandes/brainstorming-ms2-ywj5q4looethskb6)
 
 > Each Padlet contribution includes the team member's name, allowing individual participation and the evolution from initial ideas to the selected concept to remain visible.
 
