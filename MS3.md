@@ -350,9 +350,9 @@ replace the completed visual template.
 
 <img width="1600" height="1750" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/f15f05e4-b4d6-4d13-a6f8-84e18034dac3" />
 
-**Description:** [Two or three sentences describing the persona.]
+**Description:** Alex is a research-based composite persona representing an undergraduate student who searches for food near campus during short breaks. Alex wants to explore new establishments but needs trustworthy information about price, food type, walking time, service speed, and the exact entrance. When this information is incomplete, Alex usually returns to a familiar option.
 
-**Evidence base:** [Interviews, empathy maps or journey maps used.]
+**Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 3 — The Between-Classes Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
 
 ### Persona 2 — [Name or archetype]
 
