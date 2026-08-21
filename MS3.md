@@ -290,7 +290,7 @@ replace the completed visual template.
 
 **Prospective user:** [Brief identification]
 
-![Empathy Map 1](IMAGE_URL)
+![Empathy Map 1](<img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/294630c5-e6a8-46b0-8448-4fd914cf7a59" />)
 
 #### Interpretation
 
