@@ -348,7 +348,7 @@ replace the completed visual template.
 
 ### Persona 1 — Alex, The Between-Classes Explorer
 
-<img width="1600" height="1750" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/f15f05e4-b4d6-4d13-a6f8-84e18034dac3" />
+<img width="1600" height="1705" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/d913605b-d634-4867-84e8-1e7ac3688445" />
 
 **Description:** Alex is a research-based composite persona representing an undergraduate student who searches for food near campus during short breaks. Alex wants to explore new establishments but needs trustworthy information about price, food type, walking time, service speed, and the exact entrance. When this information is incomplete, Alex usually returns to a familiar option.
 
