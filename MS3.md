@@ -129,10 +129,6 @@ for the semester. Clearly identify a selection technique taught in class.
 
 ### 2.4 Evaluation and Decision Results
 
-<!--
-Adapt or replace this table if the selected class technique produced a
-different artifact, such as voting, grouping, or another evaluation method.
--->
 
 | Candidate solution | Criterion 1 | Criterion 2 | Criterion 3 | Criterion 4 | Total or votes | Result |
 |---|---:|---:|---:|---:|---:|---|
@@ -176,54 +172,88 @@ template. The Markdown tables below are a readable transcription; they do not
 replace the completed visual template.
 -->
 
-### Empathy Map 1 — <!-- Prospective user/profile -->
+### Empathy Map 1 — [Prospective user/profile]
+
+**Prospective user:** [Brief identification]
+
+![Empathy Map 1](IMAGE_URL)
 
 #### Interpretation
 
-- **Main insight:** <!-- Insight derived from this map. -->
-- **Connection to the selected problem:** <!-- Explain the relationship. -->
+- **Main insight:** [Your analysis]
+- **Connection to the selected problem:** [Your explanation]
 
-### Empathy Map 2 — <!-- Prospective user/profile -->
+### Empathy Map 2 — [Prospective user/profile]
 
-#### Interpretation
+**Prospective user:** [Brief identification]
 
-- **Main insight:** <!-- Insight derived from this map. -->
-- **Connection to the selected problem:** <!-- Explain the relationship. -->
-
-### Empathy Map 3 — <!-- Prospective user/profile -->
+![Empathy Map 2](IMAGE_URL)
 
 #### Interpretation
 
-- **Main insight:** <!-- Insight derived from this map. -->
-- **Connection to the selected problem:** <!-- Explain the relationship. -->
+- **Main insight:** [Your analysis]
+- **Connection to the selected problem:** [Your explanation]
 
-### Empathy Map 4 — <!-- Prospective user/profile -->
+### Empathy Map 3 — [Prospective user/profile]
 
-#### Interpretation
+**Prospective user:** [Brief identification]
 
-- **Main insight:** <!-- Insight derived from this map. -->
-- **Connection to the selected problem:** <!-- Explain the relationship. -->
-
-### Empathy Map 5 — <!-- Prospective user/profile -->
+![Empathy Map 3](IMAGE_URL)
 
 #### Interpretation
 
-- **Main insight:** <!-- Insight derived from this map. -->
-- **Connection to the selected problem:** <!-- Explain the relationship. -->
+- **Main insight:** [Your analysis]
+- **Connection to the selected problem:** [Your explanation]
+
+### Empathy Map 4 — [Prospective user/profile]
+
+**Prospective user:** [Brief identification]
+
+![Empathy Map 4](IMAGE_URL)
+
+#### Interpretation
+
+- **Main insight:** [Your analysis]
+- **Connection to the selected problem:** [Your explanation]
+
+### Empathy Map 5 — [Prospective user/profile]
+
+**Prospective user:** [Brief identification]
+
+![Empathy Map 5](IMAGE_URL)
+
+#### Interpretation
+
+- **Main insight:** [Your analysis]
+- **Connection to the selected problem:** [Your explanation]
 
 ---
 
 ## 4. Personas (3 pts)
 
-<!--
-Required minimum:
-- Team of 6: 3 personas
+### Persona 1 — [Name or archetype]
 
-### Persona 1 — <!-- Persona name/archetype -->
+![Persona 1](IMAGE_URL)
 
-### Persona 2 — <!-- Persona name/archetype -->
+**Description:** [Two or three sentences describing the persona.]
 
-### Persona 3 — <!-- Persona name/archetype -->
+**Evidence base:** [Interviews, empathy maps or journey maps used.]
+
+### Persona 2 — [Name or archetype]
+
+![Persona 2](IMAGE_URL)
+
+**Description:** [Two or three sentences describing the persona.]
+
+**Evidence base:** [Interviews, empathy maps or journey maps used.]
+
+### Persona 3 — [Name or archetype]
+
+![Persona 3](IMAGE_URL)
+
+**Description:** [Two or three sentences describing the persona.]
+
+**Evidence base:** [Interviews, empathy maps or journey maps used.]
 
 ## 5. Solution Description (3 pts)
 
