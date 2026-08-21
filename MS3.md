@@ -288,13 +288,13 @@ replace the completed visual template.
 
 ### Empathy Map 1 — [Prospective user/profile]
 
-**Prospective user:** [Alex, the Between-Classes Explorer]
+**Prospective user:** [The Between-Classes Explorer]
 
 <img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/4126c761-7f31-4ca4-9171-f52cd0b7747e" />
 
 #### Interpretation
 
-- **Main insight:** For Alex, the real budget includes both **money and minutes**. Discovering that an establishment exists is not enough; the available information must also help the student compare it with other options and reach the correct entrance before the break ends.
+- **Main insight:** For the user, the real budget includes both **money and minutes**. Discovering that an establishment exists is not enough; the available information must also help the student compare it with other options and reach the correct entrance before the break ends.
 - **Connection to the selected problem:** The map directly reflects the lack of a reliable and centralized guide to food options around campus. Relevant information is currently scattered across friends, Google, TikTok, reviews, and physical exploration.
 
 
