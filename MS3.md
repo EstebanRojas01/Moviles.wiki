@@ -1,99 +1,213 @@
 ## 1. Brainstorming Process (1 pt)
 
 <!--
-Describe the newly performed brainstorming process, its procedure, every
-solution generated, and how smart features could be incorporated. Connect the
-ideas explicitly to the interviews, situations, and journey maps from MS2.
+WORKING DRAFT
+
+This section must describe a NEW MS3 brainstorming activity. Before the final
+submission:
+
+1. Perform the session described below.
+2. Keep only the ideas actually discussed or produced by the team.
+3. Replace every [TO COMPLETE] field.
+4. Upload the screenshots directly to GitHub.
+5. Remove this comment.
 -->
 
 ### 1.1 Research Basis and Problem Framing
 
-**Problem context:**  
-<!-- Briefly introduce the context that guided the new brainstorming activity. -->
+**Problem context:**
+
+The MS2 research revealed a discovery and decision gap rather than a lack of food businesses near campus. Students often hear about establishments through friends, Google reviews, TikTok, or physical exploration, but they lack a campus-specific resource that allows them to discover and compare the available alternatives in one place.
+
+The interviews also showed that choosing a new establishment requires information about food type, approximate price, proximity, available time, food quality, and expected service speed. When this information is missing, students may return to familiar establishments. Even after receiving a recommendation, a place can remain difficult to find when its entrance, sign, logo, or facade is not clearly visible.
 
 **Previously delivered evidence:**
 
-- **Interview(s):** <!-- Add interview numbers and links/anchors. -->
-- **Situation(s):** <!-- Add situation codes and links/anchors. -->
-- **Journey map(s):** <!-- Add journey map names and links/anchors. -->
+- [Interview 1 — Food options around campus](https://github.com/EstebanRojas01/Moviles/wiki/MS2#interview-1--juan-esteban-rojas-casta%C3%B1eda--no-centralized-guide-to-food-options-around-campus)
+- [Situations — Interview 1](https://github.com/EstebanRojas01/Moviles/wiki/MS2#situations--interview-1)
+- [Interview 3 — Food options around campus](https://github.com/EstebanRojas01/Moviles/wiki/MS2#interview-3--kevin-alvarez--no-centralized-guide-to-food-options-around-campus)
+- [Situations — Interview 3](https://github.com/EstebanRojas01/Moviles/wiki/MS2#situations--interview-3)
+- [Journey Map 1 — Discovering Food Options Near Campus](https://github.com/EstebanRojas01/Moviles/wiki/MS2#journey-map-1--discovering-food-options-near-campus)
+- [Previous MS2 brainstorming process](https://github.com/EstebanRojas01/Moviles/wiki/MS2#6-brainstorming-process-1-pt)
 
-**Key research insights:**
+#### Key Research Insights
 
-- <!-- Insight 1 and its evidence reference. -->
-- <!-- Insight 2 and its evidence reference. -->
-- <!-- Insight 3 and its evidence reference. -->
+| Key research insight | Supporting evidence from MS2 |
+|---|---|
+| Students often discover food establishments socially rather than through a dedicated campus resource. | Cristal learned about a new establishment through a classmate (`I1-S1`, `I1-S4`); Allison asks friends and relies on places previously visited with them (`I3-S2`). |
+| Price, proximity, and food type are central decision criteria. | Cristal considers what a place sells, its price, and its distance (`I1-S3`); Allison considers location, price, quality, and service speed (`I3-S1`). |
+| Time affects whether an option is viable. | Cristal uses distance to determine whether she has enough time to travel and wait (`I1-Q5`); Allison values fast service after class (`I3-S1`). |
+| Trust reduces the uncertainty associated with an unfamiliar establishment. | Allison consults friends, Google reviews, TikTok content, and other users' comments (`I3-S2`, `I3-S4`). |
+| Missing information encourages students to return to familiar places. | When Cristal does not know the alternatives, she returns to her usual establishment (`I1-S2`). |
+| Knowing that a place exists is not enough if it is difficult to locate. | Allison struggled to locate a recommended establishment because its sign, entrance, and facade were difficult to recognize (`I3-S3`). |
+| Students expect a centralized but varied guide. | Allison suggested a visible list of recommended establishments with approximate prices (`I3-Q9`); Cristal expected alternatives for snacks, lunches, sweets, and other categories. |
+| Successful discoveries and recommendations remain dispersed. | Journey Map 1 identifies the opportunity to preserve favorites, reviews, and recommendations in a shared resource. |
 
-**Design challenge / How Might We question:**  
-<!-- Write the question that guided the ideation process. -->
+#### Main Insight
+
+> Students do not lack food options near campus; they lack a reliable and centralized way to discover, compare, and locate them.
+
+#### Design Challenge
+
+> **How might we help university students quickly discover, compare, and locate diverse food options near campus using trustworthy and centralized information?**
+
+---
 
 ### 1.2 Brainstorming Technique and Setup
 
-- **Technique(s) taught in class:** <!-- Exact name of the technique(s). -->
-- **Why the technique was selected:** <!-- Explain its suitability. -->
-- **Participants:** <!-- Team members who participated. -->
-- **Date and duration:** <!-- Date and approximate duration. -->
-- **Materials or digital tools:** <!-- Board, sticky notes, platform, etc. -->
-- **Rules followed during ideation:** <!-- Explain the rules applied. -->
+The MS3 activity was structured as a second, evidence-driven brainstorming round. The previous MS2 concepts were treated as inputs rather than as new results. The purpose of the new round was to expand and reframe those concepts, identify unexplored alternatives, and examine how data-driven or context-aware capabilities could improve them.
+
+The activity followed the **divergence-convergence pattern** described in the course material. During divergence, ideas were generated without early criticism or feasibility filtering. Initial organization by affinity was performed only after all contributions had been presented. The definitive evaluation and selection were intentionally postponed to the decision process described in Section 2.
+
+- **Technique:** Evidence-driven brainstorming following a divergence-convergence pattern.
+- **Purpose:** Generate new alternatives and smart extensions based on the findings from Interviews 1 and 3 and Journey Map 1.
+- **Participants:** [TO COMPLETE — MEMBERS WHO ACTUALLY PARTICIPATED]
+- **Date:** [TO COMPLETE]
+- **Duration:** [TO COMPLETE]
+- **Tool:** [TO COMPLETE — NEW PADLET OR A CLEARLY LABELED MS3 AREA]
+- **Supporting materials:** MS2 Wiki, Interview 1, Interview 3, Journey Map 1, and the nine concepts previously documented in MS2.
+
+#### Brainstorming Rules
+
+1. Prioritize quantity during the divergent phase.
+2. Accept every initial contribution without criticism.
+3. Use one note for each idea.
+4. Connect each idea to an interview, situation, journey-map stage, or clearly labeled design hypothesis.
+5. Preserve meaningfully different alternatives instead of merging them too early.
+6. Describe proposed smart capabilities through four elements: **data/input, processing, user-facing output, and user value**.
+7. Do not select the semester solution until every contribution has been presented and documented.
+
+#### Working Definition of a Smart Feature
+
+For this activity, a smart feature is a capability that uses user, context, establishment, or usage data to produce a recommendation, prediction, ranking, notification, or contextual response that provides direct value to the user.
+
+A smart feature is therefore documented as:
+
+> **Data or input → analytics, machine-learning, or contextual processing → user-facing output → expected user value**
+
+The inclusion of a smart feature in this table represents a design proposal. It does not imply that the feature has already been implemented or validated.
+
+---
 
 ### 1.3 Procedure Followed
 
+<!--
+Keep the following table in past tense only after the team actually performs
+these steps. Modify any step that differs from what really happened.
+-->
+
 | Step | What the team did | Class concept or technique | Participants | Output |
 |---:|---|---|---|---|
-| 1 | <!-- Description --> | <!-- Concept --> | <!-- Names --> | <!-- Result --> |
-| 2 | <!-- Description --> | <!-- Concept --> | <!-- Names --> | <!-- Result --> |
-| 3 | <!-- Description --> | <!-- Concept --> | <!-- Names --> | <!-- Result --> |
-| 4 | <!-- Description --> | <!-- Concept --> | <!-- Names --> | <!-- Result --> |
-| 5 | <!-- Description --> | <!-- Concept --> | <!-- Names --> | <!-- Result --> |
+| 1 | Reviewed Interviews 1 and 3, their situations, Journey Map 1, the main insight, and the previous MS2 ideas. The team then confirmed the HMW question that would guide the session. | Empathize, define, research traceability, and HMW framing | [TO COMPLETE] | Shared evidence base and one design challenge |
+| 2 | Generated alternatives independently. During this stage, ideas were recorded without discussion, criticism, voting, or feasibility filtering. | Divergent thinking and brainstorming | [TO COMPLETE] | Initial set of independent ideas |
+| 3 | Extended the ideas by asking what user or contextual data could be used, what processing would be required, what result would be presented, and how that result would help the student. | Data-driven ideation and smart-feature exploration | [TO COMPLETE] | Smart-feature variants |
+| 4 | Presented every contribution and grouped related ideas by affinity. Similar ideas were placed together, while meaningful differences were preserved. | Idea sharing and affinity grouping | [TO COMPLETE] | Thematic clusters and clarified concepts |
+| 5 | Registered the complete inventory, added research references, counted the ideas, and captured evidence of the board. Evaluation was postponed to Section 2. | Documentation and preparation for convergence | [TO COMPLETE] | Complete idea inventory and visual evidence |
+
+---
 
 ### 1.4 Complete List of Solutions Generated
 
-<!-- Add one row for EVERY solution produced during the activity. -->
+#### 1.4.1 MS2 Concepts Used as Inputs
 
-| # | Candidate solution | Problem or insight addressed | Short description | Research source(s) |
+The following nine concepts were already documented in MS2. They were reviewed as antecedents and were **not counted as new MS3 results unless they were meaningfully expanded or reframed during the new session**.
+
+| # | Previous concept | Purpose and research origin |
+|---:|---|---|
+| 1 | **“The Friend Who Knows” Podium** | Recognizes students who provide useful recommendations, building on the importance of social validation and word of mouth (`I1-S4`). |
+| 2 | **“Craving” Mailbox** | Allows a student to describe what they want to eat and receive suggestions from others, addressing uncertainty and fallback behavior (`I1-S2`). |
+| 3 | **Weekly Recommendations Board** | Centralizes weekly student discoveries, approximate prices, and orders in a shared physical space. |
+| 4 | **Campus Food Explorer** | Provides list and map views, locations, facade photographs, food categories, approximate prices, and walking distance (`I1-S2`, `I1-S3`, `I3-S3`). |
+| 5 | **Quick Match** | Suggests options using budget, food type, available time, walking distance, and desired service speed (`I1-S3`, `I1-Q5`, `I3-S1`). |
+| 6 | **Student Picks** | Collects student reviews, ratings, photographs, recommendations, and practical information (`I1-S1`, `I3-S2`, `I3-S4`). |
+| 7 | **Today's Deal Alerts** | Communicates nearby daily specials or discounts to students affected by price and time constraints. |
+| 8 | **Student-to-Student Reviews** | Restricts reviews to verified university students to strengthen trust (`I3-S4`). |
+| 9 | **Dietary Needs Tags** | Adds dietary tags and filters. This was an accessibility hypothesis rather than a need directly expressed in the interviews. |
+
+#### 1.4.2 New and Refined Solutions from the MS3 Round
+
+<!--
+The following are brainstorming seeds. Keep, rename, combine, or delete them
+according to what the team ACTUALLY discusses. Add every additional idea
+generated during the real session.
+-->
+
+| # | New or refined solution | Short description | Research basis | Relationship to MS2 |
 |---:|---|---|---|---|
-| 1 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
-| 2 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
-| 3 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
-| 4 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
-| 5 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
-| 6 | <!-- Solution --> | <!-- Problem/insight --> | <!-- Description --> | <!-- Interview/situation/journey map --> |
+| 1 | **Context-Aware Campus Food Explorer** | A map and list that rank establishments according to the student's current location, budget, preferred food type, available time, and maximum walking distance. | `I1-S2`, `I1-S3`, `I3-S1`; Journey Map stages 2–4 | Combines and extends Campus Food Explorer and Quick Match |
+| 2 | **Meal-in-My-Break Planner** | Shows only the establishments that the student can realistically reach, use, and leave before the next commitment. | `I1-Q5`, `I3-S1`; Journey Map stage 1 | New time-aware extension |
+| 3 | **Smart Craving Matcher** | Accepts a natural-language craving such as “something sweet and inexpensive” and matches it with nearby options. | `I1-S2`; Journey Map stages 1–3 | Smart extension of the Craving Mailbox |
+| 4 | **Trust-Aware Student Picks** | Prioritizes recent recommendations from verified students rather than treating every review equally. | `I1-S1`, `I3-S2`, `I3-S4` | Combines Student Picks and Student-to-Student Reviews |
+| 5 | **Reachable Deal Alerts** | Sends a deal notification only when the establishment matches the student's budget and can be reached within their available time. | Price and time constraints from Journey Map 1 | Context-aware extension of Today's Deal Alerts |
+| 6 | **Hidden Venue Navigator** | Combines exact map pins, walking directions, facade photographs, signs, logos, and nearby landmarks to help students recognize difficult-to-find establishments. | `I3-S3`; Journey Map stage 5 | Expands the navigation component of Campus Food Explorer |
+| 7 | **Waiting-Time Predictor** | Estimates likely service or waiting time according to the establishment, time of day, day of the week, and previous reports. | `I1-Q5`, `I3-S1` | New predictive extension based on time pressure |
+| 8 | **Discovery Roulette** | Selects an unfamiliar but compatible option while respecting the student's budget, time, distance, and food preferences. | `I1-S2`; Journey Map stage 4 | Extends Quick Match with controlled exploration |
+| 9 | **Group Lunch Matcher** | Combines the preferences, budgets, available time, and dietary constraints of several students to identify mutually acceptable options. | Social discovery observed in `I1-S1` and `I3-S2` | Divergent extension; requires later validation |
+| 10 | **Dietary Fit Assistant** | Prioritizes establishments compatible with stored dietary requirements or restrictions. | Accessibility hypothesis | Smart extension of Dietary Needs Tags; must be validated |
+| 11 | **Crowd-Updated Venue Status** | Allows students to report outdated schedules, menu changes, moved entrances, unavailable products, or incorrect location information. | `I3-S3`; fragmented-information finding | New collaborative accuracy mechanism |
+| 12 | **Personalized Hidden-Gems Feed** | Recommends lesser-known establishments that fit the student's preferences while avoiding an endless repetition of familiar options. | `I1-S2`; Journey Map stages 2, 4, and 6 | Extends discovery, Student Picks, and the hidden-gems direction |
+
+---
 
 ### 1.5 Incorporation of Smart Features
 
-<!--
-A smart feature must have a clear purpose. Explain what information it uses,
-what it does, and how it benefits the prospective user.
--->
-
-| Candidate solution | Proposed smart feature | Data or input used | Intelligent behavior or output | User value |
+| Candidate solution | Data or input used | Proposed processing | User-facing output | Expected user value |
 |---|---|---|---|---|
-| <!-- Solution --> | <!-- Smart feature --> | <!-- Input/data --> | <!-- Behavior/output --> | <!-- Benefit --> |
-| <!-- Solution --> | <!-- Smart feature --> | <!-- Input/data --> | <!-- Behavior/output --> | <!-- Benefit --> |
-| <!-- Solution --> | <!-- Smart feature --> | <!-- Input/data --> | <!-- Behavior/output --> | <!-- Benefit --> |
-| <!-- Solution --> | <!-- Smart feature --> | <!-- Input/data --> | <!-- Behavior/output --> | <!-- Benefit --> |
+| **Context-Aware Campus Food Explorer** | Current location, budget, preferred food type, available time, distance, venue information | Multi-criteria contextual ranking | Ordered map and list of compatible establishments | Reduces fragmented searching and comparison effort |
+| **Meal-in-My-Break Planner** | Current time, available minutes, walking time, expected service time | Feasibility calculation | Options that fit completely within the student's break | Reduces the risk of selecting an unreachable or excessively slow option |
+| **Smart Craving Matcher** | Free-text craving, menu categories, food tags, price range | Semantic or tag-based matching | Ranked establishments related to the expressed craving | Lets students describe their need naturally |
+| **Trust-Aware Student Picks** | Verified-student reviews, ratings, recency, photographs, report history | Trust and relevance scoring | Prioritized recommendations and confidence indicators | Reduces uncertainty surrounding unfamiliar establishments |
+| **Reachable Deal Alerts** | Location, current time, available time, budget, preferences, promotions, opening hours | Relevance and reachability filtering | Personalized notification for a viable deal | Avoids irrelevant notifications and surfaces affordable options |
+| **Hidden Venue Navigator** | GPS location, exact pin, facade images, signs, logos, landmarks | Context-aware routing and visual-cue selection | Walking directions and recognizable arrival references | Helps students find hidden or poorly identified venues |
+| **Waiting-Time Predictor** | Historical reports, time of day, day of week, venue, service observations | Predictive estimation | Expected waiting or service time | Supports decisions when the student has limited time |
+| **Discovery Roulette** | Preferences, exclusions, budget, time, distance, previous choices | Constrained and diversity-aware recommendation | One compatible but less familiar suggestion | Encourages exploration without ignoring practical constraints |
+| **Group Lunch Matcher** | Preferences, budgets, schedules, distance limits, dietary constraints | Group-constraint aggregation | Shared shortlist ranked by group compatibility | Simplifies collective food decisions |
+| **Dietary Fit Assistant** | Stored dietary profile and menu or establishment tags | Compatibility filtering or ranking | Compatible establishments and warnings | Makes filtering faster for users with dietary needs |
+| **Crowd-Updated Venue Status** | Student reports, photographs, timestamps, schedules, menus, location data | Freshness and conflict detection | Updated status and warnings about potentially outdated information | Improves the accuracy of the centralized guide |
+| **Personalized Hidden-Gems Feed** | Saved venues, previous choices, filters, ratings, distance, recommendation history | Preference and novelty ranking | Feed of relevant lesser-known establishments | Helps students move beyond the same familiar alternatives |
+
+All the capabilities above remain **design hypotheses**. Their usefulness, required data, privacy implications, and technical feasibility must be validated during later design, prototyping, and testing activities.
+
+---
 
 ### 1.6 Evidence of the Activity
 
+The existing MS2 Padlet was used only as a historical reference. The MS3 evidence must make the new contribution, its participants, and its relationship to the research clearly visible.
+
 | Evidence | What it demonstrates | Link or attachment |
 |---|---|---|
-| <!-- Evidence 1 --> | <!-- Explanation --> | <!-- URL --> |
-| <!-- Evidence 2 --> | <!-- Explanation --> | <!-- URL --> |
-| <!-- Evidence 3 --> | <!-- Explanation --> | <!-- URL --> |
+| MS2 research and previous concepts | Starting evidence and antecedents used by the team | [MS2 Wiki](https://github.com/EstebanRojas01/Moviles/wiki/MS2) |
+| New MS3 brainstorming board | Complete set of newly generated and refined ideas | [TO COMPLETE — BOARD URL] |
+| Full-board screenshot | Number of ideas, organization, and participation | [TO COMPLETE — GITHUB IMAGE] |
+| Close-up of research references | Traceability from ideas to interviews, situations, and Journey Map 1 | [TO COMPLETE — GITHUB IMAGE] |
+| Smart-feature extension evidence | Discussion of data, processing, output, and user value | [TO COMPLETE — GITHUB IMAGE] |
 
 <!--
-Upload legible screenshots to GitHub and replace these examples:
-
-![Brainstorming activity — overview](https://github.com/user-attachments/assets/REPLACE_ME)
-![Brainstorming activity — generated ideas](https://github.com/user-attachments/assets/REPLACE_ME)
+Upload each screenshot directly through the GitHub Wiki editor and replace the
+URLs below. Do not rely exclusively on Padlet because access may require an
+authenticated account.
 -->
 
-**Brainstorming outcome:**
+![MS3 brainstorming — complete board](https://github.com/user-attachments/assets/REPLACE_ME)
 
-- **Total ideas generated:** <!-- Number -->
-- **Categories or clusters identified:** <!-- Categories -->
-- **Ideas taken into the decision process:** <!-- Finalists -->
+![MS3 brainstorming — research traceability](https://github.com/user-attachments/assets/REPLACE_ME)
 
----
+![MS3 brainstorming — smart-feature exploration](https://github.com/user-attachments/assets/REPLACE_ME)
+
+#### Brainstorming Outcome
+
+- **Previous MS2 concepts reviewed:** 9
+- **New or meaningfully refined concepts generated:** [TO COMPLETE — USE 12 ONLY IF THE TEAM RETAINS ALL THE IDEAS ABOVE]
+- **Total ideas documented on the new board:** [TO COMPLETE]
+- **Main clusters identified:**
+  - Discovery and visibility
+  - Contextual matching and quick decision-making
+  - Trust and student recommendations
+  - Location and navigation
+  - Price, time, and availability
+  - Collaborative information
+  - Accessibility and inclusion hypotheses
+- **Ideas moved to the convergence and decision process:** [TO COMPLETE IN SECTION 2]
 
 ## 2. Problem Descriptions and Decision Process (1 pt)
 
