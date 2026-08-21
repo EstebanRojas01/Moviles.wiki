@@ -288,9 +288,9 @@ replace the completed visual template.
 
 ### Empathy Map 1 — [Prospective user/profile]
 
-**Prospective user:** [Brief identification]
+**Prospective user:** [Alex, the Between-Classes Explorer]
 
-![Empathy Map 1](<img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/294630c5-e6a8-46b0-8448-4fd914cf7a59" />)
+![Empathy Map 1](<img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/4126c761-7f31-4ca4-9171-f52cd0b7747e" />)
 
 #### Interpretation
 
