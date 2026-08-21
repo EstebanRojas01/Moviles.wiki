@@ -346,9 +346,9 @@ replace the completed visual template.
 
 ## 4. Personas (3 pts)
 
-### Persona 1 — [Name or archetype]
+### Persona 1 — Alex, The Between-Classes Explorer
 
-![Persona 1](IMAGE_URL)
+<img width="1600" height="1750" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/f15f05e4-b4d6-4d13-a6f8-84e18034dac3" />
 
 **Description:** [Two or three sentences describing the persona.]
 
