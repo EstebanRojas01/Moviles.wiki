@@ -59,12 +59,12 @@ The MS3 activity was structured as a second, evidence-driven brainstorming round
 
 The activity followed the **divergence-convergence pattern** described in the course material. During divergence, ideas were generated without early criticism or feasibility filtering. Initial organization by affinity was performed only after all contributions had been presented. The definitive evaluation and selection were intentionally postponed to the decision process described in Section 2.
 
-- **Technique:** Evidence-driven brainstorming following a divergence-convergence pattern.
+- **Technique:** Evidence-driven brainstorming following a divergence-convergence pattern, using piggybacking (building on teammates' ideas) during divergence and dot voting during convergence.
 - **Purpose:** Generate new alternatives and smart extensions based on the findings from Interviews 1 and 3 and Journey Map 1.
-- **Participants:** [TO COMPLETE — MEMBERS WHO ACTUALLY PARTICIPATED]
-- **Date:** [TO COMPLETE]
-- **Duration:** [TO COMPLETE]
-- **Tool:** [TO COMPLETE — NEW PADLET OR A CLEARLY LABELED MS3 AREA]
+- **Participants:** Juan Esteban Rojas Castañeda, Camilo Molina, Kevin Alvarez, Juan Jose Murillo Aristizabal, Samuel Rozen
+- **Date:** August 21, 2026
+- **Duration:** 1 hour
+- **Tool:** [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17)
 - **Supporting materials:** MS2 Wiki, Interview 1, Interview 3, Journey Map 1, and the nine concepts previously documented in MS2.
 
 #### Brainstorming Rules
