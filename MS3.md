@@ -154,12 +154,12 @@ The following nine concepts were already documented in MS2. They were reviewed a
 |---|---|---|
 | MS2 research and previous concepts | Starting evidence and antecedents used by the team | [MS2 Wiki](https://github.com/EstebanRojas01/Moviles/wiki/MS2) |
 | MS3 Padlet board | Complete set of newly generated and refined ideas, with contributor names and complements | [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
-| Padlet screenshot — full board | Number of ideas, contributors, and team participation | [TO COMPLETE — GITHUB IMAGE] |
-| Padlet screenshot — research traceability | Ideas connected to interview/situation codes (e.g., I1-Q5, I3-S3) | [TO COMPLETE — GITHUB IMAGE] |
-| Padlet screenshot — smart-feature discussion | Complements describing data/input, processing, output, and user value | [TO COMPLETE — GITHUB IMAGE] |
-| WhatsApp poll — Round 1 (17 → 6) | Team voting and participation narrowing the initial set to 6 ideas | [TO COMPLETE — GITHUB IMAGE] |
-| WhatsApp poll — Round 2 (6 → 3) | Team voting and participation narrowing 6 ideas to 3 finalists | [TO COMPLETE — GITHUB IMAGE] |
-| WhatsApp poll — Round 3 (3 → 1) | Team voting and participation selecting the final semester solution | [TO COMPLETE — GITHUB IMAGE] |
+| Padlet screenshot — full board | Number of ideas, contributors, and team participation | [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
+| Padlet screenshot — research traceability | Ideas connected to interview/situation codes (e.g., I1-Q5, I3-S3) | [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
+| Padlet screenshot — smart-feature discussion | Complements describing data/input, processing, output, and user value | [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
+| WhatsApp poll — Round 1 (17 → 6) | Team voting and participation narrowing the initial set to 6 ideas | Image below |
+| WhatsApp poll — Round 2 (6 → 3) | Team voting and participation narrowing 6 ideas to 3 finalists | Image below  |
+| WhatsApp poll — Round 3 (3 → 1) | Team voting and participation selecting the final semester solution | Image below  |
 
 #### Brainstorming Outcome
 
