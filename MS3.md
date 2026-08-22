@@ -178,11 +178,6 @@ The existing MS2 Padlet was used only as a historical reference. The MS3 evidenc
 | Close-up of research references | Traceability from ideas to interviews, situations, and Journey Map 1 | [TO COMPLETE — GITHUB IMAGE] |
 | Smart-feature extension evidence | Discussion of data, processing, output, and user value | [TO COMPLETE — GITHUB IMAGE] |
 
-<!--
-Upload each screenshot directly through the GitHub Wiki editor and replace the
-URLs below. Do not rely exclusively on Padlet because access may require an
-authenticated account.
--->
 
 ![MS3 brainstorming — complete board](https://github.com/user-attachments/assets/REPLACE_ME)
 
@@ -193,8 +188,8 @@ authenticated account.
 #### Brainstorming Outcome
 
 - **Previous MS2 concepts reviewed:** 9
-- **New or meaningfully refined concepts generated:** [TO COMPLETE — USE 12 ONLY IF THE TEAM RETAINS ALL THE IDEAS ABOVE]
-- **Total ideas documented on the new board:** [TO COMPLETE]
+- **New or meaningfully refined concepts generated:** 17 — 10 genuinely new concepts (Daily menu feed, Lunch roulette, Exact Entrance Finder, Food Category Filters, Food passport, Break-fit planner, Wait-time estimate, Group lunch matcher, Report an update, Hidden gems feed) and 7 MS2 concepts meaningfully expanded during this session with new complements and smart features (Weekly recommendations board, "Craving" mailbox, "The friend who knows" podium, Campus Food Map, Student-to-student reviews, Today's Deal alerts, Dietary needs tag)
+- **Total ideas documented on the new board:** 17
 - **Main clusters identified:**
   - Discovery and visibility
   - Contextual matching and quick decision-making
@@ -202,8 +197,7 @@ authenticated account.
   - Location and navigation
   - Price, time, and availability
   - Collaborative information
-  - Accessibility and inclusion hypotheses
-- **Ideas moved to the convergence and decision process:** [TO COMPLETE IN SECTION 2]
+- **Ideas moved to the convergence and decision process:** 6 (Round 1) → 3 (Round 2) → 1 selected (Round 3): Daily menu feed
 
 ## 2. Problem Descriptions and Decision Process (1 pt)
 
