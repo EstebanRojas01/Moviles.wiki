@@ -155,22 +155,16 @@ The following nine concepts were already documented in MS2. They were reviewed a
 
 ### 1.6 Evidence of the Activity
 
-The existing MS2 Padlet was used only as a historical reference. The MS3 evidence must make the new contribution, its participants, and its relationship to the research clearly visible.
-
 | Evidence | What it demonstrates | Link or attachment |
 |---|---|---|
 | MS2 research and previous concepts | Starting evidence and antecedents used by the team | [MS2 Wiki](https://github.com/EstebanRojas01/Moviles/wiki/MS2) |
-| New MS3 brainstorming board | Complete set of newly generated and refined ideas | [TO COMPLETE — BOARD URL] |
-| Full-board screenshot | Number of ideas, organization, and participation | [TO COMPLETE — GITHUB IMAGE] |
-| Close-up of research references | Traceability from ideas to interviews, situations, and Journey Map 1 | [TO COMPLETE — GITHUB IMAGE] |
-| Smart-feature extension evidence | Discussion of data, processing, output, and user value | [TO COMPLETE — GITHUB IMAGE] |
-
-
-![MS3 brainstorming — complete board](https://github.com/user-attachments/assets/REPLACE_ME)
-
-![MS3 brainstorming — research traceability](https://github.com/user-attachments/assets/REPLACE_ME)
-
-![MS3 brainstorming — smart-feature exploration](https://github.com/user-attachments/assets/REPLACE_ME)
+| MS3 Padlet board | Complete set of newly generated and refined ideas, with contributor names and complements | [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
+| Padlet screenshot — full board | Number of ideas, contributors, and team participation | [TO COMPLETE — GITHUB IMAGE] |
+| Padlet screenshot — research traceability | Ideas connected to interview/situation codes (e.g., I1-Q5, I3-S3) | [TO COMPLETE — GITHUB IMAGE] |
+| Padlet screenshot — smart-feature discussion | Complements describing data/input, processing, output, and user value | [TO COMPLETE — GITHUB IMAGE] |
+| WhatsApp poll — Round 1 (17 → 6) | Team voting and participation narrowing the initial set to 6 ideas | [TO COMPLETE — GITHUB IMAGE] |
+| WhatsApp poll — Round 2 (6 → 3) | Team voting and participation narrowing 6 ideas to 3 finalists | [TO COMPLETE — GITHUB IMAGE] |
+| WhatsApp poll — Round 3 (3 → 1) | Team voting and participation selecting the final semester solution | [TO COMPLETE — GITHUB IMAGE] |
 
 #### Brainstorming Outcome
 
