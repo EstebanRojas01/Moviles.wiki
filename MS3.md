@@ -101,11 +101,13 @@ these steps. Modify any step that differs from what really happened.
 
 | Step | What the team did | Class concept or technique | Participants | Output |
 |---:|---|---|---|---|
-| 1 | Reviewed Interviews 1 and 3, their situations, Journey Map 1, the main insight, and the previous MS2 ideas. The team then confirmed the HMW question that would guide the session. | Empathize, define, research traceability, and HMW framing | [TO COMPLETE] | Shared evidence base and one design challenge |
-| 2 | Generated alternatives independently. During this stage, ideas were recorded without discussion, criticism, voting, or feasibility filtering. | Divergent thinking and brainstorming | [TO COMPLETE] | Initial set of independent ideas |
-| 3 | Extended the ideas by asking what user or contextual data could be used, what processing would be required, what result would be presented, and how that result would help the student. | Data-driven ideation and smart-feature exploration | [TO COMPLETE] | Smart-feature variants |
-| 4 | Presented every contribution and grouped related ideas by affinity. Similar ideas were placed together, while meaningful differences were preserved. | Idea sharing and affinity grouping | [TO COMPLETE] | Thematic clusters and clarified concepts |
-| 5 | Registered the complete inventory, added research references, counted the ideas, and captured evidence of the board. Evaluation was postponed to Section 2. | Documentation and preparation for convergence | [TO COMPLETE] | Complete idea inventory and visual evidence |
+| 1 | Reviewed Interviews 1 and 3, their situations, Journey Map 1, the main insight, and the previous MS2 ideas. The team then confirmed the HMW question that would guide the session. | Empathize, define, research traceability, and HMW framing | All 5 team members | Shared evidence base and one design challenge |
+| 2 | Generated alternatives independently on the Padlet board. During this stage, ideas were recorded without discussion, criticism, voting, or feasibility filtering. | Divergent thinking and brainstorming | All 5 team members | Initial set of 12 independent ideas |
+| 3 | Reviewed each other's ideas and added "I like this idea, I would add..." complements, building directly on teammates' notes. | Piggybacking and idea building | All 5 team members | Complemented and enriched set of ideas |
+| 4 | Voted using dot voting to narrow the 12 ideas down to 6. | Convergent thinking — Round 1 dot voting | All 5 team members | 6 shortlisted ideas |
+| 5 | Complemented the 6 shortlisted ideas further, then voted again to narrow them down to 3. | Piggybacking and convergent thinking — Round 2 dot voting | All 5 team members | 3 finalist ideas |
+| 6 | Complemented the 3 finalist ideas, discussed how smart features could be incorporated into each, and voted to select the single semester solution. | Smart-feature ideation and convergent thinking — Round 3 dot voting | All 5 team members | Selected semester solution with smart-feature considerations |
+| 7 | Registered the complete inventory, added research references, counted the ideas, and captured evidence of the board at each round. | Documentation and preparation for convergence | All 5 team members | Complete idea inventory and visual evidence |
 
 ---
 
