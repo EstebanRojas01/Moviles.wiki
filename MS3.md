@@ -131,25 +131,25 @@ The following nine concepts were already documented in MS2. They were reviewed a
 
 #### 1.4.2 New and Refined Solutions from the MS3 Round
 
-| # | Idea | Description | Contributor | Key complements added |
-|---:|---|---|---|---|
-| 1 | Weekly recommendations board | Physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Kevin | QR code linking to a digital version; smart feature: geofenced check-in stamp; keep only the last 2–3 weeks visible |
-| 2 | "Craving" mailbox | Students drop a note with what they're craving that day (e.g. "something sweet and cheap") and others respond with recommendations | Kevin | The app could learn from past answers so a repeated craving already shows a shortlist while waiting for real replies |
-| 3 | Daily menu feed | Local spots post their menú del día in one shared feed — info Google Maps and reviews don't handle because the menu changes daily | Kevin | Students can report if the menu changed that day; smart feature: automatic expiration based on timestamp |
-| 4 | "The friend who knows" podium | Informal recognition (badge/meme) for whoever gives the most accurate recommendations | Kevin | Auto-calculate the ranking from accurate Craving Mailbox responses; weight ranking by recency |
-| 5 | Campus Food Map | Interactive map showing all food establishments near campus, their exact location, and walking distance from the university | Kevin | "Open now" filter + storefront photo on the pin; smart feature: compass-guided directional arrow to the entrance; sort pins by distance from the student's current building |
-| 6 | Lunch roulette | One button: enter budget and available minutes, and it assigns a place with no options shown — attacks decision paralysis | Kevin | Suggestion should consider budget, walking time, preferences, and open status; smart feature: shake-to-reroll using the accelerometer |
-| 7 | Exact Entrance Finder | Establishment profiles with storefront photographs, entrance descriptions, landmarks, and exact map pins to help students find hidden places | Kevin | Let students upload their own storefront photos when a place is hard to recognize — ties directly to Allison's difficulty finding a venue (I3-S3) |
-| 8 | Student-to-student reviews | Rating system where only verified university students can leave reviews | Kevin | Prioritize recent and helpful reviews so popularity alone doesn't decide; show how many reviews come from students in the same program/schedule |
-| 9 | Food Category Filters | Browse places by breakfast, lunch, snacks, desserts, coffee, drinks, vegetarian food, and other categories | Kevin | Combine the category filter with price and walking time on the same screen, since students decide on all three at once |
-| 10 | Today's Deal alerts | Push notifications when nearby restaurants post daily specials or discounts | Kevin | Only notify if the deal is reachable within the student's available time; smart feature: proximity-triggered GPS notification; daily cap on notifications |
-| 11 | Dietary needs tag | Establishments tagged with vegan, gluten-free, halal, or lactose-free options | Kevin | Make it an actual filter on the map/list, not just a visual label |
-| 12 | Food passport | Collect digital stamps for each new place visited; completing a zone unlocks a reward | Kevin | Earn stamps by food category, linking with Food Category Filters; smart feature: GPS-verified check-ins; stamps expire/reset each semester |
-| 13 | Break-fit planner | Enter your next class's start time; shows only places you can realistically reach, order, eat, and leave in time (walking + service time vs. minutes available) | Camilo | Grounded in Cristal using distance to judge available time (I1-Q5) and Allison valuing speed after class (I3-S1) |
-| 14 | Wait-time estimate | Shows how long a place usually takes at a given hour/day, built from student reports | Camilo | — |
-| 15 | Group lunch matcher | Several friends each set budget, time, and food type; the app finds the overlap instead of the group arguing | Camilo | — |
-| 16 | Report an update | Any student can flag that a place moved, closed, changed hours, or raised prices | Camilo | Keeps the guide from going stale — the usual failure mode of Google Maps info |
-| 17 | Hidden gems feed | Suggests places that fit a student's habits while specifically avoiding the ones they already visit | Camilo | — |
+| # | Idea | Description | Contributors |
+|---:|---|---|---|
+| 1 | Weekly recommendations board | Physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Kevin (proposed); Juan Esteban (QR code linking to digital version; geofenced check-in smart feature); Camilo (keep only last 2–3 weeks visible) |
+| 2 | "Craving" mailbox | Students drop a note with what they're craving that day and others respond with recommendations | Kevin (proposed); Camilo (learn from past answers to pre-shortlist repeated cravings) |
+| 3 | Daily menu feed | Local spots post their menú del día in one shared feed | Kevin (proposed); Juan Esteban (crowd-sourced menu-change reports; automatic expiration smart feature) |
+| 4 | "The friend who knows" podium | Informal recognition for whoever gives the most accurate recommendations | Kevin (proposed); Juan Esteban (auto-calculate ranking from Craving Mailbox); Camilo (weight ranking by recency) |
+| 5 | Campus Food Map | Interactive map showing all food establishments, exact location, and walking distance | Kevin (proposed); Juan Esteban ("open now" filter, storefront photo on pin, compass-guided directional arrow smart feature); Camilo (sort pins by distance from student's current building) |
+| 6 | Lunch roulette | One button: enter budget and available minutes, assigns a place with no options shown | Kevin (proposed; suggested factoring in budget/time/preferences/open status); Juan Esteban (shake-to-reroll accelerometer smart feature) |
+| 7 | Exact Entrance Finder | Establishment profiles with storefront photographs, entrance descriptions, landmarks, and exact pins | Kevin (proposed); Camilo (let students upload their own storefront photos) |
+| 8 | Student-to-student reviews | Rating system where only verified university students can leave reviews | Kevin (proposed; suggested prioritizing recent/helpful reviews); Camilo (show reviews from students in the same program/schedule) |
+| 9 | Food Category Filters | Browse places by breakfast, lunch, snacks, desserts, coffee, drinks, vegetarian food, and other categories | Kevin (proposed); Camilo (combine category filter with price and walking time on the same screen) |
+| 10 | Today's Deal alerts | Push notifications when nearby restaurants post daily specials or discounts | Kevin (proposed; suggested capping notification volume); Juan Esteban (reachable-time filter; proximity-triggered GPS smart feature); Camilo (daily cap on notifications) |
+| 11 | Dietary needs tag | Establishments tagged with vegan, gluten-free, halal, or lactose-free options | Kevin (proposed); Juan Esteban (make it an actual filter, not just a label) |
+| 12 | Food passport | Collect digital stamps for each new place visited | Kevin (proposed); Juan Esteban (stamps by category; GPS-verified check-in smart feature); Camilo (stamps expire/reset each semester) |
+| 13 | Break-fit planner | Shows only places reachable, orderable, and finishable before the next class | Camilo (proposed) |
+| 14 | Wait-time estimate | Shows how long a place usually takes at a given hour/day | Camilo (proposed) |
+| 15 | Group lunch matcher | Finds the food/budget/time overlap for several friends at once | Camilo (proposed) |
+| 16 | Report an update | Students can flag that a place moved, closed, changed hours, or raised prices | Camilo (proposed) |
+| 17 | Hidden gems feed | Suggests places matching a student's habits while avoiding their usual spots | Camilo (proposed) |
 
 ---
 
