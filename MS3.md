@@ -69,13 +69,16 @@ The activity followed the **divergence-convergence pattern** described in the co
 
 #### Brainstorming Rules
 
-1. Prioritize quantity during the divergent phase.
-2. Accept every initial contribution without criticism.
-3. Use one note for each idea.
-4. Connect each idea to an interview, situation, journey-map stage, or clearly labeled design hypothesis.
-5. Preserve meaningfully different alternatives instead of merging them too early.
-6. Describe proposed smart capabilities through four elements: **data/input, processing, user-facing output, and user value**.
-7. Do not select the semester solution until every contribution has been presented and documented.
+#### Brainstorming Rules
+
+1. Prioritize quantity during the first divergent round; accept every initial contribution without criticism.
+2. Use one note per idea and connect each idea to an interview, situation, journey-map stage, or clearly labeled design hypothesis.
+3. Team members are encouraged to add "I like this idea, I would add..." complements to ideas they find promising, building directly on a teammate's note (piggybacking) — participation matters, not commenting on every single card.
+4. Run the funnel in three sequential rounds: Round 1 narrows the initial set down to 6 ideas, Round 2 narrows those 6 down to 3, and Round 3 narrows those 3 down to the single semester solution.
+5. Use dot voting in every round — each member receives a limited number of votes to distribute among the surviving ideas, and can vote for an idea even without having commented on it.
+6. Preserve meaningfully different alternatives through Rounds 1 and 2 instead of merging them too early; only in Round 3 are compatible ideas combined into a single final concept.
+7. Describe proposed smart capabilities through four elements: **data/input, processing, user-facing output, and user value**.
+8. Do not select the semester solution until all three rounds are complete and documented with evidence (screenshots) of each round's surviving ideas.
 
 #### Working Definition of a Smart Feature
 
