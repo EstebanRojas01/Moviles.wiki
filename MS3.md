@@ -131,26 +131,25 @@ The following nine concepts were already documented in MS2. They were reviewed a
 
 #### 1.4.2 New and Refined Solutions from the MS3 Round
 
-<!--
-The following are brainstorming seeds. Keep, rename, combine, or delete them
-according to what the team ACTUALLY discusses. Add every additional idea
-generated during the real session.
--->
-
-| # | New or refined solution | Short description | Research basis | Relationship to MS2 |
+| # | Idea | Description | Contributor | Key complements added |
 |---:|---|---|---|---|
-| 1 | **Context-Aware Campus Food Explorer** | A map and list that rank establishments according to the student's current location, budget, preferred food type, available time, and maximum walking distance. | `I1-S2`, `I1-S3`, `I3-S1`; Journey Map stages 2–4 | Combines and extends Campus Food Explorer and Quick Match |
-| 2 | **Meal-in-My-Break Planner** | Shows only the establishments that the student can realistically reach, use, and leave before the next commitment. | `I1-Q5`, `I3-S1`; Journey Map stage 1 | New time-aware extension |
-| 3 | **Smart Craving Matcher** | Accepts a natural-language craving such as “something sweet and inexpensive” and matches it with nearby options. | `I1-S2`; Journey Map stages 1–3 | Smart extension of the Craving Mailbox |
-| 4 | **Trust-Aware Student Picks** | Prioritizes recent recommendations from verified students rather than treating every review equally. | `I1-S1`, `I3-S2`, `I3-S4` | Combines Student Picks and Student-to-Student Reviews |
-| 5 | **Reachable Deal Alerts** | Sends a deal notification only when the establishment matches the student's budget and can be reached within their available time. | Price and time constraints from Journey Map 1 | Context-aware extension of Today's Deal Alerts |
-| 6 | **Hidden Venue Navigator** | Combines exact map pins, walking directions, facade photographs, signs, logos, and nearby landmarks to help students recognize difficult-to-find establishments. | `I3-S3`; Journey Map stage 5 | Expands the navigation component of Campus Food Explorer |
-| 7 | **Waiting-Time Predictor** | Estimates likely service or waiting time according to the establishment, time of day, day of the week, and previous reports. | `I1-Q5`, `I3-S1` | New predictive extension based on time pressure |
-| 8 | **Discovery Roulette** | Selects an unfamiliar but compatible option while respecting the student's budget, time, distance, and food preferences. | `I1-S2`; Journey Map stage 4 | Extends Quick Match with controlled exploration |
-| 9 | **Group Lunch Matcher** | Combines the preferences, budgets, available time, and dietary constraints of several students to identify mutually acceptable options. | Social discovery observed in `I1-S1` and `I3-S2` | Divergent extension; requires later validation |
-| 10 | **Dietary Fit Assistant** | Prioritizes establishments compatible with stored dietary requirements or restrictions. | Accessibility hypothesis | Smart extension of Dietary Needs Tags; must be validated |
-| 11 | **Crowd-Updated Venue Status** | Allows students to report outdated schedules, menu changes, moved entrances, unavailable products, or incorrect location information. | `I3-S3`; fragmented-information finding | New collaborative accuracy mechanism |
-| 12 | **Personalized Hidden-Gems Feed** | Recommends lesser-known establishments that fit the student's preferences while avoiding an endless repetition of familiar options. | `I1-S2`; Journey Map stages 2, 4, and 6 | Extends discovery, Student Picks, and the hidden-gems direction |
+| 1 | Weekly recommendations board | Physical board in a high-traffic spot (cafeteria, SD building) with post-its/cards where students post their weekly food find, price, and what they ordered | Kevin | QR code linking to a digital version; smart feature: geofenced check-in stamp; keep only the last 2–3 weeks visible |
+| 2 | "Craving" mailbox | Students drop a note with what they're craving that day (e.g. "something sweet and cheap") and others respond with recommendations | Kevin | The app could learn from past answers so a repeated craving already shows a shortlist while waiting for real replies |
+| 3 | Daily menu feed | Local spots post their menú del día in one shared feed — info Google Maps and reviews don't handle because the menu changes daily | Kevin | Students can report if the menu changed that day; smart feature: automatic expiration based on timestamp |
+| 4 | "The friend who knows" podium | Informal recognition (badge/meme) for whoever gives the most accurate recommendations | Kevin | Auto-calculate the ranking from accurate Craving Mailbox responses; weight ranking by recency |
+| 5 | Campus Food Map | Interactive map showing all food establishments near campus, their exact location, and walking distance from the university | Kevin | "Open now" filter + storefront photo on the pin; smart feature: compass-guided directional arrow to the entrance; sort pins by distance from the student's current building |
+| 6 | Lunch roulette | One button: enter budget and available minutes, and it assigns a place with no options shown — attacks decision paralysis | Kevin | Suggestion should consider budget, walking time, preferences, and open status; smart feature: shake-to-reroll using the accelerometer |
+| 7 | Exact Entrance Finder | Establishment profiles with storefront photographs, entrance descriptions, landmarks, and exact map pins to help students find hidden places | Kevin | Let students upload their own storefront photos when a place is hard to recognize — ties directly to Allison's difficulty finding a venue (I3-S3) |
+| 8 | Student-to-student reviews | Rating system where only verified university students can leave reviews | Kevin | Prioritize recent and helpful reviews so popularity alone doesn't decide; show how many reviews come from students in the same program/schedule |
+| 9 | Food Category Filters | Browse places by breakfast, lunch, snacks, desserts, coffee, drinks, vegetarian food, and other categories | Kevin | Combine the category filter with price and walking time on the same screen, since students decide on all three at once |
+| 10 | Today's Deal alerts | Push notifications when nearby restaurants post daily specials or discounts | Kevin | Only notify if the deal is reachable within the student's available time; smart feature: proximity-triggered GPS notification; daily cap on notifications |
+| 11 | Dietary needs tag | Establishments tagged with vegan, gluten-free, halal, or lactose-free options | Kevin | Make it an actual filter on the map/list, not just a visual label |
+| 12 | Food passport | Collect digital stamps for each new place visited; completing a zone unlocks a reward | Kevin | Earn stamps by food category, linking with Food Category Filters; smart feature: GPS-verified check-ins; stamps expire/reset each semester |
+| 13 | Break-fit planner | Enter your next class's start time; shows only places you can realistically reach, order, eat, and leave in time (walking + service time vs. minutes available) | Camilo | Grounded in Cristal using distance to judge available time (I1-Q5) and Allison valuing speed after class (I3-S1) |
+| 14 | Wait-time estimate | Shows how long a place usually takes at a given hour/day, built from student reports | Camilo | — |
+| 15 | Group lunch matcher | Several friends each set budget, time, and food type; the app finds the overlap instead of the group arguing | Camilo | — |
+| 16 | Report an update | Any student can flag that a place moved, closed, changed hours, or raised prices | Camilo | Keeps the guide from going stale — the usual failure mode of Google Maps info |
+| 17 | Hidden gems feed | Suggests places that fit a student's habits while specifically avoiding the ones they already visit | Camilo | — |
 
 ---
 
@@ -158,20 +157,12 @@ generated during the real session.
 
 | Candidate solution | Data or input used | Proposed processing | User-facing output | Expected user value |
 |---|---|---|---|---|
-| **Context-Aware Campus Food Explorer** | Current location, budget, preferred food type, available time, distance, venue information | Multi-criteria contextual ranking | Ordered map and list of compatible establishments | Reduces fragmented searching and comparison effort |
-| **Meal-in-My-Break Planner** | Current time, available minutes, walking time, expected service time | Feasibility calculation | Options that fit completely within the student's break | Reduces the risk of selecting an unreachable or excessively slow option |
-| **Smart Craving Matcher** | Free-text craving, menu categories, food tags, price range | Semantic or tag-based matching | Ranked establishments related to the expressed craving | Lets students describe their need naturally |
-| **Trust-Aware Student Picks** | Verified-student reviews, ratings, recency, photographs, report history | Trust and relevance scoring | Prioritized recommendations and confidence indicators | Reduces uncertainty surrounding unfamiliar establishments |
-| **Reachable Deal Alerts** | Location, current time, available time, budget, preferences, promotions, opening hours | Relevance and reachability filtering | Personalized notification for a viable deal | Avoids irrelevant notifications and surfaces affordable options |
-| **Hidden Venue Navigator** | GPS location, exact pin, facade images, signs, logos, landmarks | Context-aware routing and visual-cue selection | Walking directions and recognizable arrival references | Helps students find hidden or poorly identified venues |
-| **Waiting-Time Predictor** | Historical reports, time of day, day of week, venue, service observations | Predictive estimation | Expected waiting or service time | Supports decisions when the student has limited time |
-| **Discovery Roulette** | Preferences, exclusions, budget, time, distance, previous choices | Constrained and diversity-aware recommendation | One compatible but less familiar suggestion | Encourages exploration without ignoring practical constraints |
-| **Group Lunch Matcher** | Preferences, budgets, schedules, distance limits, dietary constraints | Group-constraint aggregation | Shared shortlist ranked by group compatibility | Simplifies collective food decisions |
-| **Dietary Fit Assistant** | Stored dietary profile and menu or establishment tags | Compatibility filtering or ranking | Compatible establishments and warnings | Makes filtering faster for users with dietary needs |
-| **Crowd-Updated Venue Status** | Student reports, photographs, timestamps, schedules, menus, location data | Freshness and conflict detection | Updated status and warnings about potentially outdated information | Improves the accuracy of the centralized guide |
-| **Personalized Hidden-Gems Feed** | Saved venues, previous choices, filters, ratings, distance, recommendation history | Preference and novelty ranking | Feed of relevant lesser-known establishments | Helps students move beyond the same familiar alternatives |
-
-All the capabilities above remain **design hypotheses**. Their usefulness, required data, privacy implications, and technical feasibility must be validated during later design, prototyping, and testing activities.
+| Weekly recommendations board | Student GPS location, board's physical location | Geofencing — detects proximity to the board | Check-in prompt when near the board | Recommendation isn't missed just because the student didn't walk by |
+| Daily menu feed | Menu post timestamp, current date/time | Automatic expiration logic based on elapsed hours | Post auto-hidden/flagged once expired | Students never mistake yesterday's menú del día for today's |
+| Campus Food Map | Phone gyroscope/compass, GPS location, venue entrance coordinates | Real-time directional calculation | On-screen compass arrow pointing to the entrance | Helps students locate hard-to-find storefronts |
+| Lunch roulette | Budget, available time, pick history, accelerometer shake gesture | Randomization weighted against recent picks, triggered by shake | New suggestion generated instantly on shake | Breaks the "always the same spot" habit |
+| Today's Deal alerts | Real-time GPS location, available time, deal radius | Proximity-based relevance filtering | Notification sent only once physically close enough to act | Avoids notification fatigue |
+| Food passport | GPS location, venue coordinates | Location verification against claimed check-in | Auto-stamp confirmed only if GPS matches the venue | Prevents unverified/manual false stamps |
 
 ---
 
