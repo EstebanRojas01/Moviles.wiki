@@ -51,7 +51,7 @@ The activity followed the **divergence-convergence pattern** described in the co
 - **Participants:** Juan Esteban Rojas Castañeda, Camilo Molina, Kevin Alvarez, Juan Jose Murillo Aristizabal, Samuel Rozen
 - **Date:** August 21, 2026
 - **Duration:** 1 hour
-- **Tool:** [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17)
+- **Tool:** [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) for ideation and piggybacking; WhatsApp polls for dot voting in each round
 - **Supporting materials:** MS2 Wiki, Interview 1, Interview 3, Journey Map 1, and the nine concepts previously documented in MS2.
 
 #### Brainstorming Rules
