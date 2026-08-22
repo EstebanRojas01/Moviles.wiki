@@ -367,14 +367,6 @@ replace the completed visual template.
 
 **Evidence base:** [Interviews, empathy maps or journey maps used.]
 
-### Persona 3 — [Name or archetype]
-
-![Persona 3](IMAGE_URL)
-
-**Description:** [Two or three sentences describing the persona.]
-
-**Evidence base:** [Interviews, empathy maps or journey maps used.]
-
 ## 5. Solution Description (3 pts)
 
 <!--
