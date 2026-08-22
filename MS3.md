@@ -335,40 +335,47 @@ The finalist ideas were therefore not considered useless. They were retained as 
 - **Connection to the selected problem:** The map directly reflects the lack of a reliable and centralized guide to food options around campus. Relevant information is currently scattered across friends, Google, TikTok, reviews, and physical exploration.
 
 
-### Empathy Map 2 — [Prospective user/profile]
+### Empathy Map 2 — The Habit Loyalist
 
-**Prospective user:** [Brief identification]
+"I just go where I already know"
 
-![Empathy Map 2](IMAGE_URL)
+**Prospective user:** Student who defaults to the same establishment to avoid the risk of searching, grounded in Interview 1
 
-#### Interpretation
-
-- **Main insight:** [Your analysis]
-- **Connection to the selected problem:** [Your explanation]
-
-### Empathy Map 3 — [Prospective user/profile]
-
-**Prospective user:** [Brief identification]
-
-![Empathy Map 3](IMAGE_URL)
+<img width="402" height="551" alt="Captura de pantalla 2026-08-21 a la(s) 10 35 58 p m" src="https://github.com/user-attachments/assets/5b53c9d0-9355-4002-9d2b-89e52064a4d1" />
 
 #### Interpretation
 
 - **Main insight:** [Your analysis]
+
 - **Connection to the selected problem:** [Your explanation]
 
-### Empathy Map 4 — [Prospective user/profile]
+### Empathy Map 3 — The Diligent Verifier
 
-**Prospective user:** [Brief identification]
+"I research it, and I still can't find the door"
 
-![Empathy Map 4](IMAGE_URL)
+**Prospective user:** Student willing to research thoroughly but blocked at the final step of physically locating the venue, grounded in Interview 3
+
+<img width="402" height="551" alt="Captura de pantalla 2026-08-21 a la(s) 10 38 57 p m" src="https://github.com/user-attachments/assets/ccf1aaea-c214-48df-aab3-1b1bd2904803" />
 
 #### Interpretation
 
 - **Main insight:** [Your analysis]
+
 - **Connection to the selected problem:** [Your explanation]
 
-### Empathy Map 5 — The Between-Buildings Improviser
+### Empathy Map 4 — The Overwhelmed Comparer
+
+"Too many options, not enough clarity"
+
+**Prospective user:** Student paralyzed by too many scattered options, grounded in Journey Map 1 (Evaluate Alternatives stage) and the "Lunch roulette" brainstorming insight
+
+<img width="456" height="606" alt="Captura de pantalla 2026-08-21 a la(s) 10 41 31 p m" src="https://github.com/user-attachments/assets/726259de-cc53-4ca8-8f07-966b57007716" />
+
+#### Interpretation
+
+- **Main insight:** [Your analysis]
+
+- **Connection to the selected problem:** [Your explanation]### Empathy Map 5 — The Between-Buildings Improviser
 
 "I could have known this before leaving the classroom."
 
