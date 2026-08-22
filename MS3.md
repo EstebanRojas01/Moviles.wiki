@@ -246,18 +246,9 @@ for the semester. Clearly identify a selection technique taught in class.
 
 ## 3. Empathy Maps (2 pts)
 
-<!--
-Required minimum:
-- Teams of 5 or 6: 5 empathy maps
-- Teams of 4: 4 empathy maps
-- Teams of 3: 3 empathy maps
-
-Each map must represent a DIFFERENT prospective user and must use the course
-template. The Markdown tables below are a readable transcription; they do not
-replace the completed visual template.
--->
-
 ### Empathy Map 1 — Between-Classes Explorer
+
+**Created by:** Kevin David Alvarez Romero
 
 **Prospective user:** Between-classes explorer (research-based composite), grounded in Interviews 1 and 3 and Journey Map 1
 
