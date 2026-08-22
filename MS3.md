@@ -375,7 +375,9 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 - **Main insight:** [Your analysis]
 
-- **Connection to the selected problem:** [Your explanation]### Empathy Map 5 — The Between-Buildings Improviser
+- **Connection to the selected problem:** [Your explanation]
+
+### Empathy Map 5 — The Between-Buildings Improviser
 
 "I could have known this before leaving the classroom."
 
