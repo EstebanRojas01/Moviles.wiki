@@ -1,18 +1,5 @@
 ## 1. Brainstorming Process (1 pt)
 
-<!--
-WORKING DRAFT
-
-This section must describe a NEW MS3 brainstorming activity. Before the final
-submission:
-
-1. Perform the session described below.
-2. Keep only the ideas actually discussed or produced by the team.
-3. Replace every [TO COMPLETE] field.
-4. Upload the screenshots directly to GitHub.
-5. Remove this comment.
--->
-
 ### 1.1 Research Basis and Problem Framing
 
 **Problem context:**
