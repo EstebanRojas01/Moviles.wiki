@@ -291,9 +291,9 @@ template. The Markdown tables below are a readable transcription; they do not
 replace the completed visual template.
 -->
 
-### Empathy Map 1 — [Prospective user/profile]
+### Empathy Map 1 — Between-Classes Explorer
 
-**Prospective user:** [The Between-Classes Explorer]
+**Prospective user:** Between-classes explorer (research-based composite), grounded in Interviews 1 and 3 and Journey Map 1
 
 <img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/4126c761-7f31-4ca4-9171-f52cd0b7747e" />
 
