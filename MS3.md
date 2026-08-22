@@ -413,72 +413,104 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 ## 5. Solution Description (3 pts)
 
-<!--
-Describe the solution for the selected problem and explain, in general terms,
-how it would solve that problem.
--->
-
 ### 5.1 Selected Problem
 
-- **Problem statement:** <!-- Clear and concise statement. -->
-- **Prospective users affected:** <!-- Users or user groups. -->
-- **Context in which it occurs:** <!-- Relevant context. -->
-- **Main causes:** <!-- Research-supported causes. -->
-- **Main consequences:** <!-- Effects on prospective users. -->
-- **Supporting evidence:** <!-- Interviews, situations, journey maps, empathy maps. -->
+- **Problem statement:** Students who eat near campus can usually name the establishments around them, but they cannot find out what those establishments are offering *right now*. Today's menu, the current price, the length of the line, and whether a place is even open are only discoverable by walking there, which consumes the same break the student is trying to eat in.
+- **Prospective users affected:** Undergraduate students with short or irregular breaks, students with tight budgets, students with dietary restrictions, and students unfamiliar with the establishments outside their usual buildings.
+- **Context in which it occurs:** Between classes and after class, in and around campus, under a fixed time limit that the student cannot extend. The problem intensifies at peak hours, at the end of the month, in groups, and in the evening.
+- **Main causes:**
+  - Information about nearby establishments is distributed across friends, Google, TikTok, reviews, and physical exploration, with no single current source (`I3-S2`, `I3-S4`, `I6-Q3`).
+  - The information that changes daily (menu, price, availability, waiting time) is the information least likely to be published anywhere (`I6-Q4`, `I6-Q9`).
+  - Establishments inside campus and informal vendors have almost no presence on existing review platforms, and the ones outside are only reviewed when popular (`I6-Q3`, `I6-Q8`).
+  - Even when a place is known by name, its entrance or facade may not be recognizable (`I3-S3`).
+- **Main consequences:**
+  - Students fall back on familiar establishments rather than risk an unknown one (`I1-S2`).
+  - Decisions are made by proximity rather than preference, whatever is on the way wins (`I6-S1`).
+  - Group decisions with mixed budgets and dietary needs are resolved by walking, not comparing (`I6-S2`).
+  - Options collapse entirely outside peak hours, leaving vending machines (`I6-S3`).
+  - Establishments that depend on word of mouth remain invisible to most of the campus population (`I6-S4`).
+- **Supporting evidence:** Interviews 1, 3, and 6, Situations `I1-S1`–`I1-S4`, `I3-S1`–`I3-S4`, `I6-S1`–`I6-S4`, Journey Map 1 (stages 2-5), Empathy Maps 1-5, Personas Alex and Diego.
+
+---
 
 ### 5.2 Proposed Solution
 
-- **Solution name:** <!-- Name -->
-- **One-sentence concept:** <!-- Concise value proposition. -->
-- **Target users:** <!-- Primary prospective users/personas. -->
+- **Solution name:** UniEat - Daily Menu Feed
+- **One-sentence concept:** A shared mobile feed where establishments near campus publish what they are serving today, so students can see current dishes, prices, and availability before deciding where to walk.
+- **Target users:** Undergraduate students choosing where to eat near campus during a limited break, represented by the personas Alex (The Between-Classes Explorer) and Diego (The Between-Buildings Improviser).
 
-**General description:**  
-<!--
-Describe what the solution is and what experience or service it provides.
--->
+**General description:**
+
+UniEat organizes food information around the dimension that actually changes: the current day. Rather than maintaining a static directory of establishments, the application presents a feed of menu publications, each one attached to a moment in time.
+
+An establishment publishes its menú del día with the dishes offered, approximate prices, and a publication timestamp. Students browse the feed, filter it according to their constraints, and decide before leaving the classroom. Because every publication carries a timestamp, the system distinguishes current information from stale information automatically, and students can report changes when a publication no longer reflects reality.
+
+The feed does not attempt to replace friends, reviews, or exploration. It addresses the specific gap those channels cannot fill: what is available, at what price, right now.
+
+---
 
 ### 5.3 How the Solution Addresses the Problem
 
 | User need or pain point | Solution response | General operating mechanism | Expected user value | Evidence source |
 |---|---|---|---|---|
-| <!-- Need --> | <!-- Response --> | <!-- Mechanism --> | <!-- Value --> | <!-- Evidence --> |
-| <!-- Need --> | <!-- Response --> | <!-- Mechanism --> | <!-- Value --> | <!-- Evidence --> |
-| <!-- Need --> | <!-- Response --> | <!-- Mechanism --> | <!-- Value --> | <!-- Evidence --> |
-| <!-- Need --> | <!-- Response --> | <!-- Mechanism --> | <!-- Value --> | <!-- Evidence --> |
+| The student cannot find out today's menu or actual price without walking there | A feed of publications made by the establishments themselves on the current day | Establishments publish dishes and prices, publications appear ordered by recency | The decision happens before the walk, not during it | `I6-Q4`, `I6-Q9`, `I3-Q9` |
+| Information found somewhere may already be out of date | Every publication carries a timestamp and expires automatically | The system compares the publication time against the current time and hides or marks expired posts | The student never confuses yesterday's menu with today's | `I6-Q9`, `I3-S4` |
+| Missing information pushes students back to the familiar option | Current alternatives are visible in one place without requiring a search across several sources | A single feed replaces the combination of friends, Google, TikTok, and physical exploration | Trying something new stops being a gamble | `I1-S2`, `I3-S2` |
+| Budget and dietary constraints must be satisfied simultaneously, often for a group | Filters over the current publications by price range and dietary suitability | Filtering applied to the dishes actually published today, not to generic establishment labels | The group compares instead of walking | `I6-S2`, `I6-Q4` |
+| Establishments and vendors that publish nothing remain invisible | Any establishment near campus can publish, including small and informal vendors | A low-effort publication format accessible from a phone | Options that exist only through word of mouth become discoverable | `I6-Q3`, `I6-S4` |
+| Options appear to disappear outside peak hours | Publications indicate the window during which the offer is valid | Absence of a current publication is displayed explicitly rather than left ambiguous | The student knows whether nothing is open or simply nothing is posted | `I6-S3` |
+| A known name does not guarantee finding the entrance | Each publication links to the establishment's location and storefront reference | Map pin and storefront photograph attached to the establishment profile | The student reaches the correct door | `I3-S3` |
+
+---
 
 ### 5.4 Main Features and Smart Components
 
 | Feature | Core or smart feature | What it does | Required data or technology | User benefit | Research or brainstorming origin |
 |---|---|---|---|---|---|
-| <!-- Feature --> | <!-- Type --> | <!-- Description --> | <!-- Data/technology --> | <!-- Benefit --> | <!-- Source --> |
-| <!-- Feature --> | <!-- Type --> | <!-- Description --> | <!-- Data/technology --> | <!-- Benefit --> | <!-- Source --> |
-| <!-- Feature --> | <!-- Type --> | <!-- Description --> | <!-- Data/technology --> | <!-- Benefit --> | <!-- Source --> |
-| <!-- Feature --> | <!-- Type --> | <!-- Description --> | <!-- Data/technology --> | <!-- Benefit --> | <!-- Source --> |
+| Daily menu feed | Core | Displays the menus published by nearby establishments on the current day, ordered by recency | Establishment publications, timestamps, mobile client | One current source instead of several scattered ones | Selected idea, Section 2.5 |
+| Automatic publication expiry | **Smart** | Hides or marks a publication once its validity window has elapsed | Publication timestamp, current date and time, expiry logic | Removes the risk of acting on stale information | Section 1.5, Juan Esteban's complement |
+| Crowd-sourced menu correction | **Smart** | Lets students report that a published menu, price, or opening status is no longer accurate | Student reports, timestamps, conflict detection between reports | Keeps the feed accurate between publications | Section 1.5, "Report an update" |
+| Price and dietary filters | Core | Filters the current publications by price range and by dishes marked vegetarian or otherwise restricted | Dish-level tags supplied at publication | Makes group and budget decisions comparable | `I6-S2`, `I6-Q4`, Dietary needs tag |
+| Establishment profile with location reference | Core | Shows the exact pin, storefront photograph, and entrance description for the publishing establishment | Coordinates, storefront images | The student recognizes the place on arrival | `I3-S3`, Exact Entrance Finder |
+| Availability window indicator | Core | States the hours during which a publication applies and distinguishes "closed" from "not published" | Publication metadata, current time | Removes ambiguity in the evening | `I6-S3` |
+| Relevance-ordered feed | **Smart** | Prioritizes publications that fit the student's stated budget and typical schedule | Stated budget range, previous filter use, current time of day | The feed opens on what is actually viable | `I6-Q2`, Quick Match, Break-fit planner |
+
+---
 
 ### 5.5 General User Flow
 
-1. <!-- Starting situation or user need. -->
-2. <!-- First user interaction with the solution. -->
-3. <!-- Main action or decision. -->
-4. <!-- How the solution responds. -->
-5. <!-- Result for the user. -->
-6. <!-- Optional follow-up or feedback step. -->
+1. The student finishes a class and has a limited window in which to eat.
+2. The student opens UniEat and sees the publications made by nearby establishments today, most recent first.
+3. The student applies filters if needed: price range, dietary requirement, or currently open.
+4. The student compares the current dishes and prices across the visible publications.
+5. The student selects a publication and reviews the establishment's location, storefront photograph, and validity window.
+6. The student walks directly to the chosen place, having already decided.
+7. If the published information turns out to be inaccurate, the student reports it, and the correction becomes visible to the next student.
+
+---
 
 ### 5.6 Traceability to Research, Empathy Maps, and Personas
 
 | Solution decision | Research finding | Empathy map(s) | Persona(s) | Resulting feature or behavior |
 |---|---|---|---|---|
-| <!-- Decision --> | <!-- Finding --> | <!-- Map --> | <!-- Persona --> | <!-- Feature/behavior --> |
-| <!-- Decision --> | <!-- Finding --> | <!-- Map --> | <!-- Persona --> | <!-- Feature/behavior --> |
-| <!-- Decision --> | <!-- Finding --> | <!-- Map --> | <!-- Persona --> | <!-- Feature/behavior --> |
+| Organize the application around the current day rather than a static directory | The information students lack is the information that changes daily (`I6-Q4`, `I6-Q9`) | Map 5 | Diego | Daily menu feed |
+| Expire publications automatically | Cross-checking scattered sources costs more time than the decision is worth (`I3-S4`) | Maps 3, 4 | Alex | Timestamp-based expiry |
+| Show price at the level of the dish, not the establishment | Price is a primary criterion and is rarely published (`I1-S3`, `I3-S1`, `I6-Q2`) | Maps 1, 5 | Alex, Diego | Price filter over current publications |
+| Treat dietary needs as a filter over real dishes | A single vegetarian member reshaped an entire group's decision (`I6-S2`) | Map 5 | Diego | Dietary filter |
+| Attach location and storefront reference to every publication | Knowing a place exists does not mean being able to find it (`I3-S3`) | Map 3 | Alex | Establishment profile with pin and photograph |
+| Allow students to correct published information | Students already act as an informal information network (`I1-S1`, `I3-S2`, `I6-Q8`) | Maps 1, 2 | Alex | Crowd-sourced correction |
+| Make absence of information explicit | Students assume everything is closed rather than checking (`I6-S3`) | Map 5 | Diego | Availability window indicator |
+| Reduce the number of options shown to those that fit | Too many scattered options produce the same paralysis as too few | Map 4 | Alex | Relevance-ordered feed |
+
+---
 
 ### 5.7 General Resolution Summary
 
-<!--
-Write a cohesive closing paragraph explaining, from beginning to end, how the
-proposed solution would solve the selected problem for its prospective users.
--->
+The research did not find a shortage of places to eat near campus. It found a shortage of *current* information about them. Students know where the establishments are; what they cannot know, without walking there, is what is being served today, what it costs, how long the line is, and whether the place is open at all. Because that information is only obtainable on foot, it is obtained during the same break the student is trying to use, and the decision ends up being made by proximity rather than preference.
+
+UniEat responds by making the current day the organizing unit of the application. Establishments publish what they are offering, each publication carries a timestamp that determines how long it remains valid, students filter those publications by the constraints that actually bind them (price, dietary requirement, and time) and decide before leaving the classroom. When a publication stops matching reality, students correct it, and the correction reaches whoever looks next.
+
+The result is a shift in when the decision is made. Instead of discovering constraints by walking into them, the student arrives at an establishment already knowing what is there, what it costs, and how to find the entrance. For Alex, this means a short break spent eating rather than searching. For Diego, it means choosing deliberately instead of settling for whatever happened to be on the way.
 
 ## 6. Appendix - Additional Interview Conducted for MS3
 
