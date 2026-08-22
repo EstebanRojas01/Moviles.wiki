@@ -345,9 +345,9 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 #### Interpretation
 
-- **Main insight:** [Your analysis]
+- **Main insight:** She's not loyal to her usual place, she's loyal to certainty. She knows its price, quality, and distance already, so it always wins over anything unknown. (I1-S2, I1-S3)
 
-- **Connection to the selected problem:** [Your explanation]
+- **Connection to the selected problem:** This shows why students keep repeating the same place: not preference, but lack of information about the alternatives. A solution has to make trying something new feel as easy as going to the usual spot.
 
 ### Empathy Map 3 — The Diligent Verifier
 
@@ -359,9 +359,9 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 #### Interpretation
 
-- **Main insight:** [Your analysis]
+- **Main insight:** She does all the research right, but still can't find the place. The problem isn't information, it's finding the door. (I3-S3, I3-S4)
 
-- **Connection to the selected problem:** [Your explanation]
+- **Connection to the selected problem:** This shows the guide can't stop at recommendations. It also needs to help people physically find the place, with things like map pins and photos of the entrance.
 
 ### Empathy Map 4 — The Overwhelmed Comparer
 
@@ -373,9 +373,9 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 #### Interpretation
 
-- **Main insight:** [Your analysis]
+- **Main insight:** Too many options feels the same as no options. Without a way to compare fast, she gets stuck.
 
-- **Connection to the selected problem:** [Your explanation]
+- **Connection to the selected problem:** This shows the guide needs more than a long list of places. It needs filters or quick-decision tools, so more information doesn't turn into more stress.
 
 ### Empathy Map 5 — The Between-Buildings Improviser
 
