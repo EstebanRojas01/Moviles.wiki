@@ -404,8 +404,7 @@ The finalist ideas were therefore not considered useless. They were retained as 
 **Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 3 — The Between-Classes Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
 
 ### Persona 2 — [Name or archetype]
-
-![Persona 2](IMAGE_URL)
+<img width="1522" height="1636" alt="persona2" src="https://github.com/user-attachments/assets/3a766433-eb7b-421a-b2ba-4b6b3c481710" />
 
 **Description:** [Two or three sentences describing the persona.]
 
