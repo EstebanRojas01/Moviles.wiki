@@ -81,11 +81,6 @@ The inclusion of a smart feature in this table represents a design proposal. It 
 
 ### 1.3 Procedure Followed
 
-<!--
-Keep the following table in past tense only after the team actually performs
-these steps. Modify any step that differs from what really happened.
--->
-
 | Step | What the team did | Class concept or technique | Participants | Output |
 |---:|---|---|---|---|
 | 1 | Reviewed Interviews 1 and 3, their situations, Journey Map 1, the main insight, and the previous MS2 ideas. The team then confirmed the HMW question that would guide the session. | Empathize, define, research traceability, and HMW framing | All 5 team members | Shared evidence base and one design challenge |
