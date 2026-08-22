@@ -304,13 +304,12 @@ The finalist ideas were therefore not considered useless. They were retained as 
 | Round 2 screenshot | Reduction from 6 alternatives to 3 finalists. | Image below |
 | Final decision screenshot | Selection of Daily menu feed during Round 3. | Image below |
 
-<!-- Upload the three screenshots through the GitHub Wiki editor and replace the URLs below. -->
 
-![Decision process - Round 1](<img width="331" height="691" alt="image" src="https://github.com/user-attachments/assets/70994b3c-abc0-4019-befe-565880fafc8e" />)
+![Decision process - Round 1] (<img width="331" height="691" alt="image" src="https://github.com/user-attachments/assets/70994b3c-abc0-4019-befe-565880fafc8e" />)
 
-![Decision process - Round 2](<img width="338" height="427" alt="image" src="https://github.com/user-attachments/assets/f5974d4a-d5b7-4dba-ad72-530250a9536a" />)
+![Decision process - Round 2] (<img width="338" height="427" alt="image" src="https://github.com/user-attachments/assets/f5974d4a-d5b7-4dba-ad72-530250a9536a" />)
 
-![Decision process - Final selection](<img width="334" height="239" alt="image" src="https://github.com/user-attachments/assets/f026b9d3-86e0-43a3-b241-e46a5aca7804" />)
+![Decision process - Final selection] (<img width="334" height="239" alt="image" src="https://github.com/user-attachments/assets/f026b9d3-86e0-43a3-b241-e46a5aca7804" />)
 
 ---
 ---
