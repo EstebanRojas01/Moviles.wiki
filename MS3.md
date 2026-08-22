@@ -320,13 +320,14 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 ## 3. Empathy Maps (2 pts)
 
-### Empathy Map 1 — Between-Classes Explorer
+### Empathy Map 1 — The Time-Squeezed Explorer
 
-**Created by:** Kevin David Alvarez Romero
+"Can I make it there and back before my next class?"
 
-**Prospective user:** Between-classes explorer (research-based composite), grounded in Interviews 1 and 3 and Journey Map 1
+**Prospective user:** Student deciding where to eat during a short break, grounded in Interviews 1 and 3 and Journey Map 1
 
-<img width="2105" height="1489" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/4126c761-7f31-4ca4-9171-f52cd0b7747e" />
+<img width="408" height="531" alt="Empathy_Map_3_Composite_Draft" src="https://github.com/user-attachments/assets/cef7932b-1014-4b1b-9be5-828c7cf7d96a" />
+
 
 #### Interpretation
 
