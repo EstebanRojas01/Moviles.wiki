@@ -403,12 +403,13 @@ The finalist ideas were therefore not considered useless. They were retained as 
 
 **Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 3 — The Between-Classes Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
 
-### Persona 2 — [Name or archetype]
+### Persona 2 — Diego, The Between-Buildings Improviser
+
 <img width="1522" height="1636" alt="persona2" src="https://github.com/user-attachments/assets/3a766433-eb7b-421a-b2ba-4b6b3c481710" />
 
-**Description:** [Two or three sentences describing the persona.]
+**Description:** Diego is a composite persona built from Interview 6. He is an undergraduate student with a one-hour midday break and a tight budget who decides where to eat on foot. He can already name the places around him, but not the details that would let him choose between them: line length, today's price, or whether a place is even open. Without that information, he tends to end up wherever is easiest to reach instead of what he actually wants.
 
-**Evidence base:** [Interviews, empathy maps or journey maps used.]
+**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everything nearby closes.
 
 ## 5. Solution Description (3 pts)
 
