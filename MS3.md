@@ -467,3 +467,87 @@ Describe what the solution is and what experience or service it provides.
 Write a cohesive closing paragraph explaining, from beginning to end, how the
 proposed solution would solve the selected problem for its prospective users.
 -->
+
+## 6. Appendix - Additional Interview Conducted for MS3
+
+### 6.1 Purpose
+
+The MS2 research included five interviews, but only two of them (Interviews 1 and 3) addressed the problem selected for the semester. An additional interview was conducted during MS3 to expand the evidence base supporting the empathy maps and personas.
+
+The instrument used was the same one applied in Interview 3, so that the responses would remain comparable across participants studying the same problem.
+
+### 6.2 Interview 6 — Camilo Molina — No centralized guide to food options around campus
+
+**Participant:** Santiago, 19 years old, third semester of Ingeniería Industrial. On campus Monday to Friday, approximately 7:00 am to 5:00 pm.
+
+**Date:** August 21, 2026
+**Instrument:** Same question set as Interview 3
+**Format:** Interview notes (paraphrased responses, translated to English)
+
+| # | Question | Purpose |
+|---:|---|---|
+| 1 | Can you tell me about the last time you looked for a place to eat or drink near the university? | Explore a recent and specific experience related to finding food options near campus |
+| 2 | What were you looking for on that occasion, and which factors were important to you? | Identify the participant's needs and main decision criteria |
+| 3 | How did you find out about the food and drink options available at that moment? | Understand the channels currently used to discover nearby establishments |
+| 4 | What information did you have before making your decision, and what information was difficult to find? | Identify information gaps that may make the decision process harder |
+| 5 | What made you choose that establishment instead of another option? | Understand the priorities and trade-offs involved in choosing a place |
+| 6 | Can you describe a situation in which it was difficult to find a place that matched your needs near the university? | Discover specific problems, frustrations, and barriers experienced by the participant |
+| 7 | How do you usually discover food or drink establishments that you have not visited before? | Understand current discovery habits and alternative methods used by the participant |
+| 8 | Which sources of information or recommendations do you trust when choosing a place, and why? | Explore the role of trust in recommendations, advertisements, and online information |
+| 9 | Based on your experiences, what could make finding and choosing a food establishment near the university easier? | Identify unmet needs and improvement opportunities without suggesting a specific solution |
+
+### 6.3 Interview Notes
+
+**1.** Yesterday, between classes at 12. He went to Ajiaco y Frijoles, saw the line, turned around, and bought a bowl from the vendor in front of Centro Cívico instead. The decision took about five minutes but required walking between two buildings.
+
+**2.** Fast, cheap, and close to his next class. Ideally under fifteen thousand pesos. Line length is the most important factor — at 12:30 everything is packed and he only has one hour. If a place is outside campus, the walk back counts double.
+
+**3.** He did not look anything up. Inside campus he knows the four or five spots from walking past them for three semesters. Outside there are many more options but he only knows the ones he has been taken to. Much of what he eats comes from street vendors, which are not listed anywhere by definition, you only know about the bowl vendor because you have seen him standing there.
+
+**4.** He knew roughly what each place serves and roughly what it costs. He did not know whether the line was long, whether they had menú del día that day, or the actual prices. He also does not know which places offer anything vegetarian, even though friends ask him.
+
+**5.** Because the other place had a line and this one was on the way to his class. The choice was not about the food.
+
+**6.** End of the month, four people, one vegetarian, all short on money. They spent twenty minutes moving between spots outside and the cafeterías in other buildings before settling on empanadas from Saudade, the only option that worked for everyone. He noted that the information needed to solve this exists somewhere, but not anywhere reachable in the moment.
+
+A second difficulty occurs after 5:00 or 6:00 pm. Most places close, and if he stays for a project or waits out traffic in the library, his only remaining option is vending machines.
+
+**7.** Someone takes him there. There are shops in buildings where he has no classes that he has never entered in three semesters, and the situation is worse outside campus because there are more options and he knows fewer of them.
+
+**8.** Friends, mainly, because they know his budget and his schedule. Reviews are of little help — establishments inside campus have none, and those outside are only reviewed if they are popular, which usually means they are not the inexpensive ones he would choose.
+
+**9.** Current information above all: what is open now, today's menu and price, and how long the line is at a given hour. He also asked for a genuine vegetarian filter, meaning an actual dish rather than a label. He summarized his need as wanting to stop walking so much to find out something he could have known before leaving the classroom.
+
+### 6.4 Situations — Interview 6
+
+| Situation | What | How | Why |
+|---|---|---|---|
+| **1. Abandoning a queue for a street vendor** | Left Ajiaco y Frijoles without ordering and bought from a street vendor in front of Centro Cívico | Saw the length of the line, turned around, and chose a vendor that was on the way to his next class | With a one-hour break, waiting time matters more than the food itself, and there is no way to know the line length before walking there |
+| **2. Failing to reconcile a group's constraints** | Spent twenty minutes with three friends before settling on empanadas at the end of the month | Walked between establishments outside campus and cafeterías in other buildings, comparing prices and vegetarian options on foot | Budget limits and one vegetarian member had to be satisfied simultaneously, and no source combines current prices with dietary information |
+| **3. Losing all options after 5:00 pm** | Falls back to vending machines when he stays on campus in the evening | Does not search for alternatives, since he assumes everything nearby has closed | Opening hours are not published anywhere he can consult, so the absence of information is indistinguishable from the absence of options |
+| **4. Discovering places only through others** | Has never entered establishments located in buildings where he has no classes, after three semesters | Waits until a classmate or friend takes him somewhere new | Nothing prompts him to explore, and outside campus the number of unknown options is even larger |
+
+### 6.5 Evidence Key — Interview 6 (Santiago)
+
+| Code | Evidence |
+|---|---|
+| `I6-S1` | Abandoned the line at Ajiaco y Frijoles and bought from a street vendor because it was on the way to class |
+| `I6-S2` | Group lunch at the end of the month: four people, one vegetarian, twenty minutes of walking, resolved with empanadas |
+| `I6-S3` | After 5:00-6:00 pm his only remaining option on campus is vending machines |
+| `I6-S4` | Discovers new establishments only when someone takes him, buildings unentered after three semesters |
+| `I6-Q2` | Prioritizes speed, price under COP 15,000, and proximity to his next class; line length is the decisive factor |
+| `I6-Q3` | Street vendors form a significant part of what he eats and are not listed on any platform |
+| `I6-Q4` | Could not find out line length, whether there was menú del día, actual prices, or vegetarian availability |
+| `I6-Q8` | Trusts friends because they know his budget and schedule, reviews rarely cover inexpensive or on-campus options |
+| `I6-Q9` | Wants current information, what is open now, today's menu and price, line length, and a genuine vegetarian filter |
+
+### 6.6 Relationship to the Selected Solution
+
+This interview reinforces the direction selected in Section 2.5. When asked what would make finding food easier, the participant described current menus, current prices, and current availability without being prompted with any solution (`I6-Q9`). His difficulty was not a shortage of establishments but the absence of information that is valid at the moment of deciding (`I6-S1`, `I6-S3`).
+
+The interview also introduces findings not present in Interviews 1 and 3:
+
+- Waiting time is a decisive selection criterion, not a secondary one (`I6-S1`, `I6-Q2`).
+- Street vendors are a real part of the food landscape and are absent from every existing platform (`I6-Q3`).
+- Dietary requirements appear as a concrete group constraint rather than a hypothesis (`I6-S2`, `I6-Q4`).
+- Availability collapses in the evening, a time window not covered by the previous research (`I6-S3`).
