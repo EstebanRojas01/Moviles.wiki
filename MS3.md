@@ -177,66 +177,142 @@ The following nine concepts were already documented in MS2. They were reviewed a
 
 ## 2. Problem Descriptions and Decision Process (1 pt)
 
-<!--
-Explain how the team moved from divergence to convergence and selected ONE idea
-for the semester. Clearly identify a selection technique taught in class.
--->
+### 2.1 Decision Objective and Problem Dimensions
 
-### 2.1 Problems and Candidate Ideas Considered
+The purpose of this stage was to converge from the 17 ideas documented in Section 1 into one solution direction for the semester. All the alternatives addressed the same general design challenge, but they approached different dimensions of the problem identified during MS2.
 
-| # | Problem description | Prospective users | Evidence from MS2 | Candidate ideas |
+> **Design challenge:** How might we help university students quickly discover, compare, and locate diverse food options near campus using trustworthy and centralized information?
+
+| # | Problem dimension | Prospective users | Evidence from MS2 | Candidate ideas |
 |---:|---|---|---|---|
-| 1 | <!-- Problem --> | <!-- Users --> | <!-- Interviews/situations/journey maps --> | <!-- Ideas --> |
-| 2 | <!-- Problem --> | <!-- Users --> | <!-- Interviews/situations/journey maps --> | <!-- Ideas --> |
-| 3 | <!-- Problem --> | <!-- Users --> | <!-- Interviews/situations/journey maps --> | <!-- Ideas --> |
+| 1 | Information about nearby food options is fragmented across friends, social media, reviews, and physical exploration. Students lack one current place where they can discover and compare alternatives. | University students looking for food near campus, especially those unfamiliar with the available establishments. | `I1-S1`, `I1-S2`, `I1-S3`, `I3-S2`, `I3-S4`, `I3-Q9`; Journey Map 1, stages 2-4 and 6. | Weekly recommendations board, Daily menu feed, Campus Food Map, Food Category Filters, Today's Deal alerts, Report an update, Hidden gems feed. |
+| 2 | Students must make food decisions with limited time and budget. Distance, service speed, waiting time, and the number of available alternatives can make the decision difficult. | Students searching for food during short breaks or between classes. | `I1-S2`, `I1-S3`, `I1-Q5`, `I3-S1`; Journey Map 1, stages 1, 3, and 4. | "Craving" mailbox, Lunch roulette, Break-fit planner, Wait-time estimate, Group lunch matcher. |
+| 3 | Unfamiliar establishments can be difficult to trust or locate. Missing entrance information and uncertainty about recommendations encourage students to return to familiar places. | New students, students exploring unfamiliar areas, and students who depend on trusted recommendations or specific food requirements. | `I1-S2`, `I1-S4`, `I3-S3`, `I3-S4`; Journey Map 1, stages 5 and 6. | "The friend who knows" podium, Exact Entrance Finder, Student-to-student reviews, Dietary needs tag, Food passport. |
+
+The dimensions above were not treated as separate projects. They were used to understand how the 17 alternatives responded to different parts of the same research-based problem.
+
+---
 
 ### 2.2 Divergence-to-Convergence Strategy
 
-- **Divergence strategy used:** <!-- Explain how the solution space was expanded. -->
-- **Convergence strategy used:** <!-- Explain how the ideas were narrowed down. -->
-- **Selection technique taught in class:** <!-- Exact name. -->
-- **Why this technique was appropriate:** <!-- Justification. -->
-- **Who participated in the decision:** <!-- Team members. -->
+The decision process followed the divergence-convergence pattern presented in the [course material](https://se4ma.gitbook.io/book/chapter2/the-five-steps). Divergence was used to expand the solution space without prematurely evaluating the ideas, while convergence was used to progressively organize and reduce that space until one semester solution remained.
 
-### 2.3 Selection Criteria
+#### Divergence
 
-| Criterion | Definition | Weight or importance | Research-based justification |
-|---|---|---:|---|
-| <!-- Criterion 1 --> | <!-- Definition --> | <!-- Weight --> | <!-- Justification --> |
-| <!-- Criterion 2 --> | <!-- Definition --> | <!-- Weight --> | <!-- Justification --> |
-| <!-- Criterion 3 --> | <!-- Definition --> | <!-- Weight --> | <!-- Justification --> |
-| <!-- Criterion 4 --> | <!-- Definition --> | <!-- Weight --> | <!-- Justification --> |
+The process began with 12 independently generated ideas on the MS3 Padlet. During the subsequent idea-building round, the team used **piggybacking**: participants reviewed their teammates' proposals and added comments, smart extensions, or related ideas.
 
-### 2.4 Evaluation and Decision Results
+Five additional proposals were introduced during this stage, resulting in a complete divergent set of **17 ideas**. No proposal was eliminated before every contribution had been presented and documented.
 
+#### Convergence
 
-| Candidate solution | Criterion 1 | Criterion 2 | Criterion 3 | Criterion 4 | Total or votes | Result |
-|---|---:|---:|---:|---:|---:|---|
-| <!-- Solution 1 --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Total --> | <!-- Result --> |
-| <!-- Solution 2 --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Total --> | <!-- Result --> |
-| <!-- Solution 3 --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Total --> | <!-- Result --> |
-| <!-- Solution 4 --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Score --> | <!-- Total --> | <!-- Result --> |
+The team used **dot voting** as the main selection technique. The process was organized as a three-round funnel:
+
+1. Round 1 reduced the 17 ideas to 6 shortlisted alternatives.
+2. Round 2 reduced the 6 shortlisted alternatives to 3 finalists.
+3. Round 3 selected one idea as the semester solution.
+
+Each participant received a limited number of votes during each round. Participants could vote for any surviving idea, regardless of whether they had previously commented on it. Only the alternatives with the strongest team support advanced to the following round.
+
+- **Divergence techniques:** Independent brainstorming and piggybacking.
+- **Convergence technique:** Dot voting through a three-round funnel.
+- **Decision date:** August 21, 2026.
+- **Decision tool:** [MS3 Padlet board](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17).
+- **Participants:** Juan Esteban Rojas Castañeda, Camilo Molina, Kevin Alvarez, Juan Jose Murillo Aristizabal, and Samuel Rozen.
+- **Why this technique was appropriate:** Dot voting allowed every team member to participate in the decision while progressively narrowing a large set of alternatives. The three rounds also prevented the team from selecting a solution before reviewing the complete divergent set.
+
+---
+
+### 2.3 Qualitative Decision Considerations
+
+The team did not use a weighted decision matrix. Instead, the comments, discussion, and votes represented each participant's overall judgment of the ideas. The following qualitative considerations guided the comparison:
+
+| Decision consideration | Question applied during the discussion | Research-based justification |
+|---|---|---|
+| **Research alignment** | Does the idea respond directly to a need, behavior, or difficulty identified in the interviews or Journey Map 1? | The selected solution had to originate from the MS2 evidence rather than from an unsupported assumption. |
+| **Direct user value** | Would the idea help students discover or evaluate a viable food option more quickly? | Students currently use fragmented sources and may return to familiar establishments when information is incomplete (`I1-S2`, `I3-S2`). |
+| **Support for relevant decisions** | Does the idea provide useful information about food type, price, proximity, or available time? | These were recurring decision criteria in `I1-S3`, `I1-Q5`, and `I3-S1`. |
+| **Smart-feature potential** | Can contextual or usage data produce a useful recommendation, notification, update, or automatic response? | The MS3 activity required the team to examine how smart features could improve the generated solutions. |
+| **Coherence as a semester solution** | Can the idea operate as the central solution rather than only as an isolated supporting feature? | The convergence process had to result in one clearly identifiable semester idea. |
+
+These considerations supported the discussion but were not assigned artificial numerical weights. The official selection result came from the three dot-voting rounds.
+
+---
+
+### 2.4 Round-by-Round Decision Results
+
+| Stage | Input | Technique and activity | Result |
+|---|---:|---|---|
+| **Divergence** | 12 initial ideas | Independent brainstorming followed by piggybacking, comments, smart extensions, and five additional proposals. | 17 documented ideas. |
+| **Convergence - Round 1** | 17 ideas | First dot-voting round. | 6 shortlisted ideas: **Weekly recommendations board, Daily menu feed, Campus Food Map, Lunch roulette, Today's Deal alerts, and Food passport**. |
+| **Convergence - Round 2** | 6 ideas | The shortlisted ideas were complemented and evaluated through a second dot-voting round. | 3 finalists: **Weekly recommendations board, Lunch roulette, and Daily menu feed**. |
+| **Convergence - Round 3** | 3 finalists | The team reviewed the finalists and their smart-feature possibilities before casting the final votes. | Selected semester idea: **Daily menu feed**. |
+
+#### Finalist Comparison
+
+| Finalist | Main contribution | Smart-feature potential discussed | Final result |
+|---|---|---|---|
+| **Weekly recommendations board** | Centralizes recent student discoveries, prices, and orders while preserving word-of-mouth recommendations. | QR connection to a digital version, geofenced reminders, and removal of outdated recommendations. | Finalist; not selected in Round 3. |
+| **Lunch roulette** | Reduces decision effort by choosing an option according to budget and available time. | Compatibility filtering, weighted randomization, pick history, open status, and shake-to-reroll interaction. | Finalist; not selected in Round 3. |
+| **Daily menu feed** | Centralizes the current menus offered by nearby establishments in one shared feed. | Automatic post expiration using timestamps and crowd-sourced reports when menu information changes. | **Selected in Round 3.** |
+
+---
 
 ### 2.5 Selected Problem and Idea
 
-- **Selected problem:** <!-- Final problem statement. -->
-- **Selected idea:** <!-- Name and concise description. -->
-- **Decision rationale:** <!-- Explain why it obtained the best result. -->
-- **Research-based justification:** <!-- Link the decision to MS2 evidence. -->
-- **Why the other finalists were not selected:** <!-- Concise comparison. -->
+#### Selected Problem
+
+> University students looking for food around campus lack a centralized and current source where they can see what establishments are offering and quickly compare viable alternatives during their limited breaks.
+
+#### Selected Idea
+
+> **Daily menu feed:** a shared mobile feed where establishments near campus publish their current daily menus so students can review the available alternatives in one place.
+
+Each menu publication can include the establishment, available dishes, approximate price, publication time, and location. Its principal smart component uses the post timestamp and the current date and time to automatically hide or mark expired menus. Students may also report menu changes so that potentially outdated information can be reviewed.
+
+#### Decision Rationale
+
+**Daily menu feed** received the strongest support during the final dot-voting round. It was selected because it converts dispersed and time-sensitive information into a single actionable source that students can consult before deciding where to eat.
+
+The idea addresses the centralization problem while still supporting important comparison criteria such as food type and approximate price. The automatic-expiration mechanism also gives the solution a clear smart component: instead of displaying every publication indefinitely, the system uses contextual time data to prevent students from confusing an old menu with the current one.
+
+#### Research-Based Justification
+
+- When information about alternatives is missing, students may return to familiar establishments (`I1-S2`).
+- Food type, approximate price, and distance influence the decision (`I1-S3`).
+- Available time and expected service speed determine whether an option is viable (`I1-Q5`, `I3-S1`).
+- Students currently consult several disconnected sources, including friends, Google, TikTok, and user comments (`I3-S2`, `I3-S4`).
+- A participant proposed having a visible list of recommended establishments with approximate prices (`I3-Q9`).
+- Journey Map 1 identifies opportunities to centralize discovery and comparison information during stages 2, 3, and 4.
+
+#### Why the Other Finalists Were Not Selected
+
+- **Weekly recommendations board:** It preserves trusted word-of-mouth recommendations, but its physical location and weekly update cycle make it less immediate than a feed containing the options available on the current day. Its recommendation component may later complement the selected solution.
+- **Lunch roulette:** It directly reduces decision effort, but it depends on having reliable and current information about menus, prices, opening status, and available time. It can later become an optional "choose for me" interaction built on top of the information collected by the Daily menu feed.
+
+The finalist ideas were therefore not considered useless. They were retained as possible supporting features or future extensions, while **Daily menu feed** became the central solution direction for the semester.
+
+---
 
 ### 2.6 Evidence of the Decision Process
 
 | Evidence | What it demonstrates | Link or attachment |
 |---|---|---|
-| <!-- Evidence 1 --> | <!-- Explanation --> | <!-- URL --> |
-| <!-- Evidence 2 --> | <!-- Explanation --> | <!-- URL --> |
+| Complete MS3 idea inventory | The 17 alternatives considered before convergence. | [Section 1.4.2 - New and Refined Solutions](https://github.com/EstebanRojas01/Moviles/wiki/MS3#142-new-and-refined-solutions-from-the-ms3-round) |
+| Documented procedure | Participants, techniques, rounds, and the outcome of each stage. | [Section 1.3 - Procedure Followed](https://github.com/EstebanRojas01/Moviles/wiki/MS3#13-procedure-followed) |
+| MS3 Padlet board | Original cards, participant contributions, piggybacking comments, and voting activity. | [Brainstorming MS3](https://padlet.com/uniandes/brainstroming-ms3-24c6cvk08g2o6t17) |
+| Round 1 screenshot | Reduction from 17 ideas to 6 shortlisted alternatives. | Image below |
+| Round 2 screenshot | Reduction from 6 alternatives to 3 finalists. | Image below |
+| Final decision screenshot | Selection of Daily menu feed during Round 3. | Image below |
 
-<!--
-![Decision process — selection technique](https://github.com/user-attachments/assets/REPLACE_ME)
-![Decision process — final results](https://github.com/user-attachments/assets/REPLACE_ME)
--->
+<!-- Upload the three screenshots through the GitHub Wiki editor and replace the URLs below. -->
 
+![Decision process - Round 1](<img width="331" height="691" alt="image" src="https://github.com/user-attachments/assets/70994b3c-abc0-4019-befe-565880fafc8e" />)
+
+![Decision process - Round 2](<img width="338" height="427" alt="image" src="https://github.com/user-attachments/assets/f5974d4a-d5b7-4dba-ad72-530250a9536a" />)
+
+![Decision process - Final selection](<img width="334" height="239" alt="image" src="https://github.com/user-attachments/assets/f026b9d3-86e0-43a3-b241-e46a5aca7804" />)
+
+---
 ---
 
 ## 3. Empathy Maps (2 pts)
