@@ -368,16 +368,19 @@ The finalist ideas were therefore not considered useless. They were retained as 
 - **Main insight:** [Your analysis]
 - **Connection to the selected problem:** [Your explanation]
 
-### Empathy Map 5 — [Prospective user/profile]
+### Empathy Map 5 — The Between-Buildings Improviser
 
-**Prospective user:** [Brief identification]
+"I could have known this before leaving the classroom."
 
-![Empathy Map 5](IMAGE_URL)
+**Prospective user:** Student with a one-hour midday break and a tight budget, deciding on foot between campus and street options, grounded in Interview 6
+
+<img width="538" height="632" alt="Screenshot 2026-08-21 at 10 39 21 PM" src="https://github.com/user-attachments/assets/2568a6bf-1e60-4c5a-b581-39f29bd67942" />
+
 
 #### Interpretation
 
-- **Main insight:** [Your analysis]
-- **Connection to the selected problem:** [Your explanation]
+- **Main insight:** This user can already name the places around him; what he cannot know is anything that would let him **choose between them**. Line length, today's menu, the real price, and whether a place is even open are discovered on foot, inside the same hour he is trying to eat in. The decision ends up made by whatever is on the way rather than by what he actually wants.
+- **Connection to the selected problem:** Asked what would make finding food easier, he described current menus, current prices, and current availability without being prompted with any solution (`I6-Q9`). The map also extends the problem beyond Interviews 1 and 3: waiting time as a decisive criterion, street vendors that appear on no platform, dietary needs as a concrete group constraint, and the collapse of options after 5:00 pm.
 
 ---
 
