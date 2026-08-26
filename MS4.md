@@ -4,9 +4,11 @@
 
 <!-- 0 points but MANDATORY — if missing, the whole MS4 is not graded. Two short paragraphs. Owner: Samuel -->
 
-**Problem:** [TO COMPLETE — Samuel]
+## 1. Problem and Solution Descriptions
 
-**Solution:** [TO COMPLETE — Samuel]
+**Problem:** University students looking for food near campus have no centralized or current source showing what establishments are offering to eat *today*. Menus and prices change daily, but this information isn't captured by Google Maps, generic reviews, or word of mouth — by the time a student needs it, it's either outdated or simply missing.
+
+**Solution:** Daily menu feed, a shared mobile feed where establishments near campus publish their current daily menu — dish, approximate price, publication time, and location — so students can compare available alternatives in one place. Its main smart component compares the post's timestamp against the current date and time to automatically hide or flag expired menus, and students can report changes to keep the feed accurate throughout the day.
 
 ---
 
