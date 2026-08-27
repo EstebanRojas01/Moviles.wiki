@@ -1,5 +1,3 @@
-# MS4 — Integrating Analytics
-
 ## 1. Problem and Solution Descriptions
 
 **Problem:** University students looking for food near campus have no centralized or current source showing what establishments are offering to eat *today*. Menus and prices change daily, but this information isn't captured by Google Maps, generic reviews, or word of mouth — by the time a student needs it, it's either outdated or simply missing.
