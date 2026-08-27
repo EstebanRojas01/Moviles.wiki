@@ -10,18 +10,8 @@
 
 ## 2. Analytics Persona (1 pt)
 
-<!-- 
-Different from a MS3 prospective-user persona. This persona does NOT use the app —
-they use the DATA/analytics the app produces (e.g. a UniEat product manager, a
-partner restaurant owner, a university wellbeing office). Use the official template
-from Chapter 3 of the book. Owner: Kevin
--->
+<img width="1522" height="1637" alt="Persona_Template" src="https://github.com/user-attachments/assets/4e319dd6-551b-48d8-bf23-0bdb680c9fcd" />
 
-**Name/Role:** [TO COMPLETE]
-**What they do:** [TO COMPLETE]
-**What decisions they make using data:** [TO COMPLETE]
-**What questions they need answered:** [TO COMPLETE]
-**What data/reports they'd want from UniEat:** [TO COMPLETE]
 
 ---
 
