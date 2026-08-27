@@ -114,8 +114,10 @@ Type* (1): combination of two or more types
 -->
 
 ### Juan Esteban Rojas Castañeda
-- **Type 2:** [TO COMPLETE]
-- **Type 3:** [TO COMPLETE]
+
+- **Type 2 (Direct user experience improvement):** Do students who view a menu post within the first hour after it's published report it as outdated less often than those who view it later — suggesting that menu freshness directly reduces friction in their decision-making?
+
+- **Type 3 (New or deprecated/updated features):** Would adding a "still accurate" confirmation button (letting students confirm a menu is still correct, not just report it as outdated) reduce false expirations and increase trust in the feed compared to only having a "report outdated" option?
 
 ### Camilo Andres Molina Plata
 - **Type 2:** [TO COMPLETE]
