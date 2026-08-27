@@ -25,14 +25,14 @@ Use the template from the course slides — verify field names match exactly.
 ### Juan Esteban Rojas Castañeda
 
 **PAS 1**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- Problem: A menu post can become inaccurate during the day even before it expires — an item sells out or the price changes, but the post still shows as valid.
+- Alternative: (a) rely only on the automatic time-based expiration; (b) let students flag a specific item as unavailable; (c) require establishments to manually update the post in real time.
+- Solution: Add a quick "this item is no longer available" report option for students, which lowers the post's visibility before its full expiration window ends.
 
 **PAS 2**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- Problem: An establishment may forget or delay posting its daily menu, leaving a silent gap that looks the same as "nothing to eat here today" to students browsing the feed.
+- Alternative: (a) do nothing and let the gap go unnoticed; (b) send the establishment a daily reminder to post; (c) show an explicit "no menu posted today" state instead of just an empty listing.
+- Solution: Send a consistent daily reminder notification to registered establishments each morning, and mark unposted venues explicitly instead of leaving them blank.
 
 ### Camilo Andres Molina Plata
 
