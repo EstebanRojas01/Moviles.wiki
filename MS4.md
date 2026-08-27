@@ -11,6 +11,7 @@
 ## 2. Analytics Persona (1 pt)
 
 <img width="700" src="https://github.com/user-attachments/assets/4e319dd6-551b-48d8-bf23-0bdb680c9fcd" alt="Analytics Persona — Don Álvaro" />
+
 ---
 
 ## 3. Problems-Alternative-Solution (PAS) Hypotheses (2 pts)
