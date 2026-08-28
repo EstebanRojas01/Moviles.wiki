@@ -119,8 +119,10 @@ Type* (1): combination of two or more types
 - **Type 3 (New or deprecated/updated features):** Would adding a crowd-updated waiting-time indicator to menu publications reduce the percentage of selections followed within ten minutes by either a "line too long" report or the selection of a different establishment, compared with the current feed without that indicator?
 
 ### Juan Jose Murillo Aristizabal
-- **Type 3:** [TO COMPLETE]
-- **Type 4:** [TO COMPLETE]
+- **Type 3:** Would replacing free-text menu entries with a structured form requiring price range, category, and dietary tags raise the share of posts students can filter and compare directly, compared with the free-text format used today?
+**Why Type 3:** The answer decides whether UniEat keeps free-text posting or replaces it with a structured form. That's a call about adding, changing, or dropping a piece of functionality,and we ask the question to decide on implementing a new feature or updating an existing one.
+- **Type 4:** Which food categories and price ranges draw the most student attention across the feed, information UniEat could package as demand insight for restaurants or vendors deciding whether to open near campus?
+**Why Type 4:** The student who generates this data gets nothing back from the answer. The value goes to an establishment or vendor deciding where to set up shop, using UniEat's aggregated data about what students actually want.
 
 ### Samuel David Rozen Mogollon
 - **Type 1:** [TO COMPLETE]
