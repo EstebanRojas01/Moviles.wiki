@@ -74,14 +74,14 @@ Use the template from the course slides — verify field names match exactly.
 ### Samuel David Rozen Mogollon
 
 **PAS 9**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- **Problem**: The feed is needed exactly where and when the phone works worst. Students check it while walking out of a building around midday, when the campus network is saturated and the device may switch to mobile data. If the request fails or takes too long, the student loses the window and falls back to the usual place, which is the behavior the feed exists to replace.
+- **Alternative**: (a) keep the feed online-only and show a spinner or an error when the request fails; (b) retry silently in the background until the network recovers; (c) keep the last successfully loaded feed on the device and serve it while the connection is unavailable.
+- **Solution**: Store the last loaded feed locally and display it immediately when the network fails, labeled with the time it was retrieved and with publications already past their expiration hidden. The student sees something usable instead of a blank screen, and always knows how old what he is reading is.
 
 **PAS 10**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- **Problem**: Many small establishments near campus accept only cash or a single transfer app, and that is not part of the publication. A student can choose correctly on dish, price and distance, walk there, and be unable to pay, losing the same break the feed was supposed to protect.
+- **Alternative**: (a) leave it out and let the student ask on arrival; (b) let students report the accepted payment methods after visiting; (c) make accepted payment methods a field of the establishment profile, filled once at registration and attached automatically to every publication.
+- **Solution**: Add accepted payment methods as a one-time field in the establishment profile, shown on every publication and available as a feed filter, with a post-visit correction option for students when the information is outdated.
 
 ---
 
