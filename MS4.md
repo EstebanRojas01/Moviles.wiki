@@ -86,7 +86,7 @@ Use the template from the course slides — verify field names match exactly.
 ---
 
 ## 4. Context Canvas (3 pts)
-<img width="2398" height="1265" alt="context drawio" src="https://github.com/user-attachments/assets/fd086cea-a861-4b05-ba5a-7646bd19fe9a" />
+<img width="4000" height="1265" alt="context drawio" src="https://github.com/user-attachments/assets/fd086cea-a861-4b05-ba5a-7646bd19fe9a" />
 
 
 
