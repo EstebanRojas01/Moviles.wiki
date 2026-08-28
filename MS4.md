@@ -61,14 +61,15 @@ Use the template from the course slides — verify field names match exactly.
 ### Juan Jose Murillo Aristizabal
 
 **PAS 7**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- **Problem:** Establishments write their menu as free text, so the same dish or dietary condition gets written differently from one post to the next. Interview participants said they think about food type and price before trying somewhere new, and one asked directly for a list of places with approximate prices, but free text makes that kind of comparison hard to build.
+- **Alternative:** Leave menus as free text and let students read and compare each post by hand, or guess structure from the text after it's posted, using keyword matching, or ask establishments to fill in a short form with fixed fields before the post goes live.
+- **Solution:** A structured posting form for establishments, with required fields for category, price range, and dietary tags, so every post in the feed can actually be filtered and compared instead of just read one by one.
 
 **PAS 8**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- **Problem:** Before trying somewhere new, students look for signs it'll be worth it. Interview participants described checking Google reviews, TikTok, and comments, or relying only on what a friend has told them. A new establishment on the daily menu feed starts with none of that, so a good post can still get skipped simply because nobody has vouched for it yet.
+- **Alternative:** Give no trust signal at all and let students build confidence through trial and error, or have a moderation team check each post before it goes live, or let students confirm after their visit whether the post matched what they found, and turn that into a visible score.
+- **Solution:** Add a simple accuracy score to each establishment, built from how often recent visitors confirm a post matched reality, so new or unknown places on the feed carry some of the reassurance a friend's recommendation gives today.
+
 
 ### Samuel David Rozen Mogollon
 
