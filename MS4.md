@@ -86,23 +86,9 @@ Use the template from the course slides — verify field names match exactly.
 ---
 
 ## 4. Context Canvas (3 pts)
+<img width="2398" height="1265" alt="context drawio" src="https://github.com/user-attachments/assets/fd086cea-a861-4b05-ba5a-7646bd19fe9a" />
 
-<!-- 
-Frames the solution in its business/data context: who decides, what data exists,
-what's currently known vs. unknown. Use the official template from Chapter 3 of
-the book — fields below are a placeholder structure, verify against the real one.
-This is a consolidation task — better done by 1-2 people once individual parts
-(PAS, personas) are ready. Suggested owners: Kevin + Samuel
--->
 
-**Decision-maker(s):** [TO COMPLETE]
-**Business objective:** [TO COMPLETE]
-**Users/Stakeholders:** [TO COMPLETE]
-**Available data sources:** [TO COMPLETE]
-**Key metrics of interest:** [TO COMPLETE]
-**Known constraints/assumptions:** [TO COMPLETE]
-
----
 
 ## 5. Business Questions (3 pts)
 
