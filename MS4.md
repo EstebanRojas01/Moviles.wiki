@@ -125,8 +125,11 @@ Type* (1): combination of two or more types
 **Why Type 4:** The student who generates this data gets nothing back from the answer. The value goes to an establishment or vendor deciding where to set up shop, using UniEat's aggregated data about what students actually want.
 
 ### Samuel David Rozen Mogollon
-- **Type 1:** [TO COMPLETE]
-- **Type\*:** [TO COMPLETE]
+- **Type 1 (App's telemetry):** When and under which conditions does the feed fail to load or take longer than expected — broken down by hour of the day, connection type, device model and OS version — and what share of sessions ends without a single publication being displayed?
+**Why Type 1:** It is answered entirely with the app's own instrumentation. No user opinion is involved and the object of study is the technical behavior of UniEat itself, not the food or the establishments.
+
+- **Type\*:** Do sessions affected by slow or failed feed loads during the midday peak end without any menu selection more often than unaffected sessions, and would serving a locally cached copy of the last valid feed reduce that abandonment?
+**Why Type\*:** It combines three types. The first half is Type 1, since latency and error rates come from telemetry. The outcome measured — the student leaving without choosing anything — is Type 2. And the answer decides whether we build the local cache, which makes it Type 3 as well.
 
 ---
 
