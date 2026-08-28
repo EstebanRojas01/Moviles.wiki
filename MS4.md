@@ -35,14 +35,14 @@ Use the template from the course slides — verify field names match exactly.
 ### Camilo Andres Molina Plata
 
 **PAS 3**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- Problem: A student can pick the right establishment from the feed and still lose break time locating it on arrival. Many of these venues are small, unfamiliar to students who have not been there before, and clustered close together with little or no signage, so identifying the correct one among several neighboring options is not obvious. Students in their first semesters carry the most of this cost, since they have the least accumulated knowledge of the area.
+- Alternative: Rely on the address text and an external map application; let students who have already visited submit a short description or photo of how to identify the place, require a storefront photo and verified pin as a mandatory field at registration, or make the photo optional but surface it as a completeness signal on the listing.
+- Solution: Make the storefront photo and verified location optional at registration, but display listing completeness on the feed so that publications without them appear visibly weaker, and show both next to the menu publication when present. This lets the student see what they are looking for before leaving, without blocking small establishments from onboarding.
 
 **PAS 4**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+- Problem: Establishments post their daily menu without any way to tell whether it reached students or influenced anyone's decision. Posting takes effort every morning and returns nothing observable, so a venue that sees no visible result has little reason to keep doing it. This is a retention problem on the supply side: a feed with fewer active publishers is worth less to students, which in turn reduces the traffic that would justify posting.
+- Alternative: Leave the establishment with no feedback and rely on daily reminders alone; send a periodic summary by email or message outside the app, or give the establishment a simple in-app view of how its recent publications performed.
+- Solution: Provide establishments with a minimal performance view showing how many students saw each publication, how many opened it, and how many confirmed arrival, so that posting produces visible evidence of reach rather than only effort.
 
 ### Kevin David Alvarez Romero
 
