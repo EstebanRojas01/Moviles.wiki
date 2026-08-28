@@ -123,8 +123,8 @@ Type* (1): combination of two or more types
 - **Type 3 (New or deprecated/updated features):** Would adding a "still accurate" confirmation button (letting students confirm a menu is still correct, not just report it as outdated) reduce false expirations and increase trust in the feed compared to only having a "report outdated" option?
 
 ### Camilo Andres Molina Plata
-- **Type 2:** [TO COMPLETE]
-- **Type 2:** [TO COMPLETE]
+- **Type 2 (Direct user experience improvement):** Do publications from establishments with a storefront photo and verified location get selected more often than publications without them, when both appear in the same feed session for the same student?
+- **Type 2 (Direct user experience improvement):** Among students who select a publication and then travel to the establishment, does the rate of abandonment or "couldn't find it" reports differ between listings with complete location information and listings without?
 
 ### Kevin David Alvarez Romero
 
