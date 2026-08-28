@@ -47,14 +47,16 @@ Use the template from the course slides — verify field names match exactly.
 ### Kevin David Alvarez Romero
 
 **PAS 5**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+
+- **Problem:** Students with short breaks need to identify a food option that simultaneously fits their budget, available time, location, and dietary requirements. However, this information is currently scattered across friends, social media, generic reviews, and physical exploration, making comparison slow and uncertain.
+- **Alternatives:** Students currently ask friends for recommendations, search across Google reviews or social media, walk between establishments to compare options in person, or return to a familiar place when the search requires too much time and effort.
+- **Solution:** Provide a relevance-ordered view of today's valid menu publications. The feed filters out expired posts and ranks the remaining alternatives according to the student's selected budget, dietary requirements, current location, and available minutes. Each result explains which constraints it satisfies.
 
 **PAS 6**
-- Problem: [TO COMPLETE]
-- Alternative: [TO COMPLETE]
-- Solution: [TO COMPLETE]
+
+- **Problem:** Knowing today's menu and price is not enough for students with limited breaks because the publication does not indicate the current queue or expected service time. A student may select an apparently suitable establishment, walk there, find a long line, and lose a significant part of the available break.
+- **Alternatives:** Students currently walk to the establishment to inspect the line, ask friends whether the place is crowded, abandon the establishment after arriving, or choose whatever alternative is already on the way to their next class.
+- **Solution:** Add a crowd-updated waiting-time indicator to each current menu publication. The estimate uses recent student reports and historical reports from the same time of day, while older reports automatically lose relevance so that the displayed estimate reflects current conditions.
 
 ### Juan Jose Murillo Aristizabal
 
@@ -124,8 +126,10 @@ Type* (1): combination of two or more types
 - **Type 2:** [TO COMPLETE]
 
 ### Kevin David Alvarez Romero
-- **Type 2:** [TO COMPLETE]
-- **Type 3:** [TO COMPLETE]
+
+- **Type 2 (Direct user experience improvement):** Which currently valid menu publication should UniEat place first for a student, given their selected budget, dietary requirements, current location, and available minutes, so that they can choose a feasible option without manually comparing every publication?
+
+- **Type 3 (New or deprecated/updated features):** Would adding a crowd-updated waiting-time indicator to menu publications reduce the percentage of selections followed within ten minutes by either a "line too long" report or the selection of a different establishment, compared with the current feed without that indicator?
 
 ### Juan Jose Murillo Aristizabal
 - **Type 3:** [TO COMPLETE]
@@ -153,9 +157,9 @@ did the Context Canvas, for consistency.
 | 2 | [TO COMPLETE] | 2 | [TO COMPLETE] | [TO COMPLETE] |
 | 3 | [TO COMPLETE] | 2 | [TO COMPLETE] | [TO COMPLETE] |
 | 4 | [TO COMPLETE] | 2 | [TO COMPLETE] | [TO COMPLETE] |
-| 5 | [TO COMPLETE] | 2 | [TO COMPLETE] | [TO COMPLETE] |
+| 5 | Which currently valid menu publication should UniEat place first for a student, given their selected budget, dietary requirements, current location, and available minutes, so that they can choose a feasible option without manually comparing every publication? | 2 | Current valid menu publications: dish, price, dietary tags, publication and expiration timestamps, establishment coordinates; student-selected budget, dietary requirements and available minutes; device location with permission | Personalized ranked feed with a highlighted top recommendation and an explanation of the constraints it satisfies |
 | 6 | [TO COMPLETE] | 3 | [TO COMPLETE] | [TO COMPLETE] |
-| 7 | [TO COMPLETE] | 3 | [TO COMPLETE] | [TO COMPLETE] |
+| 7 | Would adding a crowd-updated waiting-time indicator to menu publications reduce the percentage of selections followed within ten minutes by either a "line too long" report or the selection of a different establishment, compared with the current feed without that indicator? | 3 | A/B-test cohort, initial and subsequent menu selections, interaction timestamps, "line too long" reports and waiting-time indicator interactions | Comparative bar chart showing reselection or long-line-report rates for the feed with and without the waiting-time indicator |
 | 8 | [TO COMPLETE] | 3 | [TO COMPLETE] | [TO COMPLETE] |
 | 9 | [TO COMPLETE] | 4 | [TO COMPLETE] | [TO COMPLETE] |
 | 10 | [TO COMPLETE] | * | [TO COMPLETE] | [TO COMPLETE] |
