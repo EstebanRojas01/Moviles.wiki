@@ -157,6 +157,7 @@ did the Context Canvas, for consistency.
 | 10 | Do sessions affected by slow or failed feed loads during the midday peak end without any menu selection more often than unaffected sessions, and would serving a locally cached copy of the last valid feed reduce that abandonment? | * | Load latency and error events per session; session outcome (selection made or session closed with no selection); A/B cohort assignment (cache enabled or disabled); cache-hit events with the age of the served copy | Dual-axis chart per hour of the day: line for median load latency and bars for the no-selection rate, with cohort comparison between the cached and non-cached versions |
 
 ### Graphical version of the VD-map
-<img width="2732" height="1094" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/0718c21e-21ab-42c9-ae6c-1aa0c5ea95bb" />
+
+<img width="2732" height="1094" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/cb412135-7608-46ed-a9a4-5098b6fe0855" />
 
 **Link to online version:** https://drive.google.com/file/d/1Pz2kCxq76iG9qwEMgiix0MqkGkczfAtf/view?usp=sharing
