@@ -159,4 +159,4 @@ did the Context Canvas, for consistency.
 ### Graphical version of the VD-map
 <img width="2732" height="1094" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/0718c21e-21ab-42c9-ae6c-1aa0c5ea95bb" />
 
-**Link to online version:** https://drive.google.com/file/d/1dMkb67w5oSXg4sc-_YLiPltdr17Hphtr/view?usp=sharing
+**Link to online version:** https://drive.google.com/file/d/1Pz2kCxq76iG9qwEMgiix0MqkGkczfAtf/view?usp=sharing
