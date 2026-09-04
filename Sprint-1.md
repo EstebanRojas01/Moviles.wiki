@@ -563,7 +563,16 @@ The processing below specifies how raw records become the information required b
 
 | ID | User Action | System Response | Execution Context | Author |
 |---|---|---|---|---|
-| FS-01 | | | | |
+| FS-01 | [PAS-01 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Esteban Rojas Castañeda |
+| FS-02 | [PAS-02 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Esteban Rojas Castañeda |
+| FS-03 | From a selected menu publication, the student opens the establishment's location card. | Displays the map pin, storefront photograph and entrance description available in the profile, each with its last update time. Explicitly labels any missing reference and any unresolved location discrepancy report. | Student on campus during a short break, walking between buildings, possibly with location permission denied (area selected manually) and on congested campus Wi-Fi. | Camilo Andres Molina Plata |
+| FS-04 | An establishment owner opens the performance view for one of their publications from the last seven days. | Displays impressions, detail openings and student-reported arrivals for that publication, each accompanied by its definition, and shows an insufficient-data state where counts are too low to be meaningful. | Owner on a mobile device during or shortly after service hours, on mobile data, reviewing a publication that has already expired. | Camilo Andres Molina Plata |
+| FS-05 | [PAS-05 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Kevin David Alvarez Romero |
+| FS-06 | [PAS-06 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Kevin David Alvarez Romero |
+| FS-07 | [PAS-07 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
+| FS-08 | [PAS-08 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
+| FS-09 | [PAS-09 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Samuel David Rozen Mogollon |
+| FS-10 | [PAS-10 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Samuel David Rozen Mogollon |
 
 <!-- Completar hasta FS-10.
      Cubrir las funciones y actores del alcance definido. -->
@@ -574,6 +583,22 @@ The processing below specifies how raw records become the information required b
 
 <!-- Mínimo: 10 escenarios.
      Para cada escenario, utilizar la siguiente ficha. -->
+
+### QS-03 - Location card with incomplete profile references
+
+- **Quality attributes:** Usability, information correctness, availability.
+- **App status and context:** The student has selected a publication and requests entrance guidance. The establishment profile contains a map pin but no storefront photograph.
+- **Changes in the context:** A location discrepancy reported by a previous student remains unresolved.
+- **System reaction:** Renders the available references within 2 seconds, states which reference is missing instead of leaving a blank field, and displays the pending-report notice clearly distinguished from a confirmed correction.
+- **Author:** Camilo Andres Molina Plata
+
+### QS-04 - Performance view under degraded connectivity
+
+- **Quality attributes:** Performance, availability, information correctness.
+- **App status and context:** The owner opens the publication performance view over an intermittent mobile connection, with 28 days of publication history stored.
+- **Changes in the context:** The metrics request times out before completing.
+- **System reaction:** Displays the last successfully retrieved figures together with their retrieval time, never a partial or silently stale total, and refreshes automatically when connectivity returns.
+- **Author:** Camilo Andres Molina Plata
 
 ### QS-01 — [Scenario Name]
 
