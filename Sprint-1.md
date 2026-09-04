@@ -567,8 +567,8 @@ The processing below specifies how raw records become the information required b
 | FS-02 | [PAS-02 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Esteban Rojas Castañeda |
 | FS-03 | From a selected menu publication, the student opens the establishment's location card. | Displays the map pin, storefront photograph and entrance description available in the profile, each with its last update time. Explicitly labels any missing reference and any unresolved location discrepancy report. | Student on campus during a short break, walking between buildings, possibly with location permission denied (area selected manually) and on congested campus Wi-Fi. | Camilo Andres Molina Plata |
 | FS-04 | An establishment owner opens the performance view for one of their publications from the last seven days. | Displays impressions, detail openings and student-reported arrivals for that publication, each accompanied by its definition, and shows an insufficient-data state where counts are too low to be meaningful. | Owner on a mobile device during or shortly after service hours, on mobile data, reviewing a publication that has already expired. | Camilo Andres Molina Plata |
-| FS-05 | [PAS-05 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Kevin David Alvarez Romero |
-| FS-06 | [PAS-06 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Kevin David Alvarez Romero |
+| FS-05 | During a midday break, Diego opens today's feed, manually selects the campus area near his next class, sets a maximum budget of COP 15,000, selects **Vegetarian** for one member of his group, enters 40 available minutes, and opens one of the compatible publications. | UniEat removes expired or withdrawn publications and presents the currently valid options whose declared price and dietary information satisfy the selected constraints. It orders them using the selected area and available travel- and waiting-time estimates, explains which constraints each result matches, and labels approximate or missing information. A publication with unknown dietary information is not presented as a confirmed vegetarian match, and the applied filters remain active when Diego returns to the feed. | Diego and three classmates are deciding where to eat during their midday break; one classmate is vegetarian. Precise-location permission is unavailable, so Diego selects the area manually. Current publications contain both complete and incomplete travel, dietary, and waiting information. | Kevin David Alvarez Romero |
+| FS-06 | From a current menu publication, Diego opens the establishment's waiting-time information before deciding whether to walk there. | UniEat shows the supported waiting-time estimate together with its freshness and number of eligible reports, clearly identifies it as an estimate, and keeps the menu and location actions available. If the available reports do not satisfy the configured coverage rule, it displays **Insufficient information** instead of producing an unsupported numeric value. | Diego is choosing lunch before leaving campus and has limited time before his next class. The selected menu publication is still valid, but the quantity and age of recent waiting reports may vary. Historical reports from comparable periods may be available; the estimation method remains a design hypothesis to validate. | Kevin David Alvarez Romero |
 | FS-07 | [PAS-07 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
 | FS-08 | [PAS-08 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
 | FS-09 | [PAS-09 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Samuel David Rozen Mogollon |
@@ -599,6 +599,22 @@ The processing below specifies how raw records become the information required b
 - **Changes in the context:** The metrics request times out before completing.
 - **System reaction:** Displays the last successfully retrieved figures together with their retrieval time, never a partial or silently stale total, and refreshes automatically when connectivity returns.
 - **Author:** Camilo Andres Molina Plata
+
+### QS-05 — Fast comparison under time pressure
+
+- **Quality attributes:** Usability, performance, information correctness.
+- **App status and context:** Diego has opened today's feed during a midday break. Valid publications are loaded, precise-location permission is unavailable, and he needs to consider a COP 15,000 budget, a vegetarian requirement, a manually selected campus area, and 40 available minutes.
+- **Changes in the context:** While walking between buildings and using the phone with one hand, Diego applies the four constraints, opens a compatible publication, and returns to the feed.
+- **System reaction:** Under nominal connectivity, the application updates the eligible results within 2 seconds, keeps all active constraints visible, and preserves the filters and scroll position when Diego returns. It distinguishes exact matches, estimates, and missing information. If no publication satisfies all mandatory constraints, it displays an explicit zero-results state and does not silently relax the budget or dietary requirement.
+- **Author:** Kevin David Alvarez Romero
+
+### QS-06 — Waiting estimate becomes unsupported
+
+- **Quality attributes:** Information correctness, usability, availability.
+- **App status and context:** Diego is viewing a valid menu publication whose waiting-time card currently contains an estimate based on eligible recent reports and comparable historical information.
+- **Changes in the context:** The reports supporting the estimate pass the configured freshness limit, leaving insufficient evidence to maintain the previously displayed value.
+- **System reaction:** No later than 1 second after receiving the refreshed report status, the application replaces the unsupported numeric estimate with **Insufficient information**, shows the age and number of eligible reports, and never presents the previous value as current. The menu and location information remain available. When sufficient eligible reports become available again, the estimate is recalculated and displayed with its new update time.
+- **Author:** Kevin David Alvarez Romero
 
 ### QS-01 — [Scenario Name]
 
