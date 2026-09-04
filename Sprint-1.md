@@ -134,14 +134,135 @@ No subscription price, revenue forecast, or willingness-to-pay result is assumed
 
 ## 2. Problems, Alternatives and Solutions
 
-<!-- Mínimo: 10 PAS. Reutilizar y revisar los 10 existentes en MS4.
-     Usar tablas legibles e identificar al autor de cada PAS. -->
+This section consolidates the ten PAS hypotheses developed in [MS4][pas-ms4], preserving two contributions per team member.
 
-| ID | Problem | Alternatives | Selected Solution | Justification | Author |
-|---|---|---|---|---|---|
-| PAS-01 | | | | | |
+Each entry identifies a problem, alternative approaches, a proposed solution, and its rationale. The evidence basis distinguishes interview findings from anticipated operational or contextual risks.
 
-<!-- Completar hasta PAS-10. -->
+All proposed solutions remain design hypotheses. Interview evidence supports the underlying needs; their effectiveness requires subsequent evaluation. Alternatives include documented current practices and, for anticipated product risks, design approaches considered by the team.
+
+### 2.1 Juan Esteban Rojas Castañeda
+
+#### PAS-01 — Menu Information Changes Before Expiration
+
+| Field | Description |
+|---|---|
+| **Problem** | A menu publication may become inaccurate before its validity window ends. A dish could sell out or its price could change while students still see the original information. |
+| **Alternatives** | Rely on automatic expiration; depend on establishments manually updating every change; or allow students to report discrepancies after visiting. |
+| **Solution hypothesis** | Provide a quick reporting option for unavailable dishes or price discrepancies. Flag affected publications and reduce their visibility, identifying the information as a reported change pending confirmation. |
+| **Rationale** | Student reports could warn others about changes that time-based expiration alone cannot detect. |
+| **Evidence basis** | Anticipated information-maintenance risk identified in MS4 PAS 1. Interview 6 supports the need for current menus and prices, but does not validate this reporting mechanism. |
+
+#### PAS-02 — Missing Daily Publications
+
+| Field | Description |
+|---|---|
+| **Problem** | An establishment may forget or delay publishing its daily menu. Without an explicit status, students could interpret the missing publication as an absence of food options. |
+| **Alternatives** | Leave the listing empty; remind establishments to publish; or display an explicit status when no current menu exists. |
+| **Solution hypothesis** | Send registered establishments a daily publication reminder and display “No menu published today” when a current publication is missing. Maintain opening status separately. |
+| **Rationale** | Reminders could support consistent publishing, while an explicit status helps students understand what information is available. |
+| **Evidence basis** | Publication consistency is an operational hypothesis from MS4 PAS 2. Santiago's account of uncertainty about evening options motivates clearer availability information ([I6-S3][pas-i6]). |
+
+### 2.2 Camilo Andres Molina Plata
+
+#### PAS-03 — Recognizing the Establishment on Arrival
+
+| Field | Description |
+|---|---|
+| **Problem** | A student may know an establishment's name and still struggle to recognize its entrance, spending additional time searching after choosing where to eat. |
+| **Alternatives** | Follow an address using an external map; consult descriptions or photographs shared by previous visitors; require complete location references during registration; or allow optional references and identify missing information. |
+| **Solution hypothesis** | Allow establishments to add a precise location reference, storefront photograph, and entrance description. Display available references alongside menu publications and indicate which details are missing. Keep supplementary location references optional during registration. |
+| **Rationale** | Visual and location references could help students recognize the correct entrance while keeping initial registration manageable for establishments. |
+| **Evidence basis** | Allison described difficulty locating a recommended establishment because its facade and signage were unclear ([I3-S3][pas-i3]). The proposed registration approach remains a design choice. |
+
+#### PAS-04 — Understanding the Results of Publishing
+
+| Field | Description |
+|---|---|
+| **Problem** | Establishment owners may be reluctant to maintain daily publications if they cannot observe whether students interact with them. The effect on continued participation remains uncertain. |
+| **Alternatives** | Provide no performance feedback; send periodic summaries outside the application; or offer a basic performance view within UniEat. |
+| **Solution hypothesis** | Provide a free basic dashboard showing each publication's impressions, detail openings, and student-reported arrivals. Present each metric with a clear definition. |
+| **Rationale** | Visible engagement information could help owners assess the usefulness of publishing and identify posts that attract attention. These metrics describe application interactions and reported visits. |
+| **Evidence basis** | Establishment-participation hypothesis from MS4 PAS 4. It requires validation with owners. Free basic metrics are consistent with the proposed business model in Section 1.6. |
+
+### 2.3 Kevin David Alvarez Romero
+
+#### PAS-05 — Comparing Options Under Multiple Constraints
+
+| Field | Description |
+|---|---|
+| **Problem** | Students with limited breaks need food options compatible with their budget, location, available time, and dietary requirements. Gathering this information from several sources makes comparison difficult. |
+| **Alternatives** | Ask friends, consult reviews or social media, walk between establishments, or return to a familiar option. These practices appear in the food-related interviews. |
+| **Solution hypothesis** | Filter out expired publications and order the remaining options using the student's selected constraints and available menu information. Explain the matching criteria and identify missing information. Treat time compatibility as an estimate dependent on available travel and waiting information. |
+| **Rationale** | Comparing relevant publications in one place could reduce the effort required to identify a suitable option. |
+| **Evidence basis** | Cristal and Allison described price and location criteria ([I1-S3][pas-i1], [I3-S1][pas-i3]). Santiago described a group struggling to reconcile budget and vegetarian requirements ([I6-S2][pas-i6]). |
+
+#### PAS-06 — Uncertainty About Waiting Time
+
+| Field | Description |
+|---|---|
+| **Problem** | A menu and price may fit a student's needs, but a long queue can make the establishment impractical within the available break. Discovering the queue after walking there adds further time pressure. |
+| **Alternatives** | Inspect the queue in person, ask friends about current conditions, leave after seeing the line, or choose another establishment along the route to class. |
+| **Solution hypothesis** | Add a waiting-time estimate to current menu publications using recent student reports and historical reports from comparable periods. Reduce the influence of older reports, display information freshness, and show “Insufficient information” when an estimate cannot be supported. |
+| **Rationale** | An estimate could help students consider waiting conditions before travelling and reduce avoidable changes of destination. |
+| **Evidence basis** | Santiago abandoned a queue and chose a vendor on his way to class. He identified line length as a decisive factor ([I6-S1, I6-Q2, I6-Q9][pas-i6]). The estimation method remains unvalidated. |
+
+### 2.4 Juan Jose Murillo Aristizabal
+
+#### PAS-07 — Comparable Menu Information
+
+| Field | Description |
+|---|---|
+| **Problem** | Students need comparable food and price information. If publications use unrestricted text, inconsistent descriptions may make reliable filtering and comparison difficult. |
+| **Alternatives** | Use free-text menus and require manual comparison; extract categories and prices from text; or collect information through a structured publication form. |
+| **Solution hypothesis** | Provide structured fields for dishes, category, price or clearly identified price range, and dietary information. Allow establishments to indicate when dietary information is unknown. Use these fields consistently in filters and comparisons. |
+| **Rationale** | Consistent fields could make publications easier to compare and reduce ambiguity in search results. |
+| **Evidence basis** | Price and food-type needs appear in [I1-S3][pas-i1]; dietary comparison appears in [I6-S2 and I6-Q4][pas-i6]. Inconsistent free-text publications are an anticipated design risk from MS4 PAS 7. |
+
+#### PAS-08 — Confidence in Published Information
+
+| Field | Description |
+|---|---|
+| **Problem** | Students seek reassurance before choosing unfamiliar establishments. A publication alone may not provide enough confidence that its information matches what they will find. |
+| **Alternatives** | Consult friends and external reviews, as described in the interviews; moderate publications before displaying them; or collect confirmations from students after their visits. |
+| **Solution hypothesis** | Provide a menu-information accuracy score based on recent post-visit confirmations. Show the number of confirmations supporting it and display “Insufficient confirmations” for establishments without enough evidence. |
+| **Rationale** | Feedback about whether publications matched visitors' experiences could help students assess information reliability. The score would describe menu-information accuracy, separately from food quality. |
+| **Evidence basis** | Allison described consulting reviews, videos, comments, and recommendations ([I3-S4][pas-i3]). These findings support the need for confidence; the scoring mechanism is the hypothesis proposed in MS4 PAS 8. |
+
+### 2.5 Samuel David Rozen Mogollon
+
+#### PAS-09 — Access During Connectivity Interruptions
+
+| Field | Description |
+|---|---|
+| **Problem** | A student consulting the feed during a short break may encounter a slow or unavailable connection. Failure to retrieve publications could prevent comparison when the information is needed. |
+| **Alternatives** | Require an active connection and display an error; retry requests until connectivity returns; or display a locally stored copy of the last successfully loaded feed. |
+| **Solution hypothesis** | Store the last successfully retrieved feed and display it during connectivity interruptions. Show its retrieval time, hide publications whose validity windows have ended, and refresh the information when connectivity returns. |
+| **Rationale** | A dated local copy could preserve access to useful information during an interruption. Its displayed age helps students assess how current it is. |
+| **Evidence basis** | Contextual design hypothesis from MS4 PAS 9. Network congestion, switching conditions, and their frequency have not been measured. Cached publications may have changed since retrieval even if their validity windows remain open. |
+
+#### PAS-10 — Knowing Accepted Payment Methods
+
+| Field | Description |
+|---|---|
+| **Problem** | A student could select an establishment that matches their food preferences and budget but arrive with a payment method the establishment does not accept. |
+| **Alternatives** | Check accepted methods on arrival; consult information reported by previous visitors; or obtain the information directly from establishments through their profiles. |
+| **Solution hypothesis** | Include accepted payment methods in the establishment profile, display them with menu publications, and support filtering by payment method. Allow establishments to update the field and students to report discrepancies. |
+| **Rationale** | Making payment information available before travelling could help students identify another practical constraint during comparison. |
+| **Evidence basis** | Anticipated compatibility risk from MS4 PAS 10. The existing food-related interviews do not establish the prevalence of payment restrictions or their impact. This hypothesis requires further validation. |
+
+---
+
+**Research references**
+
+- **Interview 1 — Cristal:** conducted by Juan Esteban Rojas Castañeda.
+- **Interview 3 — Allison:** conducted by Kevin Alvarez.
+- **Interview 6 — Santiago:** conducted by Camilo Molina.
+- Evidence codes preserve the identifiers used in the previous deliverables.
+
+[pas-ms4]: https://github.com/EstebanRojas01/Moviles/wiki/MS4#3-problems-alternative-solution-pas-hypotheses-2-pts
+[pas-i1]: https://github.com/EstebanRojas01/Moviles/wiki/MS2#situations--interview-1
+[pas-i3]: https://github.com/EstebanRojas01/Moviles/wiki/MS2#situations--interview-3
+[pas-i6]: https://github.com/EstebanRojas01/Moviles/wiki/MS3#65-evidence-key--interview-6-santiago
 
 ---
 
