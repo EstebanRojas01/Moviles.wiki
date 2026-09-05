@@ -339,8 +339,6 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 ## 5. Empathy Maps
 
-## 5. Empathy Maps
-
 The five maps below were produced in MS3 and are reproduced here with three changes: an explicit source matrix, a text transcription of the four quadrants of each map, and the removal of solution assumptions from Map 4. Each map states the interview it rests on and the team member who built it.
 
 Every map follows the required four-quadrant structure — **Thinks, Sees, Feels, Does** — and describes a prospective user of UniEat deciding where to eat near campus.
@@ -375,7 +373,6 @@ This means the maps represent three documented participants rather than three in
 
 ![Empathy Map 1 — The Time-Squeezed Explorer](https://github.com/user-attachments/assets/cef7932b-1014-4b1b-9be5-828c7cf7d96a)
 
-**Original / full-resolution file:** [Enlace]
 
 | Quadrant | Content | Evidence |
 |---|---|---|
@@ -401,7 +398,6 @@ This means the maps represent three documented participants rather than three in
 
 ![Empathy Map 2 — The Habit Loyalist](https://github.com/user-attachments/assets/5b53c9d0-9355-4002-9d2b-89e52064a4d1)
 
-**Original / full-resolution file:** [Enlace]
 
 | Quadrant | Content | Evidence |
 |---|---|---|
@@ -427,7 +423,6 @@ This means the maps represent three documented participants rather than three in
 
 ![Empathy Map 3 — The Diligent Verifier](https://github.com/user-attachments/assets/ccf1aaea-c214-48df-aab3-1b1bd2904803)
 
-**Original / full-resolution file:** [Enlace]
 
 | Quadrant | Content | Evidence |
 |---|---|---|
@@ -454,7 +449,6 @@ This means the maps represent three documented participants rather than three in
 
 ![Empathy Map 4 — The Constrained Comparer](https://github.com/user-attachments/assets/726259de-cc53-4ca8-8f07-966b57007716)
 
-**Original / full-resolution file:** [Enlace]
 
 | Quadrant | Content | Evidence |
 |---|---|---|
@@ -482,7 +476,6 @@ This means the maps represent three documented participants rather than three in
 
 ![Empathy Map 5 — The Between-Buildings Improviser](https://github.com/user-attachments/assets/2568a6bf-1e60-4c5a-b581-39f29bd67942)
 
-**Original / full-resolution file:** [Enlace]
 
 | Quadrant | Content | Evidence |
 |---|---|---|
