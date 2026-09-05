@@ -281,7 +281,7 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 ### 3.1 Complete Context Canvas
 
-<img width="2398" height="1301" alt="contextcanva" src="https://github.com/user-attachments/assets/78560bb8-6c3f-43fd-bdc7-a61bd99383cc" />
+<img width="400" height="1300" alt="contextcanva" src="https://github.com/user-attachments/assets/89c2926b-11e9-4a2f-913e-b7fd6ee8997d" />
 
 
 ### 3.2 Contextual Constraints and Design Implications
