@@ -305,10 +305,6 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 ## 4. Personas
 
-<!-- Mínimo: 2 prospective personas + 1 analytics persona.
-     Usar la plantilla proporcionada por el curso.
-     En cada persona: fuentes y responsables. -->
-
 ### 4.1 Alex — The Between-Classes Explorer
 <img width="1600" height="1705" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/d913605b-d634-4867-84e8-1e7ac3688445" />
 
@@ -921,7 +917,7 @@ Work for this sprint was split by wiki section. Each section has an issue in the
 | MS3 | Empathy Map 4 incorporated solution assumptions | The map was re-grounded in `I6-S2`; the solution statements were removed and relocated to PAS-05 and PAS-07 | §5.5, §2.3, §2.4 |
 | MS3 | Empathy maps reuse the same interviews | The source matrix is now explicit, Map 4 was re-anchored to Interview 6, and the reuse is documented as a study limitation | §5.1 |
 | MS3 | Authorship of artifacts was not stated | Every empathy map states its author and its interviewer | §5.1 |
-| MS4 | Diagram images were hard to read | Each map links its full-resolution original and transcribes its four quadrants in text | §5.2–§5.6 |
+| MS4 | Diagram images were hard to read | Each empathy map was replaced with a legible full-size image, and its four quadrants are transcribed in text so the content does not depend on reading the image | §5.2–§5.6 |
 | MS4 | PAS: table format is recommended for legibility | All ten PAS hypotheses are now presented as Field/Description tables instead of prose | §2.1–§2.5 |
 | MS4 | Context Canvas: constraints could be more specific and contextual | Rewrote the three Constraints columns as research-grounded statements instead of restated design goals | §3.2 |
 | MS4 | Context Canvas: the picture provided was not clear / low quality | Replaced the canvas image with a new version and paired it with the written constraints in §3.2 so the content doesn't depend on reading the image alone | §3.1 |
