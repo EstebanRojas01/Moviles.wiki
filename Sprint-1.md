@@ -668,10 +668,9 @@ These questions have two explicitly identified purposes. They are counted only i
 
 ### 7.1 Complete VD Map
 
-<img width="900" height="600" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/b8c27bb0-c6b1-4174-8530-791081df1668" />
+<img width="3072" height="1763" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/cf0d60ca-1146-44a2-8d03-4b4147b2949e" />
 
-
-**Original / full-resolution file:** https://drive.google.com/file/d/1Pz2kCxq76iG9qwEMgiix0MqkGkczfAtf/view
+**Original / full-resolution file:** https://drive.google.com/file/d/1rPdgjpztV61G0HJKC3Q9rKHjgCTarEkS/view?usp=sharing
 
 ### 7.2 Data Sources and Availability
 
