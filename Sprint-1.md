@@ -280,18 +280,26 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 ## 3. Context Canvas
 
 ### 3.1 Complete Context Canvas
-<!-- Incluir todos los campos de la plantilla MS3-O1
-     mencionada en la guía. -->
 
-[Insert readable Context Canvas image]
+<img width="2398" height="1301" alt="contextcanva" src="https://github.com/user-attachments/assets/78560bb8-6c3f-43fd-bdc7-a61bd99383cc" />
 
-**Original / full-resolution file:** [Enlace]
 
 ### 3.2 Contextual Constraints and Design Implications
-<!-- Precisar las restricciones del contexto real de uso
-     y cómo afectan las decisiones de diseño. -->
 
-**Authors:** [Responsables]
+**Establishment staff.** They publish menus mid-shift, usually with one hand free and no training on the app. That rules out any onboarding flow or multi-step form: the publish screen has to fit on a single view, ask only for what the Menu Publications Service needs, and let a staff member go live with one tap.
+
+**Students on a short break.** They only have a few seconds of attention between classes to decide where to eat. Filters need to sit on the screen as tappable chips instead of a settings menu, and the feed itself has to be scannable at a glance rather than force the student to open each post to compare it.
+
+**Campus connectivity.** Wifi and cellular signal drop out inside certain buildings and stairwells. The app can't assume a live connection every time it opens, so it keeps a local cache of the last-viewed feed and the student's last-used filters, so browsing keeps working the moment signal returns, even mid-session.
+
+**Denied permissions.** Students can decline location or camera access. Without location, the feed falls back to a full list instead of one sorted by distance. Without camera access, a student can still file a "this post is outdated" report, just without a photo attached.
+
+**Clock reliability.** An establishment's device clock can be wrong or drift from the server's. Since the feed depends on comparing a post's timestamp to the current time, expiration can't run off whatever time the establishment's phone reports. The Expiration Engine treats the client's timestamp as informational only and computes expiration against server time.
+
+**Traffic pattern.** Posting and reading both spike around the class-break windows described above, not evenly through the day. The Menu Publications and Expiration services need to be sized for that burst, or the feed lags right when the most students are checking it.
+
+
+**Authors:** Juan Jose Murillo Aristizabal
 
 ---
 
