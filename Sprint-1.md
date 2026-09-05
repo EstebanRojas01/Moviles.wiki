@@ -866,6 +866,7 @@ The video addresses five ethical dimensions of UniEat, each linked to a design d
 
 ### 11.1 Sprint Planning and Kanban Board
 
+- **GitHub Project / Kanban:** [Sprint 1 — Solution Context and Design](https://github.com/users/cmolina12/projects/1)
 - **Sprint milestone:** [Sprint 1](https://github.com/EstebanRojas01/Moviles/milestone/2)
 - **Issues:** [Sprint 1 issues](https://github.com/EstebanRojas01/Moviles/issues?q=is%3Aissue+milestone%3A%22Sprint+1%22)
 
