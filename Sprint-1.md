@@ -800,7 +800,9 @@ The processing below specifies how raw records become the information required b
 ## 10. Ethics Video
 
 **Video link:** https://drive.google.com/file/d/1JFhH1PLw7c0KhmAYRgxePxNDXZvkWbv-/view?usp=sharing
+
 **Duration:** 7:54 minutes
+
 **Participants:** Juan Esteban Rojas Castañeda, Camilo Andres Molina Plata, Kevin David Alvarez Romero, Juan Jose Murillo Aristizabal, Samuel David Rozen Mogollon
 
 ### 10.1 Ethical Considerations Addressed
