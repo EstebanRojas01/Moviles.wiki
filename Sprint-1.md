@@ -302,10 +302,13 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 **Description:** Diego is a composite persona built from Interview 6. He is an undergraduate student with a one-hour midday break and a tight budget who decides where to eat on foot. He can already name the places around him, but not the details that would let him choose between them: line length, today's price, or whether a place is even open. Without that information, he tends to end up wherever is easiest to reach instead of what he actually wants.
 
-**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everything nearby closes.
+**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everythin
+
+g nearby closes.
 
 ### 4.3 Analytics Persona — Don Álvaro
-<img width="700" src="https://github.com/user-attachments/assets/aead9ff8-5ca3-432f-bbb4-7f1187f67df8" alt="Analytics Persona — Don Álvaro" />
+
+<img width="700" src="https://github.com/user-attachments/assets/95ff91ed-7750-44c6-a006-926b56b128d2" alt="Analytics Persona — Don Álvaro" />
 
 ## 5. Empathy Maps
 
