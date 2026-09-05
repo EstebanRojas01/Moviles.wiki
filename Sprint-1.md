@@ -306,44 +306,188 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 **Description:** Alex is a research-based composite persona representing an undergraduate student who searches for food near campus during short breaks. Alex wants to explore new establishments but needs trustworthy information about price, food type, walking time, service speed, and the exact entrance. When this information is incomplete, Alex usually returns to a familiar option.
 
-**Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 3 — The Between-Classes Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
+**Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 1 — The Time-Squeezed Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
 
 ### 4.2 Diego — The Between-Buildings Improviser
 <img width="1522" height="1636" alt="persona2" src="https://github.com/user-attachments/assets/3a766433-eb7b-421a-b2ba-4b6b3c481710" />
 
 **Description:** Diego is a composite persona built from Interview 6. He is an undergraduate student with a one-hour midday break and a tight budget who decides where to eat on foot. He can already name the places around him, but not the details that would let him choose between them: line length, today's price, or whether a place is even open. Without that information, he tends to end up wherever is easiest to reach instead of what he actually wants.
 
-**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everythin
-
-g nearby closes.
+**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everything nearby closes.
 
 ### 4.3 Analytics Persona — Don Álvaro
 
 <img width="700" src="https://github.com/user-attachments/assets/95ff91ed-7750-44c6-a006-926b56b128d2" alt="Analytics Persona — Don Álvaro" />
-
 ## 5. Empathy Maps
 
-<!-- Mínimo: 4 mapas; actualmente existen 5.
-     Cada mapa debe incluir Thinks, Sees, Feels y Does,
-     relacionados con el problema seleccionado.
-     Añadir fuentes, autor e imagen legible con enlace al original. -->
+The five maps below were produced in MS3 and are reproduced here with three changes: an explicit source matrix, a text transcription of the four quadrants of each map, and the removal of solution assumptions from Map 4. Each map states the interview it rests on and the team member who built it.
 
-### 5.1 The Time-Squeezed Explorer
+Every map follows the required four-quadrant structure — **Thinks, Sees, Feels, Does** — and describes a prospective user of UniEat deciding where to eat near campus.
 
-### 5.2 The Habit Loyalist
+### 5.1 Sources, Authorship and Study Limitation
 
-### 5.3 The Diligent Verifier
+| Map | Prospective user | Primary evidence | Secondary evidence | Author |
+|---|---|---|---|---|
+| 1 — The Time-Squeezed Explorer | Student deciding during a short break | Interview 1 (Cristal) | Interview 3 (Allison), Journey Map 1 | Juan Esteban Rojas Castañeda |
+| 2 — The Habit Loyalist | Student who defaults to the same establishment | Interview 1 (Cristal) | — | Juan Esteban Rojas Castañeda |
+| 3 — The Diligent Verifier | Student who researches but cannot find the entrance | Interview 3 (Allison) | — | Juan Esteban Rojas Castañeda |
+| 4 — The Constrained Comparer | Student comparing options under several simultaneous constraints | Interview 6 (Santiago) | Interview 1, Interview 3 | Juan Esteban Rojas Castañeda |
+| 5 — The Between-Buildings Improviser | Student with a one-hour break deciding on foot | Interview 6 (Santiago) | — | Camilo Andres Molina Plata |
 
-### 5.4 The Overwhelmed Comparer
+**Interviewers.** Interview 1 was conducted by Juan Esteban Rojas Castañeda, Interview 3 by Kevin Alvarez, and Interview 6 by Camilo Molina. Full transcripts and situation codes are linked in §12.1.
 
-### 5.5 The Between-Buildings Improviser
+**Limitation.** The five maps rest on three interviews. MS2 produced five interviews, but only two of them (1 and 3) addressed food options near campus, so Interview 6 was conducted during MS3 to widen the base. Maps 1 to 3 still draw on Interviews 1 and 3, and Maps 4 and 5 draw on Interview 6.
 
-<!-- Revisar especialmente los supuestos de solución del mapa 4.
-     Cada perspectiva debe tener respaldo identificable;
-     no presentar inferencias como declaraciones de entrevistados. -->
+This means the maps represent three documented participants rather than three independently sampled user segments. They are useful for identifying distinct decision situations, not for establishing how common each situation is across the student population. Widening the evidence base with additional food-focused interviews is a pending research task recorded in §12.3.
+
+**About the transcriptions.** The image is the artifact of record for each map. The tables below transcribe its four quadrants so the content stays readable regardless of image rendering, and so each entry can be traced to an evidence code.
 
 ---
 
+### 5.2 Empathy Map 1 — The Time-Squeezed Explorer
+
+> "Can I make it there and back before my next class?"
+
+**Prospective user:** A student deciding where to eat during a short break between classes.
+**Evidence base:** Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1.
+**Author:** Juan Esteban Rojas Castañeda.
+
+![Empathy Map 1 — The Time-Squeezed Explorer](https://github.com/user-attachments/assets/cef7932b-1014-4b1b-9be5-828c7cf7d96a)
+
+**Original / full-resolution file:** [Enlace]
+
+| Quadrant | Content | Evidence |
+|---|---|---|
+| **Thinks** | Whether the walk, the queue and the meal fit inside the break; whether an unfamiliar place is worth the risk of running out of time. | `I1-Q5`, `I1-S2` |
+| **Sees** | Classmates mentioning places they have tried; Google results, TikTok content and comments; establishments she walks past without knowing their prices. | `I1-S1`, `I3-S2`, `I3-S4` |
+| **Feels** | Time pressure during the break, and reluctance to spend it on a place that may not fit her budget or schedule. | `I1-S3`, `I3-S1` |
+| **Does** | Asks classmates, estimates the distance, and returns to a place she already knows when the alternatives are unclear. | `I1-S1`, `I1-S3`, `I1-S2` |
+
+**Interpretation**
+
+- **Main insight:** the budget that binds this user is made of both money and minutes. Knowing that an establishment exists is not sufficient; the information must allow her to compare it and reach the right entrance inside the break.
+- **Connection to the selected problem:** the information she needs is spread across classmates, Google, TikTok and physical exploration, and none of those sources reliably delivers it at the moment of deciding.
+
+---
+
+### 5.3 Empathy Map 2 — The Habit Loyalist
+
+> "I just go where I already know."
+
+**Prospective user:** A student who defaults to the same establishment rather than take on the uncertainty of an unfamiliar one.
+**Evidence base:** Interview 1 (Cristal).
+**Author:** Juan Esteban Rojas Castañeda.
+
+![Empathy Map 2 — The Habit Loyalist](https://github.com/user-attachments/assets/5b53c9d0-9355-4002-9d2b-89e52064a4d1)
+
+**Original / full-resolution file:** [Enlace]
+
+| Quadrant | Content | Evidence |
+|---|---|---|
+| **Thinks** | She already knows what the usual place sells, what it costs and how far it is; an unfamiliar place offers none of that certainty. | `I1-S3` |
+| **Sees** | The same small set of establishments she has already used; no place where the alternatives appear side by side. | `I1-S2` |
+| **Feels** | Comfortable with the known option and unwilling to spend a break resolving uncertainty. | `I1-S2` |
+| **Does** | Returns to her usual establishment whenever she does not know the alternatives. | `I1-S2` |
+
+**Interpretation**
+
+- **Main insight:** the loyalty is to certainty rather than to the establishment. Price, quality and distance are already known there, which makes the familiar option win by default (`I1-S2`, `I1-S3`).
+- **Connection to the selected problem:** repetition here follows from missing information about the alternatives, not from a stated preference.
+
+---
+
+### 5.4 Empathy Map 3 — The Diligent Verifier
+
+> "I research it, and I still can't find the door."
+
+**Prospective user:** A student willing to research thoroughly, blocked at the final step of physically locating the establishment.
+**Evidence base:** Interview 3 (Allison).
+**Author:** Juan Esteban Rojas Castañeda.
+
+![Empathy Map 3 — The Diligent Verifier](https://github.com/user-attachments/assets/ccf1aaea-c214-48df-aab3-1b1bd2904803)
+
+**Original / full-resolution file:** [Enlace]
+
+| Quadrant | Content | Evidence |
+|---|---|---|
+| **Thinks** | Whether the place is good, fast and affordable enough to justify the trip, based on what other people report about it. | `I3-S1`, `I3-S4` |
+| **Sees** | Recommendations from friends, reviews, videos and other users' comments; on arrival, a facade, sign and entrance that are hard to recognize. | `I3-S2`, `I3-S4`, `I3-S3` |
+| **Feels** | Confident after researching, then frustrated when the research does not translate into finding the place. | `I3-S3` |
+| **Does** | Consults friends and online sources before going, then walks around the area looking for the entrance. | `I3-S2`, `I3-S3` |
+
+**Interpretation**
+
+- **Main insight:** the research succeeds and the arrival fails. The gap is not information about the establishment but recognition of it on the street (`I3-S3`, `I3-S4`).
+- **Connection to the selected problem:** a recommendation that cannot be acted on still costs the student part of the break.
+
+---
+
+### 5.5 Empathy Map 4 — The Constrained Comparer
+
+> "Too many things have to be true at once."
+
+**Prospective user:** A student comparing food options that must satisfy several constraints at the same time — budget, dietary requirement and available time — often on behalf of a group.
+
+**Evidence base:** Interview 6 (Santiago), situation `I6-S2`; supported by the price and proximity criteria reported in Interviews 1 and 3.
+**Author:** Juan Esteban Rojas Castañeda.
+
+![Empathy Map 4 — The Constrained Comparer](https://github.com/user-attachments/assets/726259de-cc53-4ca8-8f07-966b57007716)
+
+**Original / full-resolution file:** [Enlace]
+
+| Quadrant | Content | Evidence |
+|---|---|---|
+| **Thinks** | Whether an option fits everyone's budget at the end of the month and whether any of the dishes are actually vegetarian rather than merely labelled as such. | `I6-S2`, `I6-Q4`, `I6-Q9` |
+| **Sees** | Several establishments, each showing only part of what he needs; no source where current prices and dietary information appear together. | `I6-Q4` |
+| **Feels** | That the comparison is consuming the break it was supposed to protect, with four people waiting on the outcome. | `I6-S2` |
+| **Does** | Walks between establishments outside campus and cafeterías in other buildings for about twenty minutes, then settles on the single option that satisfies everyone. | `I6-S2` |
+
+**Interpretation**
+
+- **Main insight:** the difficulty is not the number of establishments but the cost of checking several partial sources against several constraints at once. Each constraint is easy alone; together they can only be resolved on foot (`I6-S2`, `I6-Q4`).
+- **Connection to the selected problem:** the information required to reconcile budget and dietary requirements exists, but not in a form reachable during the break in which the decision has to be made.
+
+> **Revision note.** In MS3 this map was titled *The Overwhelmed Comparer* and was grounded partly in the "Lunch roulette" brainstorming idea, and its interpretation prescribed filters and quick-decision tools. Both were solution assumptions rather than research findings. The map is now grounded in `I6-S2`, and the corresponding design responses are stated as hypotheses in §2 (PAS-05, PAS-07) rather than inside the empathy map.
+
+---
+
+### 5.6 Empathy Map 5 — The Between-Buildings Improviser
+
+> "I could have known this before leaving the classroom."
+
+**Prospective user:** A student with a one-hour midday break and a tight budget, deciding on foot between campus and street options.
+**Evidence base:** Interview 6 (Santiago).
+**Author:** Camilo Andres Molina Plata.
+
+![Empathy Map 5 — The Between-Buildings Improviser](https://github.com/user-attachments/assets/2568a6bf-1e60-4c5a-b581-39f29bd67942)
+
+**Original / full-resolution file:** [Enlace]
+
+| Quadrant | Content | Evidence |
+|---|---|---|
+| **Thinks** | Whether he can eat and return within the hour; how long the line will be at 12:30; whether anything is still open in the evening. | `I6-Q2`, `I6-S3` |
+| **Sees** | The queue at the establishment he intended to use; a street vendor on the route to his next class; no listing anywhere that covers either. | `I6-S1`, `I6-Q3` |
+| **Feels** | That the decision is being made for him by whatever happens to be on the way. | `I6-S1` |
+| **Does** | Turns around when the line is long and buys from the vendor on his route; falls back to vending machines after 5:00 pm; enters new establishments only when somebody takes him. | `I6-S1`, `I6-S3`, `I6-S4` |
+
+**Interpretation**
+
+- **Main insight:** he can name the places around him; what he cannot know is anything that would let him choose between them. Line length, today's menu, the real price and whether a place is open are discovered on foot, inside the same hour he is trying to eat in.
+- **Connection to the selected problem:** asked what would make finding food easier, he described current menus, current prices and current availability without being prompted with any solution (`I6-Q9`). This map extends the problem beyond Interviews 1 and 3 with waiting time as a decisive criterion, street vendors absent from every platform, dietary needs as a concrete group constraint, and the collapse of options after 5:00 pm.
+
+---
+
+### 5.7 Traceability to Personas and Design Hypotheses
+
+Empathy maps describe observed situations. The design responses they motivate are stated as hypotheses in §2 and evaluated through the questions in §6.
+
+| Map | Situation described | Persona | Design hypothesis it informs |
+|---|---|---|---|
+| 1 | Deciding under a fixed time limit with scattered information | Alex | PAS-05 (BQ-03) |
+| 2 | Falling back on the familiar option when alternatives are unknown | Alex | PAS-05, PAS-08 |
+| 3 | Researching successfully but failing to recognize the entrance | Alex | PAS-03 (BQ-05, BQ-10) |
+| 4 | Reconciling budget, dietary requirement and time across partial sources | Diego | PAS-05, PAS-07 (BQ-03, BQ-09) |
+| 5 | Deciding on foot without current menu, price or queue information | Diego | PAS-01, PAS-02, BQ-06 |
 ## 6. Business Questions
 
 The following fourteen questions refine the ten questions from [MS4][bq-ms4] and add four proposals for Sprint 1. Their distribution is **2 Type 1, 4 Type 2, 4 Type 3, 2 Type 4, and 2 Type 5**. Each question is counted once and keeps a stable identifier for the VD Map.
@@ -702,7 +846,10 @@ The processing below specifies how raw records become the information required b
 | Source | Feedback | Change Made | Updated Section / Evidence |
 |---|---|---|---|
 | MS2 | | | |
-| MS3 | | | |
+| MS3 | Empathy Map 4 incorporated solution assumptions | The map was re-grounded in `I6-S2`; the solution statements were removed and relocated to PAS-05 and PAS-07 | §5.5, §2.3, §2.4 |
+| MS3 | Empathy maps reuse the same interviews | The source matrix is now explicit, Map 4 was re-anchored to Interview 6, and the reuse is documented as a study limitation | §5.1 |
+| MS3 | Authorship of artifacts was not stated | Every empathy map states its author and its interviewer | §5.1 |
+| MS4 | Diagram images were hard to read | Each map links its full-resolution original and transcribes its four quadrants in text | §5.2–§5.6 |
 | MS4 | | | |
 
 ### 12.4 References and Original Files
