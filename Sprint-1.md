@@ -667,11 +667,11 @@ These questions have two explicitly identified purposes. They are counted only i
 ## 7. Value-Driven Map
 
 ### 7.1 Complete VD Map
-<!-- Actualizar el mapa existente para incluir las 14 preguntas. -->
 
-[Insert readable VD Map image]
+<img width="900" height="600" alt="UniEat – Visualization Data Map drawio" src="https://github.com/user-attachments/assets/b8c27bb0-c6b1-4174-8530-791081df1668" />
 
-**Original / full-resolution file:** [Enlace]
+
+**Original / full-resolution file:** https://drive.google.com/file/d/1Pz2kCxq76iG9qwEMgiix0MqkGkczfAtf/view
 
 ### 7.2 Data Sources and Availability
 
