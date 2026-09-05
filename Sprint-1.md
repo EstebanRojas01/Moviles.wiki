@@ -327,8 +327,6 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 
 <img width="700" src="https://github.com/user-attachments/assets/95ff91ed-7750-44c6-a006-926b56b128d2" alt="Analytics Persona — Don Álvaro" />
 
-### 4.3 Analytics Persona — Don Álvaro
-
 **Description:** Don Álvaro is an analytics persona representing the owner-operator of a small food establishment near campus. He runs the business himself, serves during peak hours, and has no staff dedicated to marketing or digital tools. He would publish a daily menu if it took under a minute, but he will stop if he cannot tell whether anyone saw it. What he wants from UniEat is not a report but an answer to a simple question: did posting today bring anyone in?
 
 **Data needs:** Impressions, detail openings and student-reported arrivals per publication, each with a stated definition; comparison across his own posts over time; and the publication-time windows that attracted the most attention in his area.
@@ -853,6 +851,18 @@ The video addresses five ethical dimensions of UniEat, each linked to a design d
 
 **Research ethics and team responsibility.** The food research rests on three interviews, which inform the design but do not represent the whole student population. Commitments: attribute each interview to its interviewer, keep participation voluntary and informed, distinguish participants' statements from team interpretations in personas and empathy maps, and present establishment willingness to publish or pay as an unvalidated hypothesis rather than a finding.
 
+### 10.2 Video Index
+
+| # | Topic | Speaker |
+|---|---|---|
+| 1 | Introduction and solution overview | Juan Esteban Rojas Castañeda |
+| 2 | Data privacy and commercial analytics | Camilo Andres Molina Plata |
+| 3 | Information accuracy and prevention of harm | Juan Jose Murillo Aristizabal |
+| 4 | Fairness, rankings and accessibility | Kevin David Alvarez Romero |
+| 5 | Inclusion and social, commercial and environmental effects | Samuel David Rozen Mogollon |
+| 6 | Ethics of research and team decision-making | Juan Esteban Rojas Castañeda |
+| 7 | Closing commitments | All members |
+
 
 ---
 
@@ -869,11 +879,11 @@ Work for this sprint was split by wiki section. Each section has an issue in the
 
 | Team Member | Contribution / Artifact | Evidence |
 |---|---|---|
-| Juan Esteban Rojas Castañeda | Interview 1 (Cristal); PAS-01, PAS-02; BQ-04, BQ-07; Empathy Maps 1–4; Personas Alex and Diego; repository administration | Issues #_, #_; wiki revision history §2.1, §4.1, §4.2, §5.2–§5.5 |
-| Camilo Andres Molina Plata | Interview 6 (Santiago); PAS-03, PAS-04; BQ-05, BQ-10; Empathy Map 5; FS-03, FS-04; QS-03, QS-04; §10.1 and §10.2; milestone and issue setup | Issues #_, #_; wiki revision history §2.2, §5.6, §8, §9, §10, §11 |
-| Kevin David Alvarez Romero | Interview 3 (Allison); PAS-05, PAS-06; BQ-03, BQ-08; FS-05, FS-06; QS-05, QS-06; Context Canvas and VD Map diagrams | Issues #_, #_; wiki revision history §2.3, §3.1, §7.1, §8, §9 |
-| Juan Jose Murillo Aristizabal | PAS-07, PAS-08; BQ-09, BQ-11; §3.2 Contextual constraints; §12.3 feedback log | Issues #_, #_; wiki revision history §2.4, §3.2, §12.3 |
-| Samuel David Rozen Mogollon | PAS-09, PAS-10; BQ-01, BQ-13; §5 evidence review | Issues #_, #_; wiki revision history §2.5, §6.1, §6.5 |
+| Juan Esteban Rojas Castañeda | Interview 1 (Cristal); PAS-01, PAS-02; BQ-04, BQ-07; Empathy Maps 1–4; Personas Alex and Diego; repository administration | Issues [#13](https://github.com/EstebanRojas01/Moviles/issues/13), [#14](https://github.com/EstebanRojas01/Moviles/issues/14), [#15](https://github.com/EstebanRojas01/Moviles/issues/15), [#16](https://github.com/EstebanRojas01/Moviles/issues/16); wiki revision history §2.1, §4.1, §4.2, §5.2–§5.5 |
+| Camilo Andres Molina Plata | Interview 6 (Santiago); PAS-03, PAS-04; BQ-05, BQ-10; Empathy Map 5; FS-03, FS-04; QS-03, QS-04; §10.1 and §10.2; milestone and issue setup | Issues [#18](https://github.com/EstebanRojas01/Moviles/issues/18), [#19](https://github.com/EstebanRojas01/Moviles/issues/19), [#20](https://github.com/EstebanRojas01/Moviles/issues/20); wiki revision history §2.2, §5.6, §8, §9, §10, §11 |
+| Kevin David Alvarez Romero | Interview 3 (Allison); PAS-05, PAS-06; BQ-03, BQ-08; FS-05, FS-06; QS-05, QS-06; Context Canvas and VD Map diagrams | Issues [#11](https://github.com/EstebanRojas01/Moviles/issues/11), [#17](https://github.com/EstebanRojas01/Moviles/issues/17); wiki revision history §2.3, §3.1, §7.1, §8, §9 |
+| Juan Jose Murillo Aristizabal | PAS-07, PAS-08; BQ-09, BQ-11; §3.2 Contextual constraints; §12.3 feedback log | Issues [#12](https://github.com/EstebanRojas01/Moviles/issues/12), [#20](https://github.com/EstebanRojas01/Moviles/issues/20); wiki revision history §2.4, §3.2, §12.3 |
+| Samuel David Rozen Mogollon | PAS-09, PAS-10; BQ-01, BQ-13; FS-09, FS-10; QS-09, QS-10 | Issues [#15](https://github.com/EstebanRojas01/Moviles/issues/15), [#16](https://github.com/EstebanRojas01/Moviles/issues/16); wiki revision history §2.5, §6.1, §6.5, §8, §9 |
 
 ### 11.3 Review and Integration Evidence
 
