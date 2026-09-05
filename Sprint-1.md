@@ -305,15 +305,7 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 **Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everything nearby closes.
 
 ### 4.3 Analytics Persona — Don Álvaro
-
-<!-- Incorporar mayor precisión demográfica y tecnológica:
-     dispositivo, sistema operativo y habilidades relevantes,
-     aclarando qué está respaldado y qué es supuesto de diseño.
-
-     Revisar pain points duplicados y correspondencia entre
-     personas, mapas de empatía y entrevistas citadas. -->
-
----
+<img width="700" src="https://github.com/user-attachments/assets/aead9ff8-5ca3-432f-bbb4-7f1187f67df8" alt="Analytics Persona — Don Álvaro" />
 
 ## 5. Empathy Maps
 
