@@ -897,10 +897,6 @@ Work for this sprint was split by wiki section. Each section has an issue in the
 - [MS2 — Interviews, Situations and Journey Maps](https://github.com/EstebanRojas01/Moviles/wiki/MS2)
 - [MS3 — Additional Interview and Research Synthesis](https://github.com/EstebanRojas01/Moviles/wiki/MS3)
 
-<!-- Crear un índice de las evidencias relevantes para comida,
-     con participante o identificador, entrevistador y enlace directo.
-     Enlazar únicamente journey maps pertinentes al problema elegido. -->
-
 ### 12.2 Design Process and Previous Artifacts
 
 - [MS3 — Brainstorming, Decision Process and Solution](https://github.com/EstebanRojas01/Moviles/wiki/MS3)
