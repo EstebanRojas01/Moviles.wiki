@@ -326,6 +326,19 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
 ### 4.3 Analytics Persona — Don Álvaro
 
 <img width="700" src="https://github.com/user-attachments/assets/95ff91ed-7750-44c6-a006-926b56b128d2" alt="Analytics Persona — Don Álvaro" />
+
+### 4.3 Analytics Persona — Don Álvaro
+
+**Description:** Don Álvaro is an analytics persona representing the owner-operator of a small food establishment near campus. He runs the business himself, serves during peak hours, and has no staff dedicated to marketing or digital tools. He would publish a daily menu if it took under a minute, but he will stop if he cannot tell whether anyone saw it. What he wants from UniEat is not a report but an answer to a simple question: did posting today bring anyone in?
+
+**Data needs:** Impressions, detail openings and student-reported arrivals per publication, each with a stated definition; comparison across his own posts over time; and the publication-time windows that attracted the most attention in his area.
+
+**Evidence base:** This persona is a design hypothesis rather than a research finding. It was constructed from PAS-04 (owner participation depends on visible results), the business-model proposal in §1.6, and BQ-14 (posting-time guidance). No establishment owners were interviewed during MS2–MS4, so his motivations, willingness to publish daily, and willingness to pay for advanced analytics all remain unvalidated. Interviewing owners is a pending research task recorded in §12.3.
+
+**Design implication:** Metrics must be labelled as application interactions and reported visits, never as sales. The free basic dashboard exists to sustain publishing behaviour; the paid tier must add analysis beyond it rather than withhold the basics.
+
+## 5. Empathy Maps
+
 ## 5. Empathy Maps
 
 The five maps below were produced in MS3 and are reproduced here with three changes: an explicit source matrix, a text transcription of the four quadrants of each map, and the removal of solution assumptions from Map 4. Each map states the interview it rests on and the team member who built it.
@@ -882,4 +895,5 @@ Work for this sprint was split by wiki section. Each section has an issue in the
 | MS4 | Context Canvas: constraints could be more specific and contextual | Rewrote the three Constraints columns as research-grounded statements instead of restated design goals | §3.2 |
 | MS4 | Context Canvas: the picture provided was not clear / low quality | Replaced the canvas image with a new version and paired it with the written constraints in §3.2 so the content doesn't depend on reading the image alone | §3.1 |
 | MS4 | Business Questions: some Type 2 questions focus on internal analysis rather than direct user-facing insights | Reformulated the affected questions as direct student-facing answers to remain Type 2 (BQ-04, BQ-05), and reclassified the entrance-presentation question as a Type 3 controlled-pilot comparison instead | §6.2, §6.3 |
-| MS4 | VD Map: the picture was very low quality, though the link to the original was provided | The VD Map image and its full-resolution link are still placeholders to fill in before this counts as resolved | §7.1 |
+| MS4 | VD Map: the picture was very low quality, though the link to the original was provided | Replaced the VD Map with a new full-resolution version and linked the original file; the fourteen questions, their data sources and their processing are traceable in §7.2 and §7.3 | §7.1, §7.2, §7.3 |
+| MS4 | No establishment owners were interviewed | The analytics persona is labelled as a design hypothesis and the missing owner research is stated explicitly as a pending task | §4.3 |
