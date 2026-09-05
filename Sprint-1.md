@@ -819,17 +819,6 @@ The video addresses five ethical dimensions of UniEat, each linked to a design d
 
 **Research ethics and team responsibility.** The food research rests on three interviews, which inform the design but do not represent the whole student population. Commitments: attribute each interview to its interviewer, keep participation voluntary and informed, distinguish participants' statements from team interpretations in personas and empathy maps, and present establishment willingness to publish or pay as an unvalidated hypothesis rather than a finding.
 
-### 10.2 Video Index
-
-| Time | Topic | Speaker |
-|---|---|---|
-| 0:00–0:40 | Introduction and solution overview | Juan Esteban Rojas Castañeda |
-| 0:40–1:40 | Data privacy and commercial analytics | Camilo Andres Molina Plata |
-| 1:40–2:40 | Information accuracy and prevention of harm | Juan Jose Murillo Aristizabal |
-| 2:40–3:40 | Fairness, rankings and accessibility | Kevin David Alvarez Romero |
-| 3:40–4:40 | Inclusion and social, commercial and environmental effects | Samuel David Rozen Mogollon |
-| 4:40–5:40 | Ethics of research and team decision-making | Juan Esteban Rojas Castañeda |
-| 5:40–6:20 | Closing commitments | All members |
 
 ---
 
@@ -837,19 +826,28 @@ The video addresses five ethical dimensions of UniEat, each linked to a design d
 
 ### 11.1 Sprint Planning and Kanban Board
 
-- **GitHub Project / Kanban:** [Enlace]
-- **Sprint milestone:** [Enlace]
-- **Issues:** [Enlace]
+- **GitHub Project / Kanban:** [PENDIENTE — pegar URL del tablero]
+- **Sprint milestone:** [Sprint 1](https://github.com/EstebanRojas01/Moviles/milestone/2)
+- **Issues:** [Sprint 1 issues](https://github.com/EstebanRojas01/Moviles/issues?q=is%3Aissue+milestone%3A%22Sprint+1%22)
+
+Work for this sprint was split by wiki section. Each section has an issue in the `Sprint 1` milestone with a named assignee, and the milestone tracks completion against the September 5 deadline. Since this sprint produces no code, the issues, the milestone and the wiki revision history are the record of who did what.
 
 ### 11.2 Individual Contributions
 
 | Team Member | Contribution / Artifact | Evidence |
 |---|---|---|
-| [Nombre] | | [Issue, commit, PR o historial de wiki] |
+| Juan Esteban Rojas Castañeda | Interview 1 (Cristal); PAS-01, PAS-02; BQ-04, BQ-07; Empathy Maps 1–4; Personas Alex and Diego; repository administration | Issues #_, #_; wiki revision history §2.1, §4.1, §4.2, §5.2–§5.5 |
+| Camilo Andres Molina Plata | Interview 6 (Santiago); PAS-03, PAS-04; BQ-05, BQ-10; Empathy Map 5; FS-03, FS-04; QS-03, QS-04; §10.1 and §10.2; milestone and issue setup | Issues #_, #_; wiki revision history §2.2, §5.6, §8, §9, §10, §11 |
+| Kevin David Alvarez Romero | Interview 3 (Allison); PAS-05, PAS-06; BQ-03, BQ-08; FS-05, FS-06; QS-05, QS-06; Context Canvas and VD Map diagrams | Issues #_, #_; wiki revision history §2.3, §3.1, §7.1, §8, §9 |
+| Juan Jose Murillo Aristizabal | PAS-07, PAS-08; BQ-09, BQ-11; §3.2 Contextual constraints; §12.3 feedback log | Issues #_, #_; wiki revision history §2.4, §3.2, §12.3 |
+| Samuel David Rozen Mogollon | PAS-09, PAS-10; BQ-01, BQ-13; §5 evidence review | Issues #_, #_; wiki revision history §2.5, §6.1, §6.5 |
 
 ### 11.3 Review and Integration Evidence
-<!-- Enlazar evidencias reales de revisiones, aprobaciones,
-     integración de cambios y seguimiento de tareas. -->
+
+- **Task tracking.** Each wiki section has its own issue in the `Sprint 1` milestone, assigned to a named member. The milestone page shows open and closed issues against the September 5 deadline.
+- **Wiki integration.** All artifacts are integrated into a single Sprint 1 page. The GitHub wiki revision history records each edit with its author and timestamp.
+- **Traceable authorship.** Empathy maps (§5.1), functional scenarios (§8) and quality scenarios (§9) state their author explicitly, so each contribution can be attributed to a named member and reviewed against the evidence codes in §12.1.
+- **Feedback integration.** Corrections raised in MS2–MS4 were resolved and recorded in §12.3, with the affected section listed for each change.
 
 ---
 
