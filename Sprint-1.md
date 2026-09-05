@@ -870,7 +870,7 @@ The video addresses five ethical dimensions of UniEat, each linked to a design d
 - **Sprint milestone:** [Sprint 1](https://github.com/EstebanRojas01/Moviles/milestone/2)
 - **Issues:** [Sprint 1 issues](https://github.com/EstebanRojas01/Moviles/issues?q=is%3Aissue+milestone%3A%22Sprint+1%22)
 
-Work for this sprint was split by wiki section. Each section has an issue in the `Sprint 1` milestone with a named assignee, and the milestone tracks completion against the September 5 deadline. Since this sprint produces no code, the issues, the milestone and the wiki revision history are the record of who did what.
+Work for this sprint was split by wiki section. Each section has its own issue in the Sprint 1 milestone, and the milestone tracks completion against the September 5 deadline. Since this sprint produces no code, the issues, the milestone and the wiki revision history are the record of who did what.
 
 ### 11.2 Individual Contributions
 
@@ -884,7 +884,7 @@ Work for this sprint was split by wiki section. Each section has an issue in the
 
 ### 11.3 Review and Integration Evidence
 
-- **Task tracking.** Each wiki section has its own issue in the `Sprint 1` milestone, assigned to a named member. The milestone page shows open and closed issues against the September 5 deadline.
+- **Task tracking.** Each wiki section has its own issue in the `Sprint 1` milestone. The milestone page shows open and closed issues against the September 5 deadline.
 - **Wiki integration.** All artifacts are integrated into a single Sprint 1 page. The GitHub wiki revision history records each edit with its author and timestamp.
 - **Traceable authorship.** Empathy maps (§5.1), functional scenarios (§8) and quality scenarios (§9) state their author explicitly, so each contribution can be attributed to a named member and reviewed against the evidence codes in §12.1.
 - **Feedback integration.** Corrections raised in MS2–MS4 were resolved and recorded in §12.3, with the affected section listed for each change.
