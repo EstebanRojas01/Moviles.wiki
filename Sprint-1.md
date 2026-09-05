@@ -732,31 +732,38 @@ The processing below specifies how raw records become the information required b
 
 ## 8. Functional Scenarios
 
-<!-- Mínimo: 10 escenarios.
-     Mantener el framework exigido por la guía. -->
-
 | ID | User Action | System Response | Execution Context | Author |
 |---|---|---|---|---|
-| FS-01 | [PAS-01 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Esteban Rojas Castañeda |
-| FS-02 | [PAS-02 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Esteban Rojas Castañeda |
+| FS-01 | After visiting an establishment, the student reports that a dish from the publication was unavailable or that its price differed from the one shown. | Records the report against the specific publication version, flags the publication as having a reported change pending confirmation, reduces its position in the feed, and shows the notice to other students without presenting it as a confirmed correction. | Student has just left the establishment, often on mobile data, reporting within the same break; the publication's validity window has not yet expired. | Juan Esteban Rojas Castañeda |
+| FS-02 | An establishment owner opens UniEat after receiving the daily publication reminder and does not publish a menu. | Keeps the establishment visible in the feed with an explicit **No menu published today** status, distinct from the establishment's opening status, and sends no further reminder that day. | Owner is in service hours with no time to publish; students are browsing the same feed and must not read the absence as the establishment being closed. | Juan Esteban Rojas Castañeda |
 | FS-03 | From a selected menu publication, the student opens the establishment's location card. | Displays the map pin, storefront photograph and entrance description available in the profile, each with its last update time. Explicitly labels any missing reference and any unresolved location discrepancy report. | Student on campus during a short break, walking between buildings, possibly with location permission denied (area selected manually) and on congested campus Wi-Fi. | Camilo Andres Molina Plata |
 | FS-04 | An establishment owner opens the performance view for one of their publications from the last seven days. | Displays impressions, detail openings and student-reported arrivals for that publication, each accompanied by its definition, and shows an insufficient-data state where counts are too low to be meaningful. | Owner on a mobile device during or shortly after service hours, on mobile data, reviewing a publication that has already expired. | Camilo Andres Molina Plata |
 | FS-05 | During a midday break, Diego opens today's feed, manually selects the campus area near his next class, sets a maximum budget of COP 15,000, selects **Vegetarian** for one member of his group, enters 40 available minutes, and opens one of the compatible publications. | UniEat removes expired or withdrawn publications and presents the currently valid options whose declared price and dietary information satisfy the selected constraints. It orders them using the selected area and available travel- and waiting-time estimates, explains which constraints each result matches, and labels approximate or missing information. A publication with unknown dietary information is not presented as a confirmed vegetarian match, and the applied filters remain active when Diego returns to the feed. | Diego and three classmates are deciding where to eat during their midday break; one classmate is vegetarian. Precise-location permission is unavailable, so Diego selects the area manually. Current publications contain both complete and incomplete travel, dietary, and waiting information. | Kevin David Alvarez Romero |
 | FS-06 | From a current menu publication, Diego opens the establishment's waiting-time information before deciding whether to walk there. | UniEat shows the supported waiting-time estimate together with its freshness and number of eligible reports, clearly identifies it as an estimate, and keeps the menu and location actions available. If the available reports do not satisfy the configured coverage rule, it displays **Insufficient information** instead of producing an unsupported numeric value. | Diego is choosing lunch before leaving campus and has limited time before his next class. The selected menu publication is still valid, but the quantity and age of recent waiting reports may vary. Historical reports from comparable periods may be available; the estimation method remains a design hypothesis to validate. | Kevin David Alvarez Romero |
-| FS-07 | [PAS-07 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
-| FS-08 | [PAS-08 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Juan Jose Murillo Aristizabal |
-| FS-09 | [PAS-09 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Samuel David Rozen Mogollon |
-| FS-10 | [PAS-10 — acción del usuario] | [respuesta del sistema] | [contexto de ejecución] | Samuel David Rozen Mogollon |
-
-<!-- Completar hasta FS-10.
-     Cubrir las funciones y actores del alcance definido. -->
+| FS-07 | An establishment owner publishes the day's menu using the structured form, filling dish name, category and price, and marks the dietary information for one dish as unknown. | Validates the required fields, stores each value in its own field so filters and comparisons can use it, publishes with a timestamp and validity window, and preserves the unknown dietary value explicitly rather than defaulting it to any dietary category. | Owner publishing mid-shift on a phone, with one hand free and limited time; the form must be completable in a single view. | Juan Jose Murillo Aristizabal |
+| FS-08 | After visiting an establishment, the student answers the post-visit assessment confirming whether the published menu matched what they found. | Records the confirmation against the publication version, updates the establishment's menu-information accuracy score, and displays the number of recent confirmations supporting it. Where confirmations are too few, it shows **Insufficient confirmations** instead of a score. | Student responding shortly after the visit; the establishment may be new to UniEat and have little or no confirmation history. | Juan Jose Murillo Aristizabal |
+| FS-09 | The student opens the feed inside a building where the connection drops, and no request completes. | Displays the last successfully retrieved feed together with its retrieval time, hides publications whose validity windows have ended since retrieval, indicates that the information is not live, and refreshes automatically when connectivity returns. | Student on a short break inside a building with unreliable Wi-Fi and weak cellular signal; the cached copy may be minutes or hours old. | Samuel David Rozen Mogollon |
+| FS-10 | Before travelling, the student filters the feed by accepted payment method and opens a matching publication. | Shows the payment methods declared in the establishment profile alongside the menu, with their last update time, excludes establishments that have not declared the selected method, and labels establishments whose payment information is missing rather than assuming they accept it. | Student carrying only one payment method, deciding during a break; some profiles have complete payment information and others have none. | Samuel David Rozen Mogollon |
 
 ---
 
 ## 9. Quality Scenarios
 
-<!-- Mínimo: 10 escenarios.
-     Para cada escenario, utilizar la siguiente ficha. -->
+### QS-01 — Reported change on a still-valid publication
+
+- **Quality attributes:** Information correctness, usability.
+- **App status and context:** A publication is inside its validity window and visible in the feed to several students.
+- **Changes in the context:** A student reports that a dish is unavailable, while the establishment has not confirmed or corrected the publication.
+- **System reaction:** Within 5 seconds of the report, the affected publication shows a pending-report notice and drops in feed position. The notice is visually distinct from a confirmed update, the original declared information remains visible, and the publication is not removed on the strength of a single unconfirmed report.
+- **Author:** Juan Esteban Rojas Castañeda
+
+### QS-02 — Absent publication distinguished from absent establishment
+
+- **Quality attributes:** Information correctness, usability.
+- **App status and context:** The student is browsing today's feed; a registered establishment has not published a menu.
+- **Changes in the context:** The student filters by an area where several registered establishments have not published.
+- **System reaction:** Each unpublished establishment appears with an explicit "No menu published today" status rather than being omitted, and its opening status is presented separately or marked unknown. The feed never implies that no food options exist in the area.
+- **Author:** Juan Esteban Rojas Castañeda
 
 ### QS-03 - Location card with incomplete profile references
 
@@ -790,16 +797,37 @@ The processing below specifies how raw records become the information required b
 - **System reaction:** No later than 1 second after receiving the refreshed report status, the application replaces the unsupported numeric estimate with **Insufficient information**, shows the age and number of eligible reports, and never presents the previous value as current. The menu and location information remain available. When sufficient eligible reports become available again, the estimate is recalculated and displayed with its new update time.
 - **Author:** Kevin David Alvarez Romero
 
-### QS-01 — [Scenario Name]
+### QS-07 — Structured publication completed under time pressure
 
-- **Quality attributes:**
-- **App status and context:**
-- **Changes in the context:**
-- **System reaction:**
-- **Author:**
+- **Quality attributes:** Usability, information correctness, performance.
+- **App status and context:** An owner opens the publication form during service hours to post the day's menu.
+- **Changes in the context:** The owner leaves one dish's dietary information unspecified and submits.
+- **System reaction:** The form accepts the submission with dietary information recorded as unknown, never inferring a dietary category, and publishes within 3 seconds under nominal connectivity. Dishes with unknown dietary information are excluded from dietary filter results rather than returned as matches.
+- **Author:** Juan Jose Murillo Aristizabal
 
-<!-- Repetir hasta QS-10.
-     Formular reacciones concretas y verificables. -->
+### QS-08 — Accuracy score without sufficient evidence
+
+- **Quality attributes:** Information correctness, usability.
+- **App status and context:** A student opens the profile of an establishment recently added to UniEat.
+- **Changes in the context:** The establishment has fewer post-visit confirmations than the configured minimum.
+- **System reaction:** The application displays "Insufficient confirmations" instead of a numeric score, states the number of confirmations held, and does not present the absence of evidence as a negative rating. The score, when shown, is labelled as menu-information accuracy and never as food quality.
+- **Author:** Juan Jose Murillo Aristizabal
+
+### QS-09 — Feed served from cache during a connectivity interruption
+
+- **Quality attributes:** Availability, information correctness, performance.
+- **App status and context:** The student opens the feed inside a building; a locally stored copy from an earlier session is available.
+- **Changes in the context:** The network request fails or does not complete within the configured timeout.
+- **System reaction:** Within 2 seconds the application renders the stored copy, shows its retrieval time, excludes publications whose validity windows have ended, and marks the view as not live. It retries in the background and replaces the view when a fresh feed arrives. It never presents cached content as current.
+- **Author:** Samuel David Rozen Mogollon
+
+### QS-10 — Payment information missing from a profile
+
+- **Quality attributes:** Information correctness, usability.
+- **App status and context:** The student has filtered the feed by a specific accepted payment method.
+- **Changes in the context:** Some matching establishments have not declared their accepted payment methods.
+- **System reaction:** Establishments with no declared payment information are excluded from the filtered results rather than assumed compatible. When such an establishment is opened directly, the profile states that payment information is missing and offers the option to report it, with the last profile update time shown.
+- **Author:** Samuel David Rozen Mogollon
 
 ---
 
