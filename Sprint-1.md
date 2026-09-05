@@ -2,7 +2,18 @@
 
 **Project:** UniEat — Daily Menu Feed
 **Course:** ISIS-3510 — Construcción de Aplicaciones Móviles
-**Team members:** [Nombres de los cinco integrantes]
+**Team members:** 
+
+Juan Esteban Rojas Castañeda
+
+Camilo Andres Molina Plata
+
+Kevin David Alvarez Romero
+
+Juan Jose Murillo Aristizabal
+
+Samuel David Rozen Mogollon
+
 
 ## Table of Contents
 
