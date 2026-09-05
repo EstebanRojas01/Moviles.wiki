@@ -291,8 +291,18 @@ All proposed solutions remain design hypotheses. Interview evidence supports the
      En cada persona: fuentes y responsables. -->
 
 ### 4.1 Alex — The Between-Classes Explorer
+<img width="1600" height="1705" alt="Persona_Profile_Alex_Composite_Draft" src="https://github.com/user-attachments/assets/d913605b-d634-4867-84e8-1e7ac3688445" />
+
+**Description:** Alex is a research-based composite persona representing an undergraduate student who searches for food near campus during short breaks. Alex wants to explore new establishments but needs trustworthy information about price, food type, walking time, service speed, and the exact entrance. When this information is incomplete, Alex usually returns to a familiar option.
+
+**Evidence base:** This persona was developed from Interview 1 (Cristal), Interview 3 (Allison), Journey Map 1 — Discovering Food Options Near Campus, and Empathy Map 3 — The Between-Classes Explorer. The main evidence includes reliance on friends, fragmented information sources, limited break time, relevant comparison criteria, and difficulty locating hidden establishments.
 
 ### 4.2 Diego — The Between-Buildings Improviser
+<img width="1522" height="1636" alt="persona2" src="https://github.com/user-attachments/assets/3a766433-eb7b-421a-b2ba-4b6b3c481710" />
+
+**Description:** Diego is a composite persona built from Interview 6. He is an undergraduate student with a one-hour midday break and a tight budget who decides where to eat on foot. He can already name the places around him, but not the details that would let him choose between them: line length, today's price, or whether a place is even open. Without that information, he tends to end up wherever is easiest to reach instead of what he actually wants.
+
+**Evidence base:** This persona was developed from Interview 6 and Empathy Map 5, The Between-Buildings Improviser. The main evidence includes waiting time as a decisive factor, a reliable off-campus vendor absent from any listing, dietary uncertainty as a real constraint, and the drop in options once everything nearby closes.
 
 ### 4.3 Analytics Persona — Don Álvaro
 
