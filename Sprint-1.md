@@ -799,16 +799,35 @@ The processing below specifies how raw records become the information required b
 
 ## 10. Ethics Video
 
-**Video link:** [Enlace]
-**Duration:** [Entre 5 y 10 minutos]
-**Participants:** [Integrantes]
+**Video link:** https://drive.google.com/file/d/1JFhH1PLw7c0KhmAYRgxePxNDXZvkWbv-/view?usp=sharing
+**Duration:** 7:54 minutes
+**Participants:** Juan Esteban Rojas Castañeda, Camilo Andres Molina Plata, Kevin David Alvarez Romero, Juan Jose Murillo Aristizabal, Samuel David Rozen Mogollon
 
 ### 10.1 Ethical Considerations Addressed
-<!-- Resumir los aspectos tratados conforme al syllabus
-     y a la hoja de competencias. -->
+
+The video addresses five ethical dimensions of UniEat, each linked to a design decision documented in this report.
+
+**Data privacy and proportionality.** UniEat processes optional location, dietary filters, searches, selections, reported arrivals and telemetry (D01–D12). Combined, these records could reveal a student's routines and restrictions. Commitments: collect only what a defined purpose requires, keep the core feed usable without location or camera permissions, and restrict commercial reports (BQ-11, BQ-12) to aggregated groups, excluding individual histories and very small groups. A selection inside UniEat is not a purchase and does not represent total market demand.
+
+**Information accuracy and prevention of harm.** Menus, prices, payment methods and waiting conditions change. Incorrect dietary information is the most serious case, since students may rely on it for health-related decisions. Commitments: display publication time, declared source and update history (BQ-04); show unresolved reports as pending rather than confirmed corrections; present waiting times as estimates with their freshness and coverage, or as insufficient information (BQ-06); and never present establishment-declared dietary tags as an allergen-safety guarantee.
+
+**Fairness in ranking and accessibility.** Ordering menus redistributes visibility, and establishments with little data — new, small or informal vendors — could be penalised if missing information is read as poor quality. Commitments: explain matching criteria, label missing data as unknown, audit impressions and selections for repeated disparities, and ensure the proposed paid tier never sells position in the student feed. Accessibility covers readable text, sufficient contrast and textual alternatives for photographs and map content.
+
+**Inclusion and social, commercial and environmental effects.** Students with older devices, unstable connectivity or limited data, and owners with little time for digital publishing, could be excluded. Commitments: manual area selection, a dated cached feed during connectivity interruptions (PAS-09), a short publication form, and free basic participation. The team does not claim that UniEat reduces food waste, since the design measures neither inventory nor discarded food.
+
+**Research ethics and team responsibility.** The food research rests on three interviews, which inform the design but do not represent the whole student population. Commitments: attribute each interview to its interviewer, keep participation voluntary and informed, distinguish participants' statements from team interpretations in personas and empathy maps, and present establishment willingness to publish or pay as an unvalidated hypothesis rather than a finding.
 
 ### 10.2 Video Index
-<!-- Incluir temas y marcas de tiempo para facilitar la revisión. -->
+
+| Time | Topic | Speaker |
+|---|---|---|
+| 0:00–0:40 | Introduction and solution overview | Juan Esteban Rojas Castañeda |
+| 0:40–1:40 | Data privacy and commercial analytics | Camilo Andres Molina Plata |
+| 1:40–2:40 | Information accuracy and prevention of harm | Juan Jose Murillo Aristizabal |
+| 2:40–3:40 | Fairness, rankings and accessibility | Kevin David Alvarez Romero |
+| 3:40–4:40 | Inclusion and social, commercial and environmental effects | Samuel David Rozen Mogollon |
+| 4:40–5:40 | Ethics of research and team decision-making | Juan Esteban Rojas Castañeda |
+| 5:40–6:20 | Closing commitments | All members |
 
 ---
 
