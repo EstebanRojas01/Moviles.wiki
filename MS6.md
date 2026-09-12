@@ -26,13 +26,18 @@ second part matters: owners who publish every day and get nothing back
 have little reason to keep doing it.
 
 **Differentiation from existing alternatives.** Students currently lean on
-friends, Google Maps, generic reviews, and physical exploration. None of those sources do all four things UniEat
-does: publications that expire on their own instead of quietly going
-stale, comparable structured price and dietary fields instead of free
-text, location references that help someone recognize an entrance they've
-never seen, and a waiting-time estimate a student can check before walking
-over. The differentiation is the combination, not any single piece of it
-on its own.
+friends, Google Maps, generic reviews, and physical exploration. The table
+below compares those against the four things UniEat does. The differentiation
+is the combination, not any single row on its own.
+
+| | Friends / word of mouth | Google Maps | Generic review sites | Walking around campus | **UniEat** |
+|---|---|---|---|---|---|
+| **Information expires on its own** | No — advice goes stale silently | No — hours and menus persist until edited | No — reviews accumulate indefinitely | Yes, but only at the cost of the walk | **Yes — publications carry an explicit validity window** |
+| **Structured, comparable price** | No — informal, often outdated | Partial — `$`–`$$$$` bands only | No — price buried in free text | Yes, if a board is posted | **Yes — numeric price per dish, comparable across the feed** |
+| **Structured dietary information** | Depends who you ask | Rarely — occasional tags | No — scattered across review text | Only by asking on site | **Yes — dietary fields on every publication** |
+| **Helps recognize an unfamiliar entrance** | Sometimes, verbally | Partial — pin plus Street View, often outdated | No | Yes, by definition | **Yes — storefront photo plus written location reference** |
+| **Waiting time before you walk over** | No | No | No | No — only visible on arrival | **Yes — queue estimate with an explicit accuracy indicator** |
+| **Reaches unstaffed, small establishments** | Only if someone happens to know them | Listed, but usually without a daily menu | Under-represented — few reviews | Yes | **Yes — posting takes under a minute, one-handed** |
 
 This value proposition is still a design hypothesis. Its impact hasn't
 been measured through an actual deployed application.
@@ -60,6 +65,32 @@ readable in the few seconds students have between classes (§3.2).
 | ![#FAF8F5](https://placehold.co/15x15/FAF8F5/FAF8F5.png) | Cream background | `#FAF8F5` | App background | Keeps focus on food cards instead of chrome |
 | ![#111111](https://placehold.co/15x15/111111/111111.png) | Neutral text | `#111111` / neutral-600 | Dish name / meta text (distance, queue time) | Meets WCAG AA contrast (≥4.5:1) against the cream background, per the accessibility commitment in §10.1 |
 
+**Contrast verification.** Every foreground/background pair used in the UI was
+measured against the WCAG 2.1 AA threshold (4.5:1 for normal text, 3:1 for
+large text and non-text UI components).
+
+| Foreground | Background | Ratio | AA normal text | Where it appears |
+|---|---|---|---|---|
+| `#111111` | `#FAF8F5` | 17.8:1 | Pass | Dish name, meta text on feed background |
+| `#111111` | `#FFDF00` | 14.2:1 | Pass | Header text, primary CTA labels |
+| `#111111` | `#00F0FF` | 13.4:1 | Pass | "¿Indeciso?" banner, active filter chip |
+| `#111111` | `#A3E635` | 12.5:1 | Pass | "En Campus" tag, "Sigue igual" confirmation |
+| `#111111` | `#E5484D` | 4.8:1 | Pass | Report/error label (black text, not white) |
+| `#FFFFFF` | `#E5484D` | 3.9:1 | **Fail** | Not used — reason the report color takes black text |
+| `#FF5400` | `#FAF8F5` | 3.0:1 | **Fail** | Price and "válido hasta" labels — see correction below |
+| `#111111` | `#FF5400` | 3.1:1 | **Fail** | Price badge fill — see correction below |
+
+**Known contrast issue and planned correction.** The orange currently assigned
+to price and expiry labels does not meet AA for normal text in either
+direction — as text on the cream background (3.0:1) or as a badge fill with
+black text (3.1:1). Price is one of the two most-cited decision criteria
+across all three interviews (I1-S3, I3-S1, I6-Q2), so this is decision-critical
+text, not chrome, and the 3:1 large-text allowance is not an adequate defence.
+The correction is to darken the orange to `#C43D00`, which reaches 4.9:1 as
+text on cream and 5.2:1 as a fill with white text while keeping the same hue
+role — time-sensitive numeric data only. This is scheduled for MS7 along with
+the report-outdated screen.
+
 **Note:** the report/error color above is a planned addition, not yet
 implemented in the current Stitch mockups. The "Reportar Cambio" button
 currently uses the same neutral white/black styling as other secondary
@@ -75,17 +106,28 @@ once the report-outdated flow gets its own screen.
 - **Numeral style:** tabular (lining) figures for prices and timestamps,
   so values line up vertically across stacked feed cards. Price is one of
   the two most-cited decision criteria across all three interviews
-  (I1-S3, I3-S1, I6-Q2), so this isn't a minor detail.
-- **Type scale (feed card, largest to smallest weight/size):** dish/
-  establishment name → price → meta text. The bold uppercase name anchors
-  the card at a glance, with price called out separately in its own
-  bordered badge so it stays scannable even without being the largest
-  element.
-- **Minimum size:** 14pt for primary decision text — dish name,
-  establishment name, and price. Status badges and micro-tags (e.g. "EN
-  CAMPUS", "FILA ~18m") are compact UI chrome rather than decision-critical
-  text and use a smaller 10pt minimum, since their role is contextual
-  labeling rather than something a student reads to decide.
+  (I1-S3, I3-S1, I6-Q2), so this isn't a minor detail.- **Type scale.** Sizes are given in `sp` (scale-independent pixels) rather
+  than points, so they respond to the system font-size setting. Line height
+  is expressed as an absolute value to keep stacked feed cards on a
+  predictable rhythm.
+
+| Role | Size | Weight | Line height | Notes |
+|---|---|---|---|---|
+| Screen title | 20sp | 700 | 26sp | One per screen |
+| Dish / establishment name | 18sp | 700 | 22sp | Uppercase; anchors the card at a glance |
+| Price | 16sp | 700 | 20sp | Tabular figures, inside its own bordered badge |
+| Body / description | 14sp | 400 | 20sp | Publication detail only |
+| Meta text (distance, queue time) | 14sp | 500 | 18sp | |
+| Status badges, micro-tags | 12sp | 700 | 16sp | Uppercase, +0.5sp letter-spacing |
+
+- **Minimum size:** 14sp for any text a student reads to decide — dish name,
+  establishment name, price, distance, queue time. Badges and micro-tags
+  (e.g. "EN CAMPUS", "FILA ~18m") are contextual labels rather than
+  decision-critical text and sit at the 12sp accessibility floor.
+- **Dynamic type.** The layout is built to reflow rather than truncate when
+  the system font scale is increased: feed cards grow vertically and the
+  price badge wraps below the name instead of clipping. No text in the feed
+  is placed in a fixed-height container.
 
 ### 2.3 Icons and Images
 
