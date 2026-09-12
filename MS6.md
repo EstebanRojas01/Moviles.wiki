@@ -122,7 +122,7 @@ Screens covered so far: home feed, filter/search screen (budget, time
 available, dietary restrictions, payment method), publication detail
 (with location context, live queue estimate, and accuracy score), and
 the "Elige por mí" random-pick screen. Each one traces back to a
-functional or quality scenario in §8–§9.
+functional or quality scenario defined earlier in the wiki.
 
 **Not yet covered — planned for MS7:** establishment posting form,
 offline/cached feed state, first-time budget/dietary onboarding, and a
