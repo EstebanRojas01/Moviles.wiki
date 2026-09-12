@@ -194,7 +194,7 @@ functional or quality scenario defined earlier in the wiki.
   screen trades away the "no settings menu to dig through" goal from the
   original constraint.
 - **Single-view forms for time-constrained tasks** remains the plan for
-  the establishment posting form and the student onboarding. Neither exists in the current Stitch export yet (§2.4), so this
+  the establishment posting form and the student onboarding. Neither exists in the current Stitch export yet, so this
   is a build requirement carried into MS7, not something the current
   screens already confirm.
 - **Non-happy-path states still need their own screens.** "No menu
