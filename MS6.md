@@ -43,22 +43,28 @@ been measured through an actual deployed application.
 
 ### 2.1 Color Palette
 
-The palette starts from one constraint that shows up repeatedly in the
-Context Canvas: students only get a few seconds of attention between
-classes, so the feed needs to be readable at a glance instead of forcing
-anyone to study each card (§3.2). That's why color here mostly carries
-state (fresh, expiring, pending report, insufficient information) rather
-than decoration.
+The palette follows a Neo-Flat / Bold Pop direction: solid black borders
+instead of soft shadows, and flat, high-contrast color blocks. As in the
+original rationale, color mostly carries **state** (fresh, live/active,
+confirmed, pending report) rather than decoration, so the feed stays
+readable in the few seconds students have between classes (§3.2).
 
 | Color | Hex | Usage | Rationale |
 |---|---|---|---|
-| Coral (primary/brand) | `#FF6B4A` | Primary buttons, active filter chips, brand accents | Kept sparse so it still reads as an action, not just another accent color |
-| Deep Navy (secondary) | `#1B2A41` | Headers, establishment profile sections, accuracy-score badge | Reads as a "trust" color for information students are relying on to decide (accuracy score, PAS-08; location card, PAS-03) |
-| Fresh Green | `#2E9E5B` | "Just posted" tag, "still accurate" confirmation (BQ-07) | Only used for confirmed-fresh information, never as a default neutral state, so it doesn't lose meaning |
-| Expiring Amber | `#F5A623` | Publications nearing expiry; "insufficient information" waiting-time or accuracy state (QS-06, QS-08) | Signals "uncertain," not "wrong." Missing evidence isn't a negative rating (§10.1), so this can't read as an error |
-| Report Red | `#E5484D` | "Report outdated" action, pending-report notice (QS-01) | Reserved for reporting/error states only, so it never competes with the coral primary action |
-| Neutral background | `#F7F7F5` | App background | Keeps the focus on food photos and prices instead of chrome |
-| Neutral text (primary/secondary) | `#111827` / `#6B7280` | Dish names / meta text (distance, "posted Xm ago") | Meets WCAG AA contrast (≥4.5:1) against the background, matching the accessibility commitment in §10.1 |
+| Yellow (primary/brand) | `#FFDF00` | Header, primary CTAs, active nav tab | High contrast under campus daylight; reads as an action, not decoration |
+| Black (structural border) | `#111111` | 2.5–3px solid borders on every card and control | Replaces drop shadows with hard contour, so cards stay legible without relying on gradients that wash out outdoors |
+| Lime Green | `#A3E635` | "En Campus" tag, "Sigue igual" confirmation (BQ-07) | Reserved only for confirmed-fresh or verified state, never a default neutral, so it doesn't lose meaning |
+| Cyan | `#00F0FF` | "¿Indeciso?" banner, active filter selection, accuracy badge | Neutral/informational state — doesn't imply error or confirmation |
+| Orange | `#FF5400` | Price, "válido hasta" time labels | Reserved for time-sensitive numeric data only (price, expiry) |
+| Coral/Report Red | `#E5484D` | Reserved for future "report outdated" / error states (not yet present in current mockups) | Planned to keep the report/error action visually distinct from the primary yellow CTA, per the fairness commitment in §10.1 |
+| Cream background | `#FAF8F5` | App background | Keeps focus on food cards instead of chrome |
+| Neutral text | `#111111` / neutral-600 | Dish name / meta text (distance, queue time) | Meets WCAG AA contrast (≥4.5:1) against the cream background, per the accessibility commitment in §10.1 |
+
+**Note:** the report/error color above is a planned addition, not yet
+implemented in the current Stitch mockups. The "Reportar Cambio" button
+currently uses the same neutral white/black styling as other secondary
+actions; the dedicated red will be applied in a future iteration (MS7)
+once the report-outdated flow gets its own screen.
 
 ### 2.2 Typography
 
