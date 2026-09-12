@@ -109,16 +109,28 @@ once the report-outdated flow gets its own screen.
 
 The prototype lives in Google Stitch, building on the team's MS2
 low-fidelity prototype (*Campus Food Explorer*) and moving it toward the
-Daily Menu Feed direction selected in MS3.
+Daily Menu Feed direction selected in MS3. During this MS6 iteration, the
+visual direction shifted from an initial Flat/Editorial style (V1) to the
+current Neo-Flat / Bold Pop style (V2) — solid black borders, flat
+high-contrast colors, no soft shadows — which is the version documented
+in §2.1–2.3 above.
 
-- MS2 prototype (starting point): [Stitch project link]
-- Current iteration (Daily Menu Feed): [Stitch project link]
+- [MS2 prototype (starting point)](https://stitch.withgoogle.com/projects/12917237623612741830) — *Campus Food Explorer*, low-fidelity
+- [Current iteration (Daily Menu Feed, V2 Neo-Flat)](https://stitch.withgoogle.com/projects/6680127138406851432) — active prototype for this deliverable
 
-Screens covered so far: home feed, publication detail (with location card
-and accuracy score), establishment posting form, offline/cached feed
-state, budget/dietary onboarding, and the report-outdated flow. Each one
-traces back to a functional or quality scenario in §8–§9, so nothing here
-is an undocumented design choice.
+Screens covered so far: home feed, filter/search screen (budget, time
+available, dietary restrictions, payment method), publication detail
+(with location context, live queue estimate, and accuracy score), and
+the "Elige por mí" random-pick screen. Each one traces back to a
+functional or quality scenario in §8–§9.
+
+**Not yet covered — planned for MS7:** establishment posting form,
+offline/cached feed state, first-time budget/dietary onboarding, and a
+dedicated report-outdated screen (currently a single button on the
+detail screen, without its own pending-report state). These are called
+out here rather than left undocumented, since the value proposition in
+§1 already commits to both the establishment-facing posting flow and the
+report-outdated mechanism.
 
 ### 2.5 Navigational Patterns
 
