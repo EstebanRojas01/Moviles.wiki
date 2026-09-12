@@ -49,16 +49,16 @@ original rationale, color mostly carries **state** (fresh, live/active,
 confirmed, pending report) rather than decoration, so the feed stays
 readable in the few seconds students have between classes (§3.2).
 
-| Color | Hex | Usage | Rationale |
-|---|---|---|---|
-| Yellow (primary/brand) | `#FFDF00` | Header, primary CTAs, active nav tab | High contrast under campus daylight; reads as an action, not decoration |
-| Black (structural border) | `#111111` | 2.5–3px solid borders on every card and control | Replaces drop shadows with hard contour, so cards stay legible without relying on gradients that wash out outdoors |
-| Lime Green | `#A3E635` | "En Campus" tag, "Sigue igual" confirmation (BQ-07) | Reserved only for confirmed-fresh or verified state, never a default neutral, so it doesn't lose meaning |
-| Cyan | `#00F0FF` | "¿Indeciso?" banner, active filter selection, accuracy badge | Neutral/informational state — doesn't imply error or confirmation |
-| Orange | `#FF5400` | Price, "válido hasta" time labels | Reserved for time-sensitive numeric data only (price, expiry) |
-| Coral/Report Red | `#E5484D` | Reserved for future "report outdated" / error states (not yet present in current mockups) | Planned to keep the report/error action visually distinct from the primary yellow CTA, per the fairness commitment in §10.1 |
-| Cream background | `#FAF8F5` | App background | Keeps focus on food cards instead of chrome |
-| Neutral text | `#111111` / neutral-600 | Dish name / meta text (distance, queue time) | Meets WCAG AA contrast (≥4.5:1) against the cream background, per the accessibility commitment in §10.1 |
+| Swatch | Color | Hex | Usage | Rationale |
+|---|---|---|---|---|
+| ![#FFDF00](https://placehold.co/15x15/FFDF00/FFDF00.png) | Yellow (primary/brand) | `#FFDF00` | Header, primary CTAs, active nav tab | High contrast under campus daylight; reads as an action, not decoration |
+| ![#111111](https://placehold.co/15x15/111111/111111.png) | Black (structural border) | `#111111` | 2.5–3px solid borders on every card and control | Replaces drop shadows with hard contour, so cards stay legible without relying on gradients that wash out outdoors |
+| ![#A3E635](https://placehold.co/15x15/A3E635/A3E635.png) | Lime Green | `#A3E635` | "En Campus" tag, "Sigue igual" confirmation (BQ-07) | Reserved only for confirmed-fresh or verified state, never a default neutral, so it doesn't lose meaning |
+| ![#00F0FF](https://placehold.co/15x15/00F0FF/00F0FF.png) | Cyan | `#00F0FF` | "¿Indeciso?" banner, active filter selection, accuracy badge | Neutral/informational state — doesn't imply error or confirmation |
+| ![#FF5400](https://placehold.co/15x15/FF5400/FF5400.png) | Orange | `#FF5400` | Price, "válido hasta" time labels | Reserved for time-sensitive numeric data only (price, expiry) |
+| ![#E5484D](https://placehold.co/15x15/E5484D/E5484D.png) | Coral/Report Red | `#E5484D` | Reserved for future "report outdated" / error states (not yet present in current mockups) | Planned to keep the report/error action visually distinct from the primary yellow CTA, per the fairness commitment in §10.1 |
+| ![#FAF8F5](https://placehold.co/15x15/FAF8F5/FAF8F5.png) | Cream background | `#FAF8F5` | App background | Keeps focus on food cards instead of chrome |
+| ![#111111](https://placehold.co/15x15/111111/111111.png) | Neutral text | `#111111` / neutral-600 | Dish name / meta text (distance, queue time) | Meets WCAG AA contrast (≥4.5:1) against the cream background, per the accessibility commitment in §10.1 |
 
 **Note:** the report/error color above is a planned addition, not yet
 implemented in the current Stitch mockups. The "Reportar Cambio" button
