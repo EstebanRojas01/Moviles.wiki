@@ -91,22 +91,21 @@ text on cream and 5.2:1 as a fill with white text while keeping the same hue
 role — time-sensitive numeric data only. This is scheduled for MS7 along with
 the report-outdated screen.
 
-**Note:** the report/error color above is a planned addition, not yet
-implemented in the current Stitch mockups. The "Reportar Cambio" button
-currently uses the same neutral white/black styling as other secondary
-actions; the dedicated red will be applied in a future iteration (MS7)
-once the report-outdated flow gets its own screen.
 
 ### 2.2 Typography
 
-- **Typeface:** Space Grotesk, loaded via Google Fonts. Its bold,
-  geometric weight matches the Neo-Flat / Bold Pop direction (§2.1) —
-  the tall, high-contrast letterforms hold up well against the thick
-  black borders and flat color blocks used throughout the UI.
-- **Numeral style:** tabular (lining) figures for prices and timestamps,
+- **Typeface:** Space Grotesk, loaded via Google Fonts and applied
+  globally across the current V2 mockup. The earlier V1 direction used Plus Jakarta Sans instead; the V2 export's `<head>` still
+  imports Plus Jakarta Sans as a leftover from copying the V1 file, but
+  no element in the current screens actually renders in it, so it can be
+  dropped in the next export. Space Grotesk's bold, geometric weight
+  matches the Neo-Flat / Bold Pop direction — the tall,
+  high-contrast letterforms hold up well against the thick black borders
+  and flat color blocks used throughout the UI.
+- **Numeral style:** tabular figures for prices and timestamps,
   so values line up vertically across stacked feed cards. Price is one of
-  the two most-cited decision criteria across all three interviews
-  (I1-S3, I3-S1, I6-Q2), so this isn't a minor detail.- **Type scale.** Sizes are given in `sp` (scale-independent pixels) rather
+  the two most-cited decision criteria across all three interviews, so this isn't a minor detail.
+- **Type scale.** Sizes are given in `sp` (scale-independent pixels) rather
   than points, so they respond to the system font-size setting. Line height
   is expressed as an absolute value to keep stacked feed cards on a
   predictable rhythm.
@@ -114,84 +113,94 @@ once the report-outdated flow gets its own screen.
 | Role | Size | Weight | Line height | Notes |
 |---|---|---|---|---|
 | Screen title | 20sp | 700 | 26sp | One per screen |
-| Dish / establishment name | 18sp | 700 | 22sp | Uppercase; anchors the card at a glance |
-| Price | 16sp | 700 | 20sp | Tabular figures, inside its own bordered badge |
+| Dish / establishment name | 18sp | 700 | 22sp | Uppercase; anchors the card at a glance — confirmed in the current Stitch export |
+| Price | 16sp | 700 | 20sp | Tabular figures, inside its own bordered badge — confirmed in the current Stitch export |
 | Body / description | 14sp | 400 | 20sp | Publication detail only |
 | Meta text (distance, queue time) | 14sp | 500 | 18sp | |
 | Status badges, micro-tags | 12sp | 700 | 16sp | Uppercase, +0.5sp letter-spacing |
 
 - **Minimum size:** 14sp for any text a student reads to decide — dish name,
-  establishment name, price, distance, queue time. Badges and micro-tags
-  (e.g. "EN CAMPUS", "FILA ~18m") are contextual labels rather than
+  establishment name, price, distance, queue time. Badges and micro-tags are contextual labels rather than
   decision-critical text and sit at the 12sp accessibility floor.
 - **Dynamic type.** The layout is built to reflow rather than truncate when
   the system font scale is increased: feed cards grow vertically and the
   price badge wraps below the name instead of clipping. No text in the feed
-  is placed in a fixed-height container.
+  is placed in a fixed-height container. This is a design commitment for
+  the build phase — the current static Stitch mockups don't yet exercise
+  different font-scale settings, so it hasn't been visually verified.
 
 ### 2.3 Icons and Images
 
-- **Icon set:** a single outline set on a consistent 24px grid, so icons
-  for filters (price, dietary leaf, clock), navigation (feed, map, post,
-  profile), and status badges (confirmed check, expiring hourglass,
-  offline/cached signal — PAS-09) read as one language instead of a mix of
-  styles.
-- **Establishment photos are structural, not decorative.** A storefront
-  photo directly supports recognizing the entrance (PAS-03, I3-S3), so it
-  gets shown at real size on the location card instead of as a thumbnail.
-  When there isn't one, the UI shows an explicit "no photo yet" state
-  instead of a stock image or blank space, in line with the fairness
-  commitment against letting missing data read as poor quality (§10.1).
-- **Dish photos stay optional** on the publication form and only appear
-  as a small thumbnail in the feed, because the priority on the
-  establishment side is a form an owner can finish in under a minute,
-  one-handed, mid-shift (§3.2; FS-07).
+Two parts of the original plan turned out to be ahead of what's actually
+in the current Stitch export, and it's more useful to log that gap now
+than to describe the intention as if it were already built:
+
+- **Icons are currently emoji**, not the outline
+  icon set described in the original design intent. Material Symbols
+  Outlined is loaded via Google Fonts in the page `<head>`, but it isn't
+  applied to a single element in either version — it's an unused import
+  right now. Swapping the emoji for that already-loaded outline set is a
+  small, low-risk fix for the next iteration, and would actually deliver
+  the "one consistent icon language across filters, navigation, and
+  status badges" goal instead of only stating it.
+- **There are no photos in the current mockups.** No image element exists
+  anywhere across either version's four screens. The location card
+  communicates the entrance with text only today, not a storefront
+  photo. Showing that photo at real size, and showing an explicit "no
+  photo yet" state when one is missing, not something the Stitch
+  screens demonstrate yet.
+- **Dish photos stay optional** on the publication form
+  and are meant to only appear as a small thumbnail in the feed, because
+  the priority on the establishment side is a form an owner can finish in
+  under a minute, one-handed, mid-shift. Since the posting
+  form itself isn't in this iteration, this is carried forward as
+  a requirement for next MS, not a decision already reflected anywhere on
+  screen.
 
 ### 2.4 UI Prototype
 
 The prototype lives in Google Stitch, building on the team's MS2
-low-fidelity prototype (*Campus Food Explorer*) and moving it toward the
+low-fidelity prototype and moving it toward the
 Daily Menu Feed direction selected in MS3. During this MS6 iteration, the
 visual direction shifted from an initial Flat/Editorial style (V1) to the
-current Neo-Flat / Bold Pop style (V2) — solid black borders, flat
-high-contrast colors, no soft shadows — which is the version documented
-in §2.1–2.3 above.
+current Neo-Flat / Bold Pop style — solid black borders, flat
+high-contrast colors, no soft shadows — which is the version documented before.
 
 - [MS2 prototype (starting point)](https://stitch.withgoogle.com/projects/12917237623612741830) — *Campus Food Explorer*, low-fidelity
 - [Current iteration (Daily Menu Feed, V2 Neo-Flat)](https://stitch.withgoogle.com/projects/6680127138406851432) — active prototype for this deliverable
 
-Screens covered so far: home feed, filter/search screen (budget, time
-available, dietary restrictions, payment method), publication detail
-(with location context, live queue estimate, and accuracy score), and
-the "Elige por mí" random-pick screen. Each one traces back to a
+Screens covered so far: home feed, filter/search screen, publication detail. Each one traces back to a
 functional or quality scenario defined earlier in the wiki.
-
-**Not yet covered — planned for MS7:** establishment posting form,
-offline/cached feed state, first-time budget/dietary onboarding, and a
-dedicated report-outdated screen (currently a single button on the
-detail screen, without its own pending-report state). These are called
-out here rather than left undocumented, since the value proposition in
-§1 already commits to both the establishment-facing posting flow and the
-report-outdated mechanism.
 
 ### 2.5 Navigational Patterns
 
-- **Persistent bottom tab bar:** Feed, Filters/Map, Post (establishment
-  accounts only), Profile. It stays flat, no core action is more than one
-  tap away, because students only have a few seconds of attention per
-  decision (§3.2).
-- **Filters live in a pinned chip row** on the feed screen itself: price
-  range, dietary tag, "open now." No settings menu to dig through (§3.2;
-  QS-05 requires eligible results to update within 2 seconds of a filter
-  change).
-- **Single-view forms for time-constrained tasks.** Both the
-  establishment's daily posting form and the student's budget/dietary
-  onboarding are one screen each, no multi-step wizard. That matches the
-  "one tap to publish, one hand free" constraint for establishment staff
-  and the short-attention constraint for students (§3.2; FS-07).
-- **Non-happy-path states get their own real screens.** "No menu
-  published today" (QS-02), "Insufficient information" on the
-  waiting-time or accuracy card (QS-06, QS-08), and the offline
-  cached-feed banner (QS-09) each have a defined visual treatment reachable
-  through normal navigation. The app can't let missing data quietly read
-  as an absence of options.
+- **Persistent bottom tab bar, as built:** Menú, Sorteo, Filtros,
+  Publicar. There's no separate Profile tab in the current export — a
+  small avatar/initials chip in the header ("JD") covers that role
+  instead, which keeps the bar itself to the four things a student
+  actually does under time pressure.
+- **"Elige por Mí" holds a full nav slot, not just a button on a
+  card.** That's a deliberate step up from a secondary action to a
+  primary destination, and it lines up directly with Diego's persona: for
+  someone deciding under real time pressure, "just choose for me" earns a
+  first-class path rather than staying an afterthought.
+- **Filters live in their own dedicated screen, not a pinned chip row on
+  the feed.** V1 had a free-text search bar ("¿Qué se te antoja almorzar
+  hoy?"); V2 dropped it in favor of a single "Filtrar" button that opens
+  a full filter screen (budget, time available, dietary restriction,
+  payment method). Typing a query is a worse fit than tapping a button
+  for someone walking between buildings with one hand free, so the
+  simplification is worth keeping — though moving filters off the feed
+  screen trades away the "no settings menu to dig through" goal from the
+  original constraint.
+- **Single-view forms for time-constrained tasks** remains the plan for
+  the establishment posting form and the student onboarding. Neither exists in the current Stitch export yet (§2.4), so this
+  is a build requirement carried into MS7, not something the current
+  screens already confirm.
+- **Non-happy-path states still need their own screens.** "No menu
+  published today", "Insufficient information" on the
+  waiting-time or accuracy card, and the offline
+  cached-feed banner aren't in either Stitch version yet — the
+  same MS7 gap noted before, so the app doesn't yet demonstrate that
+  missing data avoids reading as an absence of options, even though that
+  remains the design commitment.
