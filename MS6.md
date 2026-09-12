@@ -68,21 +68,24 @@ once the report-outdated flow gets its own screen.
 
 ### 2.2 Typography
 
-- **Typeface:** a single humanist/geometric sans-serif available as a
-  system font on both platforms (e.g., Inter, or the platform default —
-  San Francisco on iOS, Roboto on Android), to avoid licensing overhead and
-  keep load times low.
+- **Typeface:** Space Grotesk, loaded via Google Fonts. Its bold,
+  geometric weight matches the Neo-Flat / Bold Pop direction (§2.1) —
+  the tall, high-contrast letterforms hold up well against the thick
+  black borders and flat color blocks used throughout the UI.
 - **Numeral style:** tabular (lining) figures for prices and timestamps,
   so values line up vertically across stacked feed cards. Price is one of
   the two most-cited decision criteria across all three interviews
   (I1-S3, I3-S1, I6-Q2), so this isn't a minor detail.
-- **Type scale (feed card, largest to smallest weight/size):** price →
-  dish name → establishment name → meta text. That order comes straight
-  from what students said they check first (I1-S3, I6-Q2), not from an
-  arbitrary sense of visual hierarchy.
-- **Minimum size:** 14pt for any body text, no exceptions for
-  meta/timestamp text, so the accessibility commitment in §10.1 stays
-  enforceable rather than aspirational.
+- **Type scale (feed card, largest to smallest weight/size):** dish/
+  establishment name → price → meta text. The bold uppercase name anchors
+  the card at a glance, with price called out separately in its own
+  bordered badge so it stays scannable even without being the largest
+  element.
+- **Minimum size:** 14pt for primary decision text — dish name,
+  establishment name, and price. Status badges and micro-tags (e.g. "EN
+  CAMPUS", "FILA ~18m") are compact UI chrome rather than decision-critical
+  text and use a smaller 10pt minimum, since their role is contextual
+  labeling rather than something a student reads to decide.
 
 ### 2.3 Icons and Images
 
