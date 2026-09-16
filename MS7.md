@@ -6,12 +6,6 @@
    - [1.1 How Smart Features Generate Value](#11-how-smart-features-generate-value)
    - [1.2 How CAS Features Generate Value](#12-how-cas-features-generate-value)
 2. [UI/UX Design Applied to the Native Prototype](#2-uiux-design-applied-to-the-native-prototype)
-   - [2.1 Color Palette](#21-color-palette)
-   - [2.2 Typography](#22-typography)
-   - [2.3 Icons and Images](#23-icons-and-images)
-   - [2.4 UI Prototype](#24-ui-prototype)
-   - [2.5 Navigational Patterns](#25-navigational-patterns)
-3. [Known Gaps Carried Forward](#3-known-gaps-carried-forward)
 
 ---
 
@@ -48,62 +42,52 @@ both smart and CAS, not just one.
 
 ## 2. UI/UX Design Applied to the Native Prototype
 
-### 2.1 Color Palette
+### Juan Esteban Rojas Castañeda
 
-<!--
-Carry forward MS6's palette table (§2.1). For each color, note whether
-it's now actually applied in the native screens below, or still only
-specified. Flag explicitly whether the two defects MS6 identified are
-resolved: the orange contrast failure, and the coral role conflict
-(report/error color appearing on a positive outcome).
--->
+**View 1**
+`[ mockup image ]`
+- Aspects shown:
 
-### 2.2 Typography
+**View 2**
+`[ mockup image ]`
+- Aspects shown:
 
-<!--
-Carry forward MS6's type scale table (§2.2) unless something changed.
-State whether dynamic type reflow has been visually verified yet, or is
-still a stated commitment only.
--->
+### Camilo Andres Molina Plata
 
-### 2.3 Icons and Images
+**View 3**
+`[ mockup image ]`
+- Aspects shown:
 
-<!--
-Confirm whether the specified Material Symbols icon set (§2.3, MS6) is
-now actually rendered in the screens, replacing the emoji placeholders.
-Confirm whether the storefront photo slot and its "sin foto" empty state
-are both shown somewhere.
--->
+**View 4**
+`[ mockup image ]`
+- Aspects shown:
 
-### 2.4 UI Prototype
+### Kevin David Alvarez Romero
 
-<!--
-2 × X screens, X = number of team members. Suggested allocation: one
-screen per team member's own two PAS hypotheses, so authorship and
-traceability stay consistent with the rest of the wiki. Table columns:
-# | Screen | Author | PAS | Feature type (Smart / CAS / neither) | What
-it shows. Embed the actual mockup images (composite grid + individual
-crops) once built — this section is where the visual deliverable for
-the 20-point rubric item lives.
--->
+**View 5**
+`[ mockup image ]`
+- Aspects shown:
 
-### 2.5 Navigational Patterns
+**View 6**
+`[ mockup image ]`
+- Aspects shown:
 
-<!--
-Carry forward MS6's nav description (§2.5) unless it changed. Note what
-the new screens in §2.4 confirm that MS6 could previously only specify
-(e.g. whether owner-facing screens share the same nav shell as
-student-facing ones, whether non-happy-path states stay reachable
-through normal navigation).
--->
+### Juan Jose Murillo Aristizabal
 
----
+**View 7**
+`[ mockup image ]`
+- Aspects shown:
 
-## 3. Known Gaps Carried Forward
+**View 8**
+`[ mockup image ]`
+- Aspects shown:
 
-<!--
-Start from MS6 §3's gap table. Remove anything the new screens resolve;
-keep and restate anything still open (e.g. onboarding not drawn, dynamic
-type not verified at larger scales, no real usability testing yet).
-Table columns: # | Gap | Status.
--->
+### Samuel David Rozen Mogollon
+
+**View 9**
+`[ mockup image ]`
+- Aspects shown:
+
+**View 10**
+`[ mockup image ]`
+- Aspects shown:
