@@ -1,11 +1,5 @@
 # MS7. Propuesta de valor Smart/CAS y prototipo nativo UI/UX
 
-**Proyecto:** UniEat<br>
-**Curso:** ISIS-3510<br>
-**Tamaño del equipo:** 5 integrantes<br>
-**Vistas requeridas:** 2 × 5 = **10 vistas**<br>
-**Nivel del prototipo:** alta fidelidad, orientado a una aplicación móvil nativa
-
 ## Contenido
 
 1. [Propuesta de valor complementada](#1-propuesta-de-valor-complementada)
