@@ -1,295 +1,295 @@
-# MS7. Propuesta de valor Smart/CAS y prototipo nativo UI/UX
+# MS7. Smart/CAS Value Proposition and Native UI/UX Prototype
 
-## Contenido
+## Contents
 
-1. [Propuesta de valor complementada](#1-propuesta-de-valor-complementada)
-2. [¿Cómo generan valor las características Smart?](#2-cómo-generan-valor-las-características-smart)
-3. [¿Cómo generan valor las características CAS?](#3-cómo-generan-valor-las-características-cas)
-4. [Sistema UI/UX aplicado](#4-sistema-uiux-aplicado)
-5. [Prototipo nativo y navegación](#5-prototipo-nativo-y-navegación)
-6. [Diez vistas requeridas](#6-diez-vistas-requeridas)
-7. [Trazabilidad entre vistas, PAS y valor](#7-trazabilidad-entre-vistas-pas-y-valor)
-8. [Lista de verificación y referencias](#8-lista-de-verificación-y-referencias)
-
----
-
-## 1. Propuesta de valor complementada
-
-UniEat es un *daily menu feed* para la comunidad de la Universidad de los Andes. Permite encontrar, comparar y decidir dónde almorzar usando información vigente sobre menú, precio, restricciones alimentarias, ubicación y tiempo de espera.
-
-### Valor para estudiantes
-
-UniEat reduce el costo de buscar información dispersa y el riesgo de caminar hasta un establecimiento que ya no tiene el menú esperado. En una sola experiencia el estudiante puede:
-
-- comparar únicamente opciones compatibles con su presupuesto, tiempo disponible y dieta;
-- conocer qué información es exacta, cuál es estimada y cuál todavía no tiene evidencia suficiente;
-- ver la distancia aproximada y el contexto del establecimiento antes de desplazarse;
-- recibir una recomendación cuando no quiere revisar todas las alternativas;
-- conservar información útil y claramente fechada cuando pierde la conexión.
-
-### Valor para establecimientos
-
-UniEat ofrece a los negocios un canal directo y liviano para publicar el menú del día, informar disponibilidad y recibir señales de interés de los estudiantes. El establecimiento puede:
-
-- publicar precio, platos, horario y métodos de pago en un único formulario;
-- actualizar o cerrar una publicación sin rehacerla desde cero;
-- detectar cambios reportados por la comunidad y revisar la información;
-- observar métricas de interacción y demanda potencial, identificadas expresamente como métricas de la plataforma y no como ventas confirmadas.
-
-### Diferenciación
-
-La propuesta no consiste únicamente en listar restaurantes. UniEat combina:
-
-1. **Vigencia:** cada menú tiene fecha, horario y estado de disponibilidad.
-2. **Información estructurada:** precio, dieta, pago, distancia y fila se presentan con el mismo lenguaje visual.
-3. **Apoyo a la decisión:** el sistema filtra, ordena y recomienda según restricciones explícitas.
-4. **Estimaciones transparentes:** se muestra la evidencia y el nivel de confianza; no se inventan valores cuando faltan datos.
-5. **Contexto:** la interfaz cambia según hora, ubicación aproximada, conectividad y rol.
-6. **Ciclo de retroalimentación:** estudiantes reportan cambios y los establecimientos observan interés y rendimiento.
-
-Esta formulación complementa la [propuesta de valor y el sistema UI/UX definidos en MS6](../wiki/MS6), y materializa las decisiones del [Sprint 1](../wiki/Sprint-1).
+1. [Enhanced Value Proposition](#1-enhanced-value-proposition)
+2. [How Do Smart Features Generate Value?](#2-how-do-smart-features-generate-value)
+3. [How Do CAS Features Generate Value?](#3-how-do-cas-features-generate-value)
+4. [Applied UI/UX System](#4-applied-uiux-system)
+5. [Native Prototype and Navigation](#5-native-prototype-and-navigation)
+6. [Ten Required Views](#6-ten-required-views)
+7. [Traceability Between Views, PAS, and Value](#7-traceability-between-views-pas-and-value)
+8. [Delivery Checklist and References](#8-delivery-checklist-and-references)
 
 ---
 
-## 2. ¿Cómo generan valor las características Smart?
+## 1. Enhanced Value Proposition
 
-Una característica Smart no se limita a mostrar datos: los procesa y produce un juicio útil para decidir. En UniEat ese valor se expresa así:
+UniEat is a daily menu feed for the Universidad de los Andes community. It helps students find, compare, and decide where to have lunch using current information about menus, prices, dietary restrictions, location, and waiting time.
 
-| Característica Smart | Datos que procesa | Juicio producido | Valor concreto |
+### Value for Students
+
+UniEat reduces the cost of searching through scattered information and the risk of walking to a restaurant that no longer has the expected menu. In a single experience, students can:
+
+- compare only the options compatible with their budget, available time, and diet;
+- understand which information is exact, which is estimated, and which still lacks sufficient evidence;
+- see the approximate distance and location context before traveling;
+- receive a recommendation when they do not want to review every alternative;
+- retain useful and clearly dated information when they lose connectivity.
+
+### Value for Restaurants
+
+UniEat gives restaurants a direct and lightweight channel for publishing the daily menu, communicating availability, and receiving signals of student interest. Restaurants can:
+
+- publish prices, dishes, schedules, and payment methods through a single form;
+- update or close a publication without creating it again from scratch;
+- detect changes reported by the community and review their information;
+- monitor interaction and potential-demand metrics that are explicitly identified as platform activity rather than confirmed sales.
+
+### Differentiation
+
+The value proposition goes beyond listing restaurants. UniEat combines:
+
+1. **Validity:** every menu has a date, schedule, and availability status.
+2. **Structured information:** price, diet, payment, distance, and queue data use a consistent visual language.
+3. **Decision support:** the system filters, ranks, and recommends options based on explicit constraints.
+4. **Transparent estimates:** evidence and confidence are displayed, and values are not invented when data is insufficient.
+5. **Context:** the interface adapts to time, approximate location, connectivity, and user role.
+6. **Feedback loop:** students report changes while restaurants observe interest and performance.
+
+This formulation complements the [value proposition and UI/UX system defined in MS6](../wiki/MS6) and materializes the decisions made in [Sprint 1](../wiki/Sprint-1).
+
+---
+
+## 2. How Do Smart Features Generate Value?
+
+A Smart feature does more than display data: it processes that data and produces a useful judgment for decision-making. UniEat generates this value as follows:
+
+| Smart feature | Data processed | Judgment produced | Concrete value |
 |---|---|---|---|
-| Feed compatible y ordenado | Presupuesto, dieta, tiempo disponible, método de pago, distancia y vigencia | Qué opciones cumplen las restricciones y cuál conviene mostrar primero | Reduce opciones irrelevantes y acelera la decisión de almuerzo |
-| Estimación de fila | Reportes recientes, cantidad de observaciones, antigüedad y tendencia | Tiempo aproximado de espera y nivel de evidencia | Permite saber si alcanzar a comprar y regresar a clase |
-| Indicador de exactitud | Coincidencia entre publicación, reportes y confirmaciones recientes | Porcentaje o estado de confiabilidad | Evita tratar toda la información como igualmente segura |
-| Vigencia automática | Hora de publicación, horario de servicio y estado reportado | Menú activo, próximo a vencer o vencido | Evita decidir con información del día o periodo equivocado |
-| **Elige por mí** | Filtros activos y conjunto de opciones válidas | Recomendación explicable dentro de las restricciones | Reduce la carga cognitiva sin ignorar preferencias del usuario |
-| Resumen de rendimiento | Vistas, guardados, aperturas de ubicación, reportes y periodo | Señales de interés y comportamiento, no ventas | Ayuda al establecimiento a mejorar oferta y horario sin presentar inferencias como hechos |
+| Compatible, ranked feed | Budget, diet, available time, payment method, distance, and validity | Which options satisfy the constraints and which should appear first | Removes irrelevant options and accelerates the lunch decision |
+| Queue estimate | Recent reports, number of observations, age, and trend | Approximate waiting time and evidence level | Helps students determine whether they can buy lunch and return to class on time |
+| Accuracy indicator | Agreement among the publication, reports, and recent confirmations | Reliability percentage or status | Prevents users from treating all information as equally reliable |
+| Automatic validity | Publication time, service schedule, and reported status | Active, expiring, or expired menu | Prevents decisions based on information from the wrong day or time period |
+| **Choose for Me** | Active filters and the set of valid options | Explainable recommendation within the user's constraints | Reduces cognitive load without ignoring user preferences |
+| Performance summary | Views, saves, location opens, reports, and selected period | Signals of interest and behavior, not sales | Helps restaurants improve their offerings and schedules without presenting inferences as facts |
 
-### Reglas de transparencia Smart
+### Smart Transparency Rules
 
-- La recomendación conserva visibles los filtros que la originaron.
-- Cada estimación de fila indica su antigüedad y no se presenta como tiempo exacto.
-- Con menos de tres reportes recientes, la aplicación muestra **“Sin evidencia suficiente”** en lugar de una cifra.
-- Las métricas del negocio explican su definición y periodo.
-- Un reporte comunitario queda pendiente de verificación; no cambia silenciosamente la publicación oficial.
+- The recommendation keeps the filters that produced it visible.
+- Every queue estimate shows its age and is not presented as an exact time.
+- With fewer than three recent reports, the app shows **“Insufficient evidence”** instead of a number.
+- Restaurant metrics explain their definition and time period.
+- A community report remains pending verification and does not silently replace the official publication.
 
 ---
 
-## 3. ¿Cómo generan valor las características CAS?
+## 3. How Do CAS Features Generate Value?
 
-CAS (*Context-Aware System*) significa que la aplicación adapta su comportamiento al contexto disponible sin exigir que el usuario vuelva a introducirlo en cada pantalla.
+CAS (*Context-Aware System*) means that the app adapts its behavior to available context without requiring users to enter the same information again on every screen.
 
-| Contexto detectado o conservado | Adaptación de la experiencia | Valor generado |
+| Detected or retained context | Experience adaptation | Value generated |
 |---|---|---|
-| Hora actual | Destaca menús vigentes, calcula el tiempo restante y desactiva publicaciones vencidas | Reduce falsos positivos y decisiones tardías |
-| Ubicación aproximada en el campus | Ordena por cercanía y presenta referencias de recorrido | Disminuye tiempo y esfuerzo de desplazamiento |
-| Estado de conectividad | Activa una vista fuera de línea con datos guardados y hora de caché | Mantiene utilidad con conectividad inestable sin ocultar la antigüedad de la información |
-| Actividad comunitaria reciente | Ajusta el estado de fila o solicita más evidencia | Hace que la información operativa responda a la situación actual |
-| Restricciones activas | Mantiene presupuesto, dieta, tiempo y pago al volver al feed | Evita configuración repetitiva y conserva la intención del usuario |
-| Rol del usuario | Muestra navegación y acciones de estudiante o establecimiento | Reduce ruido y ofrece herramientas relevantes para cada actor |
+| Current time | Highlights valid menus, calculates remaining time, and disables expired publications | Reduces false positives and late decisions |
+| Approximate campus location | Sorts by proximity and displays walking references | Reduces travel time and effort |
+| Connectivity status | Activates an offline view with saved data and cache time | Preserves utility during unstable connectivity without hiding the age of the information |
+| Recent community activity | Adjusts queue status or requests more evidence | Makes operational information respond to the current situation |
+| Active constraints | Retains budget, diet, time, and payment settings when returning to the feed | Avoids repetitive configuration and preserves user intent |
+| User role | Displays navigation and actions for either a student or a restaurant | Reduces clutter and provides relevant tools for each actor |
 
-Las funciones Smart y CAS se necesitan mutuamente: el contexto aporta señales actuales y el componente Smart las combina para producir una decisión explicable. Sin CAS, la recomendación sería genérica; sin procesamiento Smart, el contexto sería solo una colección de datos sin criterio.
+Smart and CAS functions depend on each other: context provides current signals, while the Smart component combines them to produce an explainable decision. Without CAS, the recommendation would be generic; without Smart processing, context would only be a collection of data with no decision criterion.
 
 ---
 
-## 4. Sistema UI/UX aplicado
+## 4. Applied UI/UX System
 
-### 4.1 Dirección visual
+### 4.1 Visual Direction
 
-Se aplicó un estilo **Flat Design / Bold Pop**: superficies planas, alto contraste, bordes negros sólidos y etiquetas tipo *sticker*. La estética es energética y universitaria, pero mantiene jerarquía, legibilidad y consistencia.
+The prototype uses a **Flat Design / Bold Pop** style: flat surfaces, high contrast, solid black borders, and sticker-like labels. The visual language is energetic and university-oriented while maintaining hierarchy, readability, and consistency.
 
-### 4.2 Paleta de color
+### 4.2 Color Palette
 
-| Color | Hex | Uso | Razón |
+| Color | Hex | Use | Rationale |
 |---|---|---|---|
-| Amarillo principal | `#FFE500` | Marca, acciones principales, navegación activa | Alta visibilidad y asociación con energía y rapidez |
-| Cian | `#19D3E8` | Información, resultados Smart y estados neutrales | Diferencia recomendaciones e información contextual |
-| Verde | `#8BE000` | Disponible, compatible, abierto y confirmaciones | Comunica éxito y disponibilidad de forma inmediata |
-| Coral | `#FF5A36` | Alertas, vencimiento y acciones críticas | Llama la atención sin depender únicamente de texto |
-| Negro carbón | `#121212` | Texto, iconos y bordes | Maximiza contraste y define el lenguaje gráfico |
-| Crema | `#F5F0E6` | Fondo general | Reduce fatiga frente a un blanco puro y da calidez |
-| Blanco | `#FFFFFF` | Tarjetas y campos | Separa contenido y mejora el escaneo |
+| Primary yellow | `#FFE500` | Brand, primary actions, and active navigation | High visibility and an association with energy and speed |
+| Cyan | `#19D3E8` | Information, Smart results, and neutral states | Distinguishes recommendations and contextual information |
+| Green | `#8BE000` | Available, compatible, open, and confirmation states | Communicates success and availability immediately |
+| Coral | `#FF5A36` | Alerts, expiration, and critical actions | Attracts attention without relying on text alone |
+| Charcoal black | `#121212` | Text, icons, and borders | Maximizes contrast and defines the graphic language |
+| Cream | `#F5F0E6` | Main background | Reduces the visual fatigue of pure white and adds warmth |
+| White | `#FFFFFF` | Cards and input fields | Separates content and improves scanning |
 
-El color nunca es el único indicador de estado: se acompaña con texto, icono o etiqueta.
+Color is never the only indicator of a state; it is always paired with text, an icon, or a label.
 
-### 4.3 Tipografía
+### 4.3 Typography
 
-- **Familia:** Quicksand, por su construcción geométrica, legible y cercana.
-- **Títulos:** peso 700, usados para nombres de pantalla y establecimiento.
-- **Cuerpo:** peso 500, usado en descripciones y ayudas.
-- **Etiquetas y botones:** peso 700, texto breve y de alto contraste.
-- La jerarquía evita bloques largos y prioriza precio, distancia, fila y disponibilidad.
+- **Family:** Quicksand, selected for its geometric, readable, and approachable construction.
+- **Headings:** weight 700, used for screen and restaurant names.
+- **Body:** weight 500, used for descriptions and supporting information.
+- **Labels and buttons:** weight 700, with short, high-contrast text.
+- The hierarchy avoids long blocks and prioritizes price, distance, queue, and availability.
 
-### 4.4 Iconografía, imágenes e ilustraciones
+### 4.4 Iconography, Images, and Illustrations
 
-- Iconos de contorno consistente para ubicación, tiempo, pago, filtros, reportes y navegación.
-- Fotografías de comida como evidencia y reconocimiento del menú, no como decoración aislada.
-- Mini mapa en el detalle para relacionar el establecimiento con el campus.
-- Ilustraciones simples en estados vacíos, sin conexión y falta de evidencia.
-- Los iconos críticos incluyen una etiqueta textual para evitar ambigüedad.
+- Consistent outline icons represent location, time, payment, filters, reports, and navigation.
+- Food photographs serve as menu evidence and recognition aids rather than isolated decoration.
+- A mini map on the detail view connects the restaurant to the campus context.
+- Simple illustrations support empty, offline, and insufficient-evidence states.
+- Critical icons include a text label to prevent ambiguity.
 
-### 4.5 Componentes y accesibilidad
+### 4.5 Components and Accessibility
 
-- Marcos Android y navegación inferior persistente en las rutas principales.
-- Retícula base de 8 px, bordes de 2 px y radios entre 12 y 16 px.
-- Objetivos táctiles mínimos de 44 × 44 px.
-- Tarjetas repetibles para restaurantes, platos, métricas y estados.
-- Contraste alto entre fondo, texto y acciones.
-- Estados de foco, seleccionado, deshabilitado, éxito, alerta y error identificables.
-- Lenguaje explícito para distinguir dato exacto, estimación y ausencia de evidencia.
+- Android frames and persistent bottom navigation on primary routes.
+- An 8 px base grid, 2 px borders, and corner radii between 12 and 16 px.
+- Minimum touch targets of 44 × 44 px.
+- Reusable cards for restaurants, dishes, metrics, and states.
+- High contrast among backgrounds, text, and actions.
+- Identifiable focus, selected, disabled, success, warning, and error states.
+- Explicit language distinguishes exact data, estimates, and insufficient evidence.
 
 ---
 
-## 5. Prototipo nativo y navegación
+## 5. Native Prototype and Navigation
 
-- **Prototipo editable en Figma:** [UniEat — Mockups MS7](https://www.figma.com/design/0VsQS1ANMi4KKSgjtwQ1pU/UniEat---Mockups-MS7)
-- **Proyecto fuente en Stitch:** [UniEat — MS7](https://stitch.withgoogle.com/projects/3845580341774457331)
+- **Editable Figma prototype:** [UniEat — MS7 Mockups](https://www.figma.com/design/0VsQS1ANMi4KKSgjtwQ1pU/UniEat---Mockups-MS7)
+- **Source project in Stitch:** [UniEat — MS7](https://stitch.withgoogle.com/projects/3845580341774457331)
 
-### Patrones de navegación
+### Navigation Patterns
 
-- **Barra inferior:** acceso estable a *Hoy*, *Elige por mí* y *Publicar*.
-- **Filtros:** pantalla dedicada; al aplicar, vuelve al feed y conserva los criterios.
-- **Detalle:** navegación de avance desde una tarjeta y retorno predecible al feed.
-- **Reporte:** hoja inferior contextual para no abandonar el detalle del menú.
-- **Retroalimentación:** mensajes breves de confirmación después de publicar o reportar.
-- **Variantes de estado:** sin conexión, sin publicación y sin evidencia usan la misma estructura visual para conservar orientación.
+- **Bottom navigation:** stable access to *Today*, *Choose for Me*, and *Publish*.
+- **Filters:** a dedicated screen that returns to the feed and retains the selected criteria when applied.
+- **Detail:** forward navigation from a card with a predictable return to the feed.
+- **Report:** a contextual bottom sheet that keeps users within the menu detail.
+- **Feedback:** brief confirmation messages after publishing or reporting.
+- **State variants:** offline, unpublished, and insufficient-evidence screens retain the same structure to preserve orientation.
 
 ```mermaid
 flowchart TD
-    A[01 Hoy - Menús] --> B[02 Filtros]
-    B -->|Aplicar filtros| A
-    A --> C[03 Detalle de menú]
-    C --> D[06 Reportar un cambio]
-    A --> E[04 Elige por mí]
+    A[01 Today - Menus] --> B[02 Filters]
+    B -->|Apply filters| A
+    A --> C[03 Menu detail]
+    C --> D[06 Report a change]
+    A --> E[04 Choose for Me]
     E --> C
-    A --> F[08 Sin menú publicado]
-    C --> G[09 Espera sin evidencia]
-    A --> H[07 Sin conexión]
-    I[05 Publicar menú] --> J[10 Rendimiento del negocio]
+    A --> F[08 No menu published]
+    C --> G[09 Insufficient queue evidence]
+    A --> H[07 Offline]
+    I[05 Publish menu] --> J[10 Restaurant performance]
 ```
 
 ---
 
-## 6. Diez vistas requeridas
+## 6. Ten Required Views
 
 ### Juan Esteban Rojas Castañeda
 
-#### Vista 1 — Hoy: feed de menús
+#### View 1 — Today: Menu Feed
 
-<img src="assets/ms7/01-hoy-menus.png" width="360" alt="Feed Hoy de UniEat con presupuesto, filtros y tarjetas de restaurantes">
+<img src="assets/ms7/01-hoy-menus.png" width="360" alt="UniEat Today feed with budget, filters, and restaurant cards">
 
-**Aspectos aplicados:** jerarquía visual, presupuesto visible, filtros rápidos, tarjetas comparables, estados de fila, etiquetas de campus y navegación inferior.<br>
-**Valor demostrado:** concentra las alternativas vigentes y permite compararlas sin abrir cada establecimiento.
+**Applied aspects:** visual hierarchy, visible budget, quick filters, comparable cards, queue states, campus labels, and bottom navigation.<br>
+**Value demonstrated:** brings valid alternatives together and allows students to compare them without opening every restaurant.
 
-#### Vista 2 — Filtros de búsqueda
+#### View 2 — Search Filters
 
-<img src="assets/ms7/02-filtros.png" width="360" alt="Pantalla de filtros por presupuesto, tiempo, dieta y forma de pago">
+<img src="assets/ms7/02-filtros.png" width="360" alt="Filter screen for budget, available time, diet, and payment method">
 
-**Aspectos aplicados:** controles agrupados, selección persistente, valores directos, llamada a la acción con número de resultados y opción de restablecer.<br>
-**Valor demostrado:** convierte restricciones personales en un conjunto de opciones compatibles.
+**Applied aspects:** grouped controls, persistent selection, direct values, a call to action with the result count, and a reset option.<br>
+**Value demonstrated:** turns personal constraints into a compatible set of options.
 
 ### Camilo Andres Molina Plata
 
-#### Vista 3 — Detalle del menú
+#### View 3 — Menu Detail
 
-<img src="assets/ms7/03-detalle-menu.png" width="360" alt="Detalle de establecimiento con mapa, platos, precio, fila y exactitud">
+<img src="assets/ms7/03-detalle-menu.png" width="360" alt="Restaurant detail with map, dishes, price, queue, and accuracy">
 
-**Aspectos aplicados:** mini mapa, resumen de contexto, precio, platos, horario, métodos de pago, exactitud y acción de reporte.<br>
-**Valor demostrado:** reúne la evidencia necesaria antes de desplazarse o comprar.
+**Applied aspects:** mini map, context summary, price, dishes, schedule, payment methods, accuracy, and report action.<br>
+**Value demonstrated:** gathers the evidence needed before traveling or making a purchase.
 
-#### Vista 4 — Elige por mí
+#### View 4 — Choose for Me
 
-<img src="assets/ms7/04-elige-por-mi.png" width="360" alt="Recomendación Elige por mí basada en filtros activos">
+<img src="assets/ms7/04-elige-por-mi.png" width="360" alt="Choose for Me recommendation based on active filters">
 
-**Aspectos aplicados:** recomendación destacada, filtros visibles, explicación breve, acceso al detalle y acción para volver a elegir.<br>
-**Valor demostrado:** reduce la carga cognitiva sin romper las restricciones del estudiante.
+**Applied aspects:** prominent recommendation, visible filters, short explanation, access to details, and an option to choose again.<br>
+**Value demonstrated:** reduces cognitive load without breaking the student's constraints.
 
 ### Kevin David Alvarez Romero
 
-#### Vista 5 — Publicar menú
+#### View 5 — Publish Menu
 
-<img src="assets/ms7/05-publicar-menu.png" width="360" alt="Formulario para que un establecimiento publique el menú del día">
+<img src="assets/ms7/05-publicar-menu.png" width="360" alt="Form for a restaurant to publish its daily menu">
 
-**Aspectos aplicados:** formulario en una sola vista, campos estructurados, jerarquía clara, retroalimentación y acción primaria inequívoca.<br>
-**Valor demostrado:** disminuye el esfuerzo para mantener la oferta del día actualizada.
+**Applied aspects:** single-screen form, structured fields, clear hierarchy, feedback, and an unambiguous primary action.<br>
+**Value demonstrated:** reduces the effort required to keep the daily offering up to date.
 
-#### Vista 6 — Reportar un cambio
+#### View 6 — Report a Change
 
-<img src="assets/ms7/06-reportar-cambio.png" width="360" alt="Hoja inferior para reportar cambios en disponibilidad, precio o fila">
+<img src="assets/ms7/06-reportar-cambio.png" width="360" alt="Bottom sheet for reporting availability, price, or queue changes">
 
-**Aspectos aplicados:** hoja inferior contextual, opciones mutuamente comprensibles, comentario opcional, cierre seguro y confirmación.<br>
-**Valor demostrado:** captura evidencia comunitaria sin reemplazar automáticamente la publicación oficial.
+**Applied aspects:** contextual bottom sheet, understandable options, optional comment, safe dismissal, and confirmation.<br>
+**Value demonstrated:** captures community evidence without automatically replacing the official publication.
 
 ### Juan Jose Murillo Aristizabal
 
-#### Vista 7 — Sin conexión
+#### View 7 — Offline
 
-<img src="assets/ms7/07-sin-conexion.png" width="360" alt="Feed fuera de línea con datos guardados y antigüedad visible">
+<img src="assets/ms7/07-sin-conexion.png" width="360" alt="Offline feed with saved data and visible cache age">
 
-**Aspectos aplicados:** aviso persistente, fecha de caché, tarjetas atenuadas, reintento y navegación conservada.<br>
-**Valor demostrado:** mantiene utilidad durante fallas de red y comunica con honestidad la antigüedad de los datos.
+**Applied aspects:** persistent notice, cache timestamp, muted cards, retry action, and preserved navigation.<br>
+**Value demonstrated:** preserves utility during network failures and honestly communicates the age of the data.
 
-#### Vista 8 — Sin menú publicado
+#### View 8 — No Menu Published
 
-<img src="assets/ms7/08-sin-menu.png" width="360" alt="Estado vacío cuando un establecimiento no publicó menú">
+<img src="assets/ms7/08-sin-menu.png" width="360" alt="Empty state when a restaurant has not published a menu">
 
-**Aspectos aplicados:** ilustración útil, mensaje específico, explicación, alternativas cercanas y regreso al feed.<br>
-**Valor demostrado:** evita un callejón sin salida y diferencia un negocio abierto de un menú no publicado.
+**Applied aspects:** purposeful illustration, specific message, explanation, nearby alternatives, and a path back to the feed.<br>
+**Value demonstrated:** prevents a dead end and distinguishes an open restaurant from an unpublished daily menu.
 
 ### Samuel David Rozen Mogollon
 
-#### Vista 9 — Espera sin evidencia suficiente
+#### View 9 — Insufficient Queue Evidence
 
-<img src="assets/ms7/09-espera-sin-evidencia.png" width="360" alt="Estado de tiempo de espera sin evidencia comunitaria suficiente">
+<img src="assets/ms7/09-espera-sin-evidencia.png" width="360" alt="Waiting-time state with insufficient community evidence">
 
-**Aspectos aplicados:** estado desconocido explícito, umbral de reportes, acción para aportar evidencia y contexto del menú.<br>
-**Valor demostrado:** evita presentar precisión falsa cuando todavía no existen suficientes datos.
+**Applied aspects:** explicit unknown state, report threshold, action to contribute evidence, and menu context.<br>
+**Value demonstrated:** prevents false precision when there is not enough data.
 
-#### Vista 10 — Rendimiento del negocio
+#### View 10 — Restaurant Performance
 
-<img src="assets/ms7/10-rendimiento.png" width="360" alt="Panel de rendimiento para el establecimiento con métricas de interacción">
+<img src="assets/ms7/10-rendimiento.png" width="360" alt="Restaurant performance dashboard with interaction metrics">
 
-**Aspectos aplicados:** periodo visible, tarjetas de métricas, gráfico simple, definiciones y acceso a publicación.<br>
-**Valor demostrado:** ofrece señales de interés accionables sin confundir interacciones con ventas reales.
+**Applied aspects:** visible period, metric cards, simple chart, definitions, and access to menu publishing.<br>
+**Value demonstrated:** provides actionable interest signals without confusing interactions with actual sales.
 
 ---
 
-## 7. Trazabilidad entre vistas, PAS y valor
+## 7. Traceability Between Views, PAS, and Value
 
-| Vista | PAS relacionados | Aporte Smart | Aporte CAS |
+| View | Related PAS | Smart contribution | CAS contribution |
 |---|---|---|---|
-| 01. Hoy | PAS-05, PAS-06, PAS-07 | Filtrado, orden y estimación de fila | Hora, ubicación y restricciones activas |
-| 02. Filtros | PAS-05, PAS-07, PAS-10 | Calcula el conjunto compatible | Conserva presupuesto, dieta, tiempo y pago |
-| 03. Detalle | PAS-01, PAS-03, PAS-06, PAS-08 | Exactitud y espera estimada | Ubicación, vigencia y frescura |
-| 04. Elige por mí | PAS-05 | Recomienda entre opciones válidas | Usa filtros y candidatos disponibles en el momento |
-| 05. Publicar | PAS-02, PAS-07 | Estructura y valida los campos | Se adapta al rol del establecimiento y periodo actual |
-| 06. Reportar | PAS-01 | Agrega señales para posteriores estimaciones | Asocia reporte con publicación y hora actuales |
-| 07. Sin conexión | PAS-09 | Selecciona contenido guardado seguro | Responde al estado de red y muestra edad de caché |
-| 08. Sin menú | PAS-02 | Propone alternativas en vez de inventar oferta | Distingue apertura del negocio y publicación del día |
-| 09. Sin evidencia | PAS-06, PAS-08 | Rechaza una estimación no sustentada | Considera cantidad y frescura de reportes |
-| 10. Rendimiento | PAS-04 | Resume señales de interacción y demanda | Usa rol y ventana temporal seleccionada |
+| 01. Today | PAS-05, PAS-06, PAS-07 | Filtering, ranking, and queue estimation | Time, location, and active constraints |
+| 02. Filters | PAS-05, PAS-07, PAS-10 | Calculates the compatible set | Retains budget, diet, time, and payment preferences |
+| 03. Detail | PAS-01, PAS-03, PAS-06, PAS-08 | Accuracy and estimated waiting time | Location, validity, and freshness |
+| 04. Choose for Me | PAS-05 | Recommends among valid options | Uses active filters and currently available candidates |
+| 05. Publish | PAS-02, PAS-07 | Structures and validates fields | Adapts to the restaurant role and current period |
+| 06. Report | PAS-01 | Aggregates signals for later estimates | Associates the report with the current publication and time |
+| 07. Offline | PAS-09 | Selects safe cached content | Responds to network status and shows cache age |
+| 08. No Menu | PAS-02 | Suggests alternatives instead of inventing an offering | Distinguishes restaurant opening from daily publication status |
+| 09. Insufficient Evidence | PAS-06, PAS-08 | Rejects an unsupported estimate | Considers the number and freshness of reports |
+| 10. Performance | PAS-04 | Summarizes interaction and demand signals | Uses the user role and selected time window |
 
 ---
 
-## 8. Lista de verificación y referencias
+## 8. Delivery Checklist and References
 
-### Lista de verificación del entregable
+### Delivery Checklist
 
-- [x] La propuesta de valor fue complementada.
-- [x] Se explica cómo las características Smart generan valor.
-- [x] Se explica cómo las características CAS generan valor.
-- [x] Se define y justifica la paleta de color.
-- [x] Se documentan tipografía, iconos, imágenes e ilustraciones.
-- [x] Se describen los patrones de navegación.
-- [x] El prototipo corresponde a una aplicación móvil nativa de alta fidelidad.
-- [x] Se incluyen exactamente 10 vistas: dos por cada uno de los cinco integrantes.
-- [x] Las vistas se publican como imágenes estáticas visibles directamente en la wiki.
-- [x] Se incluye trazabilidad entre el diseño, los PAS y la generación de valor.
+- [x] The value proposition has been enhanced.
+- [x] The value generated by Smart features is explained.
+- [x] The value generated by CAS features is explained.
+- [x] The color palette is defined and justified.
+- [x] Typography, icons, images, and illustrations are documented.
+- [x] Navigation patterns are described.
+- [x] The prototype represents a high-fidelity native mobile application.
+- [x] Exactly 10 views are included: two for each of the five team members.
+- [x] The views are published as static images directly visible in the wiki.
+- [x] Traceability among the design, PAS, and value generation is included.
 
-### Referencias internas
+### Internal References
 
-- [MS2 — Entrevistas, situaciones y journey maps](../wiki/MS2)
-- [MS3 — Brainstorming, personas y mapas de empatía](../wiki/MS3)
-- [MS4 — PAS, Context Canvas, business questions y VD Map](../wiki/MS4)
-- [MS6 — Propuesta de valor y sistema UI/UX](../wiki/MS6)
-- [Sprint 1 — Contexto, solución y escenarios](../wiki/Sprint-1)
+- [MS2 — Interviews, situations, and journey maps](../wiki/MS2)
+- [MS3 — Brainstorming, personas, and empathy maps](../wiki/MS3)
+- [MS4 — PAS, Context Canvas, business questions, and VD Map](../wiki/MS4)
+- [MS6 — Value proposition and UI/UX system](../wiki/MS6)
+- [Sprint 1 — Context, solution, and scenarios](../wiki/Sprint-1)
 - [WCAG 2.2 — Contrast and target size](https://www.w3.org/TR/WCAG22/)
