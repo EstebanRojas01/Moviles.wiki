@@ -11,6 +11,8 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 | MS2 | Entrevistas, situaciones y journey maps | [MS2](../wiki/MS2) |
 | MS3 | Brainstorming, proceso de decisión, personas, mapas de empatía | [MS3](../wiki/MS3) |
 | MS4 | PAS, Context Canvas, business questions, VD Map | [MS4](../wiki/MS4) |
+| MS6 | Propuesta de valor y sistema UI/UX | [MS6](../wiki/MS6) |
+| MS7 | Valor Smart/CAS y 10 mockups nativos de alta fidelidad | [MS7](../wiki/MS7) |
 | Sprint 1 | Solution context and design | [Sprint 1](../wiki/Sprint-1) |
 | Prototipo | Demo navegable del daily menu feed | [Prototipo](../wiki/Prototipo) |
 
@@ -22,6 +24,7 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 - [VD Map](../wiki/Sprint-1#7-value-driven-map)
 - [Escenarios funcionales y de calidad](../wiki/Sprint-1#8-functional-scenarios)
 - [Índice de evidencia de entrevistas](../wiki/Sprint-1#121-research-evidence)
+- [MS7: propuesta de valor Smart/CAS y mockups](../wiki/MS7)
 
 ## Equipo
 
