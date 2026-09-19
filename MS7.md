@@ -31,8 +31,8 @@ UniEat reduces the cost of searching through scattered information and the risk 
 UniEat gives restaurants a direct and lightweight channel for publishing the daily menu, communicating availability, and receiving signals of student interest. Restaurants can:
 
 - publish prices, dishes, schedules, and payment methods through a single form;
-- update or close a publication without creating it again from scratch;
-- detect changes reported by the community and review their information;
+- update the daily menu from the same form without creating it again from scratch;
+- see how many community reports their publication received;
 - monitor interaction metrics that are explicitly identified as platform activity rather than confirmed sales.
 
 ### Differentiation
@@ -142,14 +142,14 @@ Color is never the only indicator of a state; it is always paired with text, an 
 |---|---|---|---|---|---|---|
 | 01 Today | Green/coral queue states, yellow active tab | Price and distance in 700 | Pin, clock, filter | Dish photos on cards | Restaurant card | Bottom nav (student) |
 | 02 Filters | Yellow selected chips | Group titles in 700 | Diet, wallet, clock | — | Chip groups, CTA with count | Returns to feed keeping filters |
-| 03 Detail | Cyan accuracy badge | Restaurant name 700 | Payment, schedule, report | Mini map, dish photos | Summary header | Forward from card, back to feed |
+| 03 Menu Detail | Cyan accuracy badge | Restaurant name 700 | Payment, schedule, report | Mini map, dish photos | Summary header | Forward from card, back to feed |
 | 04 Choose for Me | Cyan recommendation | Recommendation title 700 | Shuffle, filter | Dish photo | Highlight card | Bottom nav (student) |
-| 05 Publish | Yellow primary action | Field labels 700 | Price, clock, payment | — | Single-screen form | Bottom nav (restaurant) |
-| 06 Report | Coral for critical option | Short option labels | Availability, price, queue | — | Bottom sheet | Contextual, dismissible |
+| 05 Publish Menu | Yellow primary action | Field labels 700 | Price, clock, payment | — | Single-screen form | Bottom nav (restaurant) |
+| 06 Report a Change | Coral for critical option | Short option labels | Availability, price, queue | — | Bottom sheet | Contextual, dismissible |
 | 07 Offline | Muted cards, coral notice | Cache time in 700 | No-signal, retry | Offline illustration | Persistent banner | Navigation preserved |
-| 08 No Menu | Neutral + green alternatives | Specific message 700 | Info | Empty-state illustration | Alternatives list | Back to feed |
-| 09 Insufficient Evidence | Neutral, no state color | Same size as estimate | Clock + label | Evidence illustration | Detail layout reused | Opens report sheet |
-| 10 Performance | Cyan metrics, yellow CTA | Numbers 700 | Eye, bookmark, pin, flag | Bar chart | Metric cards | Bottom nav (restaurant) |
+| 08 No Menu Published | Neutral + green alternatives | Specific message 700 | Info | Empty-state illustration | Alternatives list | Back to feed |
+| 09 Insufficient Queue Evidence | Neutral, no state color | Same size as estimate | Clock + label | Evidence illustration | Detail layout reused | Opens report sheet |
+| 10 Restaurant Performance | Cyan metrics, yellow CTA | Numbers 700 | Eye, bookmark, pin, flag | Bar chart | Metric cards | Bottom nav (restaurant) |
 
 ---
 
