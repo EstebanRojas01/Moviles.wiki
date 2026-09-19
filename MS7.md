@@ -33,7 +33,7 @@ UniEat gives restaurants a direct and lightweight channel for publishing the dai
 - publish prices, dishes, schedules, and payment methods through a single form;
 - update or close a publication without creating it again from scratch;
 - detect changes reported by the community and review their information;
-- monitor interaction and potential-demand metrics that are explicitly identified as platform activity rather than confirmed sales.
+- monitor interaction metrics that are explicitly identified as platform activity rather than confirmed sales.
 
 ### Differentiation
 
@@ -160,13 +160,13 @@ Color is never the only indicator of a state; it is always paired with text, an 
 
 ### Navigation Patterns
 
-- **Bottom navigation:** stable access to *Today*, *Choose for Me*, and *Publish*.
+- **Bottom navigation (by role):** students see *Today* and *Choose for Me*; restaurants see *Publish* and *Performance*. Each role only sees its own tools.
 - **Filters:** a dedicated screen that returns to the feed and retains the selected criteria when applied.
 - **Detail:** forward navigation from a card with a predictable return to the feed.
 - **Report:** a contextual bottom sheet that keeps users within the menu detail.
 - **Feedback:** brief confirmation messages after publishing or reporting.
 - **State variants:** offline, unpublished, and insufficient-evidence screens retain the same structure to preserve orientation.
-- **Bottom navigation (by role):** students see *Today* and *Choose for Me*; restaurants see *Publish* and *Performance*. Each role only sees its own tools.
+
 
 ```mermaid
 flowchart TD
@@ -315,4 +315,4 @@ flowchart TD
 | 07. Offline | PAS-09 | Selects safe cached content | Responds to network status and shows cache age |
 | 08. No Menu | PAS-02 | Suggests alternatives instead of inventing an offering | Distinguishes restaurant opening from daily publication status |
 | 09. Insufficient Evidence | PAS-06, PAS-08 | Rejects an unsupported estimate | Considers the number and freshness of reports |
-| 10. Performance | PAS-04 | Summarizes interaction and demand signals | Uses the user role and selected time window |
+| 10. Performance | PAS-04 | Summarizes interaction signals | Uses the user role and selected time window |
