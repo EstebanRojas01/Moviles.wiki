@@ -300,7 +300,6 @@ flowchart TD
 - **Prototype:** it uses the same reusable card component as the student feed, adapted to the restaurant role.
 - **Navigation:** it is part of the restaurant bottom navigation, next to Publish. It is not reachable from the student navigation.
 
-**Value demonstrated.** Restaurants get actionable interest signals (which days and which dishes attract attention) without UniEat claiming to know their sales.
 ---
 
 ## 7. Traceability Between Views, PAS, and Value
