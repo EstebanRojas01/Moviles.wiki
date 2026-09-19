@@ -166,19 +166,29 @@ Color is never the only indicator of a state; it is always paired with text, an 
 - **Report:** a contextual bottom sheet that keeps users within the menu detail.
 - **Feedback:** brief confirmation messages after publishing or reporting.
 - **State variants:** offline, unpublished, and insufficient-evidence screens retain the same structure to preserve orientation.
+- **Bottom navigation (by role):** students see *Today* and *Choose for Me*; restaurants see *Publish* and *Performance*. Each role only sees its own tools.
 
 ```mermaid
 flowchart TD
-    A[01 Today - Menus] --> B[02 Filters]
-    B -->|Apply filters| A
-    A --> C[03 Menu detail]
-    C --> D[06 Report a change]
-    A --> E[04 Choose for Me]
-    E --> C
-    A --> F[08 No menu published]
-    C --> G[09 Insufficient queue evidence]
-    A --> H[07 Offline]
-    I[05 Publish menu] --> J[10 Restaurant performance]
+    subgraph Student
+        A[01 Today - Menus] --> B[02 Filters]
+        B -->|Apply filters| A
+        A <-->|Bottom nav| E[04 Choose for Me]
+        A --> C[03 Menu detail]
+        E --> C
+        C -->|Back| A
+        C --> D[06 Report a change]
+        D -->|Send or dismiss| C
+        C --> G[09 Insufficient queue evidence]
+        G -->|Report queue| D
+        A --> F[08 No menu published]
+        F -->|Nearby alternative| C
+        A --> H[07 Offline]
+        H -->|Retry| A
+    end
+    subgraph Restaurant
+        I[05 Publish menu] <-->|Bottom nav| J[10 Restaurant performance]
+    end
 ```
 
 ---
@@ -250,21 +260,47 @@ flowchart TD
 **Value demonstrated:** prevents a dead end and distinguishes an open restaurant from an unpublished daily menu.
 
 ### Samuel David Rozen Mogollon
-
 #### View 9 — Insufficient Queue Evidence
 
 <img src="assets/ms7/09-espera-sin-evidencia.png" width="360" alt="Waiting-time state with insufficient community evidence">
 
-**Applied aspects:** explicit unknown state, report threshold, action to contribute evidence, and menu context.<br>
-**Value demonstrated:** prevents false precision when there is not enough data.
+**Rule.** We only show a waiting-time estimate when a restaurant has at least 3 queue reports in the last 30 minutes. Below that threshold, the queue card switches to **"Insufficient evidence"**. It shows how many reports exist (e.g., "1 of 3 reports") and how long ago the last one was sent.
+
+**Why this design.** We considered showing a rough number anyway (e.g., "~10 min"). We discarded it because a student with 30 minutes between classes would read that number as a promise (PAS-06). With one or two reports, the number would say more about who reported than about the actual queue. An explicit unknown state is less convenient, but it keeps the estimate trustworthy on the days when it does appear (PAS-08).
+
+**UI/UX aspects applied.**
+- **Palette:** the queue card uses the neutral white/cream surface instead of green or coral. Green would read as "short queue" and coral as "long queue", and we don't know either. The state is carried by the label and the icon, not by color.
+- **Typography:** "Insufficient evidence" uses Quicksand 700 at the same size as a normal estimate, so the card keeps its place in the hierarchy. The explanation uses weight 500.
+- **Icons:** the clock icon always appears with its text label, so the state is not ambiguous.
+- **Illustrations:** a simple illustration supports the empty state, following the rule in section 4.4.
+- **Prototype:** it is the same layout as the menu detail (view 3); only the queue card changes. This keeps the student oriented.
+- **Navigation:** "Report queue" opens the same bottom sheet as view 6, with the queue option preselected. After sending, the student returns to the detail and the report counter updates.
+
+**Value demonstrated.** The app avoids false precision, and it turns the lack of data into a concrete action: the student who is already in line can close the gap.
 
 #### View 10 — Restaurant Performance
 
 <img src="assets/ms7/10-rendimiento.png" width="360" alt="Restaurant performance dashboard with interaction metrics">
 
-**Applied aspects:** visible period, metric cards, simple chart, definitions, and access to menu publishing.<br>
-**Value demonstrated:** provides actionable interest signals without confusing interactions with actual sales.
+**Metric definitions.** Every metric counts platform activity, not sales. The definitions are visible in the view itself.
 
+| Metric | What it counts |
+|---|---|
+| Views | Times students opened this restaurant's menu detail in the selected period |
+| Saves | Students who saved the menu |
+| Location opens | Taps on the map or directions from the menu detail |
+| Reports | Community reports about this restaurant's publication (availability, price, queue) |
+
+**Why this design.** A restaurant could easily read "120 views" as "120 customers". To prevent that, the dashboard avoids the words *sales*, *customers*, and *revenue*, and each metric card includes its definition. The chart uses bars per day instead of a line, because the data is discrete daily counts and a line would suggest continuity between days. The selected period is always visible above the metrics, so numbers are never shown without their time window.
+
+**UI/UX aspects applied.**
+- **Palette:** cyan is used for metric cards, since cyan marks Smart/informational content in our system. Yellow is reserved for the primary action "Publish today's menu".
+- **Typography:** the numbers use weight 700 at the largest size in the view, and the labels and definitions use weight 500. The restaurant scans values first and reads definitions only if needed.
+- **Icons:** each metric has an outline icon with its label (eye, bookmark, pin, flag).
+- **Prototype:** it uses the same reusable card component as the student feed, adapted to the restaurant role.
+- **Navigation:** it is part of the restaurant bottom navigation, next to Publish. It is not reachable from the student navigation.
+
+**Value demonstrated.** Restaurants get actionable interest signals (which days and which dishes attract attention) without UniEat claiming to know their sales.
 ---
 
 ## 7. Traceability Between Views, PAS, and Value
