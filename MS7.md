@@ -129,8 +129,8 @@ Color is never the only indicator of a state; it is always paired with text, an 
 ### 4.5 Components and Accessibility
 
 - Android frames and persistent bottom navigation on primary routes.
-- An 8 px base grid, 2 px borders, and corner radii between 12 and 16 px.
-- Minimum touch targets of 44 × 44 px.
+- An 8 dp base grid, 2 dp borders, and corner radii between 12 and 16 dp.
+- Minimum touch targets of 48 × 48 dp.
 - Reusable cards for restaurants, dishes, metrics, and states.
 - High contrast among backgrounds, text, and actions.
 - Identifiable focus, selected, disabled, success, warning, and error states.
@@ -260,6 +260,7 @@ flowchart TD
 **Value demonstrated:** prevents a dead end and distinguishes an open restaurant from an unpublished daily menu.
 
 ### Samuel David Rozen Mogollon
+
 #### View 9 — Insufficient Queue Evidence
 
 <img src="assets/ms7/09-espera-sin-evidencia.png" width="360" alt="Waiting-time state with insufficient community evidence">
