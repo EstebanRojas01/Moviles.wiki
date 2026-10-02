@@ -1,0 +1,166 @@
+# Sprint 2 — App Implementation
+
+UniEat is a daily-menu feed for students near Universidad de los Andes. This page records the implemented Sprint 2 work against the [Sprint 1 business questions](../wiki/Sprint-1#6-business-questions) and the [MS7 screen design](../wiki/MS7). The project has iOS and Android subgroups. **The iOS and shared-backend evidence below is filled in; the Android fields are intentionally blank for that subgroup to complete from its own repository and commits.** A design, local demo, passing build, and live user validation are different forms of evidence; none is presented as a substitute for another.
+
+| Component | Repository / evidence | Status represented here |
+|---|---|---|
+| iOS app | [UniEat---iOS](https://github.com/k-alvarezr/UniEat---iOS) | Implemented SwiftUI client; [macOS CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/37001738756) passed for `main`. |
+| Shared service | [UniEat---iOS-Back](https://github.com/EstebanRojas01/UniEat---iOS-Back) | Supabase Auth, PostgreSQL, and Edge Function `api-v1`; [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/37000630993) passed. Its current analytics dashboard is scoped to **iOS** events. |
+| Android app |  |  |
+
+## 1. Business questions implemented
+
+The identifiers, questions, types, and original owners come from [Sprint 1 §6.2](../wiki/Sprint-1#62-type-2--direct-user-experience-improvement). Type 2 is appropriate because the answer is delivered to a student during a decision, rather than being only an internal diagnostic. The admin dashboard measures how those answers are used; it does not replace the answers in the app. BQ-05/06 concepts support some views, but are not claimed here as fully implemented business questions.
+
+| BQ | Original owner | Type and rationale | Implemented answer and data | Evidence |
+|---|---|---|---|---|
+| **BQ-03 — Relevant Menus for the Current Student.** Which currently valid publications should appear first given budget, diet, area and available minutes? | Kevin David Alvarez Romero | **Type 2:** a ranked and explained feed is shown to the student while choosing food. | Active publications, structured dish prices/dietary declarations, establishment area, time and wait evidence are combined with selected filters. `rank-v1` rejects incompatible menus and explains ordering and uncertainty. | [FiltersView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Feed/FiltersView.swift), [TodayFeedView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Feed/TodayFeedView.swift), [backend ranking Strategy](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/supabase/functions/api-v1/domain/ranking.ts), `GET /feed`. |
+| **BQ-04 — Publication Validity and Reported Changes.** What validity and reported-change status should be shown for the publication being consulted? | Juan Esteban Rojas Castañeda | **Type 2:** status and qualified notices are shown in the menu detail before the student travels. | Server time, publication/version history, expiry and unresolved reports determine active/expiring/expired/closed states and pending-versus-confirmed notices. A student report does not silently rewrite the official menu. | [MenuDetailView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Detail/MenuDetailView.swift), [ReportSheet](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Detail/ReportSheet.swift), [backend publication rules](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/supabase/functions/api-v1/domain/publication.ts), `GET /menus/:id`. |
+
+The original BQ-03/BQ-04 wording and the BQ-04 reformulation rationale remain in Sprint 1. The current implementation uses an **approximate** area-based walk time and requires at least three distinct recent observations (within 30 minutes) for a queue estimate. It does not present an unknown dietary declaration as a verified match or an unsupported wait as zero.
+
+### Android business questions — to be completed by the Android subgroup
+
+| Team member | Sprint 1 BQ identifier and exact question | Type and rationale | Implemented answer | Repository evidence |
+|---|---|---|---|---|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+## 2. Implemented functionality and responsibility
+
+The **implementation responsibility** below follows code and PR history; it does not reassign authorship of the earlier MS7 mockups. Kevin and Juan Esteban are the two contributors to the iOS repository. Juan Esteban authored the original shared backend and BQ-04 detail changes; Kevin authored most SwiftUI flows and later backend analytics/admin extensions. [iOS commit history](https://github.com/k-alvarezr/UniEat---iOS/commits/main/) and [backend commit history](https://github.com/EstebanRojas01/UniEat---iOS-Back/commits/main/) remain the authoritative record for individual contributions.
+
+| iOS functionality | Implementation responsibility | Behavior and evidence |
+|---|---|---|
+| Account registration, sign-in, session restore and sign-out | Kevin (client); Juan Esteban (base service) | [AuthView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Auth/AuthView.swift), [SupabaseAuthService](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Data/SupabaseAuthService.swift), Supabase Auth and Keychain. Registration limits the display name to 15 characters and password to 6–20 with uppercase, lowercase, digit and special character. |
+| Effective roles and authorized navigation | Kevin (client and admin extension); Juan Esteban (base service) | `GET /me` supplies the database role; students cannot open the global dashboard; approved restaurant members see their own publication tools and scoped metrics. Admin role changes require an existing admin and are audited. [MainTabsView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/MainTabsView.swift), [AdminRolesView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/AdminRolesView.swift). |
+| Current feed, filters and explained ranking (BQ-03) | Kevin (iOS); Juan Esteban (initial backend ranking) | Budget, available minutes, diet, area and payment method filter current menus. Backend `rank-v1` orders the real feed; the client retains server order. [TodayFeedView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Feed/TodayFeedView.swift), [FiltersView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Feed/FiltersView.swift). |
+| One-shot location suggestion and connectivity adaptation | Kevin | [LocationContextService](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Data/LocationContextService.swift) reads CoreLocation on request; the nearest published establishment within an approximate 800 m suggests a zone, with manual fallback. `NWPathMonitor` and cached feed adapt to connectivity. |
+| Contextual recommendation, “Elige por mí” | Kevin | [RecommendationView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Recommend/RecommendationView.swift) walks compatible menus in contextual ranking order and displays the reason. It is a rule-based recommendation, not a trained prediction or random draw. |
+| Menu detail and publication validity (BQ-04) | Juan Esteban (live status, version and report details); Kevin (initial view and later actions) | [MenuDetailView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Detail/MenuDetailView.swift) fetches the current version, displays expiry and pending changes, and restricts actions on unavailable publications. Juan Esteban's [BQ-04 PR #11](https://github.com/k-alvarezr/UniEat---iOS/pull/11) and [follow-up PR #13](https://github.com/k-alvarezr/UniEat---iOS/pull/13) are linked evidence. |
+| Structured menu publication, revision and closure | Kevin (iOS form); Juan Esteban (base backend) | Approved restaurants submit dishes, prices, dietary declarations, payment details and validity; each revision preserves version history. [PublishView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Publish/PublishView.swift), `POST /menus`, `PUT /menus/:id`, `POST /menus/:id/close`. |
+| Establishment request and approval | Kevin (iOS flow); Juan Esteban (base backend) | A restaurant requests an establishment; approval is admin-only. The request can include a public HTTPS photo URL, displayed in feed/detail when present. [EstablishmentManagementView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/EstablishmentManagementView.swift). Image-file upload is not implemented. |
+| Community reports and queue evidence | Kevin (report form); Juan Esteban (backend report/version rules and queue-v2) | [ReportSheet](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Detail/ReportSheet.swift) sends version-linked discrepancies/observations. Pending discrepancies are not confirmed corrections; insufficient wait evidence has its own state. |
+| Saved menus and directions | Kevin | A student saves/removes a menu, recovers saved menus from Profile and opens Apple Maps directions; `menu_save` and `location_open` events enter the analytics queue. [SavedMenusView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/SavedMenusView.swift), [MenuDetailView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Detail/MenuDetailView.swift). |
+| Offline/demo states | Kevin | A clearly labelled local demo uses local publications; real accounts use the shared API and an account/filter-scoped cache with fetch time. Offline, no-menu and insufficient-evidence views remain navigable. [AppStore](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/App/AppStore.swift), [OfflineFeedView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Feed/OfflineFeedView.swift). |
+| Admin dashboard and restaurant metrics | Kevin (iOS and later backend extension); Juan Esteban (base event service) | The admin's [PerformanceView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Performance/PerformanceView.swift) places BQ-03, BQ-04 and engagement counts in one 7/28-day dashboard. Restaurants see only approved establishments. The backend also includes an [English HTML dashboard](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/dashboard/index.html) that polls every three seconds. |
+| Screen-gallery route and Spanish interface | Kevin | [ScreenGalleryView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/ScreenGalleryView.swift) links the ten MS7 view states, subject to role checks. Quicksand is bundled with its license; remote restaurant photos have a placeholder when absent. |
+
+### Android functionality — to be completed by the Android subgroup
+
+| Functionality and view | Implementer | Behavior, repository path and PR/commit evidence |
+|---|---|---|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+
+## 3. Analytics pipeline and business-question answers
+
+```mermaid
+flowchart LR
+    F["iOS feed request + selected filters"] --> API["Shared API v1"]
+    D["iOS menu-detail request"] --> API
+    E["iOS interaction: impression, open, save, directions, selection, arrival"] --> Q["Persisted local event queue"]
+    Q --> B["POST /events/batch: validate + deduplicate eventId"]
+    R["iOS change or queue report"] --> API
+    API --> P[("PostgreSQL: publications, versions, reports")]
+    API --> FQ[("feed_queries: outcome + filters + valid results")]
+    API --> DQ[("menu_detail_queries: status + notice counts")]
+    B --> IE[("interaction_events: platform + version + session")]
+    API --> CR[("community_reports: platform + resolution")]
+    P --> A["SQL snapshot / ranking / aggregates"]
+    FQ --> A
+    DQ --> A
+    IE --> A
+    CR --> A
+    A --> U["BQ-03 ranked feed; BQ-04 detail status"]
+    A --> DB["GET /admin/dashboard?days=7|28"]
+    DB --> UI["iOS admin Rendimiento + English HTML dashboard"]
+```
+
+**Pipeline rationale.** Publication validity comes from the server clock and versioned data, so a stale device clock cannot make an expired menu current. Events carry an idempotent `eventId` plus session, publication and version; the persisted queue retries after connectivity returns without double counting. The service records iOS platform attribution for feed/detail requests, events and reports; older unattributed records stay `unknown` rather than being relabelled. SQL aggregates 7/28-day observations for a single dashboard. The server checks the current admin role before returning global metrics, and hides rates with fewer than five sessions or zero impressions. Selection is not a purchase; arrival is self-reported. The local demo is illustrative and never contributes fabricated production metrics. See [AppStore tracking](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/App/AppStore.swift), [analytics handlers](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/supabase/functions/api-v1/handlers/analytics.ts), [MS7 SQL migration](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/supabase/migrations/20261002010000_ms7_analytics.sql), and [dashboard contract](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/docs/api-v1.md).
+
+| Answer or metric | Observation and processing | User-facing output |
+|---|---|---|
+| BQ-03 | Current publications and dishes + chosen constraints; compatible items ranked with `rank-v1`. `feed_queries` records request outcome, contextual filters and count of valid results. | Ordered feed and explanation; dashboard shows total, successful, failed, contextual and zero-result requests plus average valid results. |
+| BQ-04 | Publication/version timestamps and report status; `menu_detail_queries` records status and notice counts at a detail request. | Live detail validity and pending/confirmed warnings; dashboard shows active, expiring, expired, closed and notice-bearing detail views. |
+| Supporting engagement | Deduplicated interaction events and iOS-attributed reports. | Impressions, detail opens, saves, directions, reports, selections, self-reported arrivals, sample size and guarded rates in the same period. |
+
+### Android analytics pipeline and BQ mapping — to be completed by the Android subgroup
+
+| Android event/data source | Processing and platform attribution | BQ/metric | Dashboard or in-app output | Evidence |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
+## 4. Architecture, communication and rationale
+
+```mermaid
+flowchart LR
+    subgraph IOS["iOS client — implemented"]
+      V["SwiftUI Views"] --> S["AppStore: presentation state/actions"]
+      S --> C["UniEatCore: models + decisions"]
+      S --> LR["DemoMenuRepository / cache"]
+      S --> AU["SupabaseAuthService / Keychain"]
+      S --> AC["APIClient"]
+      S --> LC["CoreLocation + NWPathMonitor"]
+    end
+    AND["Android client — subgroup section pending"] -. "future documented integration" .-> EDGE
+    AU --> AUTH["Supabase Auth"]
+    AC -->|"HTTPS JSON + user JWT"| EDGE["Edge Function api-v1: HTTP facade"]
+    EDGE --> APP["Application services + authorization"]
+    APP --> DOM["Domain: ranking, validity, validation"]
+    APP --> REP["Repository / DAO"]
+    REP --> DB[("PostgreSQL: RLS, versions, aggregates")]
+```
+
+**Architecture rationale.** SwiftUI views observe one presentation store; pure `UniEatCore` decisions can be tested without iOS UI. The client holds only a publishable key and stores session tokens in Keychain. The shared HTTPS API validates the JWT, derives permissions from server-owned profiles/memberships, then applies domain rules through a repository. PostgreSQL is the source of truth for versioned publications and aggregates; its RLS and constraints are a second boundary. The dotted Android line denotes an interface intended for another client, **not a claim that Android integration has been verified**. See [iOS architecture](https://github.com/k-alvarezr/UniEat---iOS#architecture) and [backend architecture and tactics](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/docs/architecture.md).
+
+| Pattern or tactic | Responsible implementation | Why it was chosen and where it is implemented |
+|---|---|---|
+| **MVVM (architectural, iOS)** | Kevin | SwiftUI `View`s render and send actions; `AppStore` owns observable state and coordinates services, keeping navigation and loading logic outside individual screens. |
+| **Layered service architecture (architectural, backend)** | Juan Esteban (initial service); Kevin (later admin/analytics extension) | HTTP facade → application/auth service → pure domain → repository/SQL separates request handling, permission checks, rules and persistence. |
+| **Repository (design)** | Kevin for `MenuRepository`/`DemoMenuRepository`; Juan Esteban for backend `data/repository.ts` | Storage details and API/SQL access are behind interfaces or modules so views and rules do not depend directly on `UserDefaults` or tables. |
+| **Strategy (design)** | Juan Esteban for backend `FeedRankingStrategy`/`ContextualRankingStrategy`; Kevin for the iOS demo strategy | Compatibility and ranking have an explicit algorithm (`rank-v1`) and explanation, allowing replacement without changing the caller. Real-account ranking is authoritative on the server. |
+| Security and privacy | Juan Esteban (base API); Kevin (role controls and dashboard) | Server-derived roles, admin-only global metrics, approved-establishment scoping, RLS and no service key in the mobile app reduce unauthorized access. |
+| Availability and consistency | Kevin (client cache/event queue); Juan Esteban (versioning/base service) | Offline cache keeps a dated read-only feed; retries use idempotent events; publication versions and server time prevent stale or overwritten reports. |
+
+### Android client architecture, patterns, tactics and rationale — to be completed by the Android subgroup
+
+| Diagram / component | Interaction | Architectural pattern and owner | Design pattern and owner | Rationale and code evidence |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
+## 5. Views and required mobile capabilities
+
+The iOS client implements the ten MS7 view states through [ScreenGalleryView](https://github.com/k-alvarezr/UniEat---iOS/blob/main/UniEatApp/Features/Shared/ScreenGalleryView.swift): **01 Today**, **02 Filters**, **03 Menu Detail**, **04 Choose for Me**, **05 Publish Menu**, **06 Report a Change**, **07 Offline**, **08 No Menu Published**, **09 Insufficient Queue Evidence**, **10 Performance**. They are reachable through the role-appropriate tabs/detail flow or the gallery; the global performance view remains admin-only. Juan Esteban's live BQ-04 detail changes and Kevin's other iOS view work are traceable through the commits and PRs linked above. These are implemented SwiftUI views, distinct from the [Sprint 1 MS7 mockups](../wiki/MS7#6-ten-required-views).
+
+| MS7 view | SwiftUI implementation | Code contribution evidence |
+|---|---|---|
+| 01 Today / menu feed | `TodayFeedView` | Kevin: feed, cards, photos and navigation. |
+| 02 Filters | `FiltersView` | Kevin: constraints and location suggestion. |
+| 03 Menu detail | `MenuDetailView` | Juan Esteban: live validity/version/report updates in PRs #11 and #13; Kevin: initial view and later save/directions actions. |
+| 04 Choose for Me | `RecommendationView` | Kevin: contextual ranked recommendation. |
+| 05 Publish menu | `PublishView` | Kevin: structured restaurant form. |
+| 06 Report a change | `ReportSheet` | Kevin: version-linked form and feedback; Juan Esteban: backend report rules. |
+| 07 Offline | `OfflineFeedView` | Kevin: dated cache and recovery state. |
+| 08 No menu published | `NoMenuPublishedView` in `TodayFeedView.swift` | Kevin: explicit empty state and alternatives. |
+| 09 Insufficient queue evidence | `InsufficientQueueEvidenceView` | Kevin: uncertainty view; Juan Esteban: queue-v2 evidence rule in the backend. |
+| 10 Performance | `PerformanceView` / `RestaurantPerformanceView` | Kevin: combined admin and scoped restaurant views and metrics extension; Juan Esteban: original analytics service. |
+
+| Required capability | iOS implementation and reason | Android implementation and evidence |
+|---|---|---|
+| Phone sensor | On-demand CoreLocation suggests an area; permission denial or inaccurate readings fall back to manual selection. |  |
+| Type 2 BQ feature | BQ-03's ranked/explained feed and BQ-04's versioned live detail answer student decisions. |  |
+| Context awareness | Location-derived area suggestion and network-aware offline cache adapt to device/user context. |  |
+| Smart feature | “Elige por mí” chooses among filtered, context-ranked menus with an explanation and uncertainty labels. |  |
+| Authentication | Supabase Auth, token refresh and Keychain; effective role comes from `GET /me`. |  |
+| External service other than authentication | API v1 supplies live feed, publications, reports, events and metrics from PostgreSQL; Apple Maps can open directions. |  |
+
+## 6. Evidence, limits and handoff
+
+- **Code and collaboration:** [iOS PR #4](https://github.com/k-alvarezr/UniEat---iOS/pull/4), Juan Esteban's [BQ-04 PR #11](https://github.com/k-alvarezr/UniEat---iOS/pull/11) and [PR #13](https://github.com/k-alvarezr/UniEat---iOS/pull/13), [iOS analytics PR #14](https://github.com/k-alvarezr/UniEat---iOS/pull/14), and [backend analytics PR #1](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/1). GitHub commit/PR history is the evidence of edits and merges; a merge does not by itself prove a formal reviewer approval.
+- **Tracking:** [iOS Sprint 2 milestone](https://github.com/k-alvarezr/UniEat---iOS/milestone/1), [Kanban project](https://github.com/users/k-alvarezr/projects/2), and [issues](https://github.com/k-alvarezr/UniEat---iOS/issues). [Issue #5](https://github.com/k-alvarezr/UniEat---iOS/issues/5) tracks the remaining real-account and iPhone/simulator validation.
+- **Verification:** [iOS macOS build and core tests](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/37001738756) and [backend domain/integration CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/37000630993) passed on `main`. Supabase migrations and `api-v1` were deployed on 2 October 2026; `/health` responded. This is not a substitute for a student/restaurant/admin walkthrough on a device.
+- **Current production-data limit:** local demo menus/events are labelled illustrative. The shared Supabase project had no registered profiles at this review, so a trusted first admin must be provisioned using the [backend instructions](https://github.com/EstebanRojas01/UniEat---iOS-Back#primer-administrador-del-entorno-compartido) before the admin dashboard can be demonstrated with live activity. No counts or user studies are invented here.
+- **Submission and ethics artifacts:** this wiki page does not assert that a Bloque Neón link, extension notice, or separate six-minute ethics video has been submitted; their evidence must be checked through the course channel. Android's blank sections likewise require that subgroup's evidence before a complete two-platform claim.
