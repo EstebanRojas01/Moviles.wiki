@@ -248,3 +248,7 @@ The iOS client implements the ten MS7 view states through [ScreenGalleryView](ht
 | Smart feature | “Elige por mí” chooses among filtered, context-ranked menus with an explanation and uncertainty labels. | Recommendation tab with interchangeable criteria over the backend `rank-v1` options (Juan José), "Menor fila" criterion (Samuel), the recommendation's reason shown in the menu detail (Camilo. [PR #28](https://github.com/cmolina12/UniEat-Android/pull/28)). |
 | Authentication | Supabase Auth, token refresh and Keychain. Effective role comes from `GET /me`. | Supabase email/password login, persisted session and token refresh through `SessionManager` (Samuel. [PR #23](https://github.com/cmolina12/UniEat-Android/pull/23)), expired-session screen in the feed (Juan José), the menu detail returns to the login when the session expires (Camilo. [PR #27](https://github.com/cmolina12/UniEat-Android/pull/27)). |
 | External service other than authentication | API v1 supplies live feed, publications, reports, events and metrics from PostgreSQL. Apple Maps can open directions. | `GET /menus/:id`, `POST /reports`, `POST /events/batch`, `GET /admin/dashboard` (BQ-05) and `GET /restaurant/location-guidance`. OpenStreetMap tiles. Google Maps directions (Camilo). `GET /feed` and `GET /performance` / `GET /restaurant/performance` (Juan José). `GET /me` (Samuel). |
+
+## 6. Ethics video
+
+   [Sprint 2 ethics video (6 min)](<https://drive.google.com/file/d/1Cqsr3Z0Qw7qPGSu1xasZfoxtT5uk8AMB/view?usp=sharing>)
