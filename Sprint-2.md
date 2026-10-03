@@ -5,8 +5,8 @@ UniEat is a daily-menu feed for students near Universidad de los Andes. This pag
 | Component | Repository / evidence | Status represented here |
 |---|---|---|
 | iOS app | [UniEat---iOS](https://github.com/k-alvarezr/UniEat---iOS) | Implemented SwiftUI client; [macOS CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/37001738756) passed for `main`. |
-| Shared service | [UniEat---iOS-Back](https://github.com/EstebanRojas01/UniEat---iOS-Back) | Supabase Auth, PostgreSQL, and Edge Function `api-v1`; [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/37000630993) passed. Its current analytics dashboard is scoped to **iOS** events. |
-| Android app | [UniEat-Android](https://github.com/cmolina12/UniEat-Android) | Kotlin + Jetpack Compose client. Base project, menu detail and BQ-05 location card merged ([PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4)). Validated with seed data and against a local backend instance using a debug test token ([30c0a23](https://github.com/cmolina12/UniEat-Android/commit/30c0a23)); live sign-in pending the authentication feature. |
+| Shared service | [UniEat---iOS-Back](https://github.com/EstebanRojas01/UniEat---iOS-Back) | Supabase Auth, PostgreSQL, and Edge Function `api-v1`; [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/37000630993) passed. BQ-03, BQ-04 and engagement remain scoped to **iOS** by default; the BQ-05 dashboard section and the `?platform=` option of the performance endpoints include Android ([backend PR #2](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/2), [PR #4](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/4)). |
+| Android app | [UniEat-Android](https://github.com/cmolina12/UniEat-Android) | Kotlin + Jetpack Compose client. Base project, menu detail and BQ-05 location card merged ([PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4)); Supabase sign-in by Samuel ([PR #23](https://github.com/cmolina12/UniEat-Android/pull/23)). Verified on an emulator with seed accounts (student, restaurant, admin) against a **local** backend instance; not yet verified against the shared deployment. |
  
 ## 1. Business questions implemented
  
@@ -23,7 +23,7 @@ The original BQ-03/BQ-04 wording and the BQ-04 reformulation rationale remain in
  
 | Team member | Sprint 1 BQ identifier and exact question | Type and rationale | Implemented answer | Repository evidence |
 |---|---|---|---|---|
-| Camilo Andrés Molina Plata | **BQ-05 — Location Guidance for the Selected Establishment.** For the establishment a student has selected, which entrance and location references are currently available, and which need an uncertainty warning because details are missing or location discrepancies remain unresolved? | **Type 2:** the location card is shown to the student in the menu detail, before they walk to the establishment. | A pure Kotlin function turns a `DailyMenu` into `LocationGuidance`: available references (pin, storefront photo, address, entrance description), an explicit label for each missing one, a warning when `location` reports remain `pending`, and the last update time. The card renders it with an OpenStreetMap pin, GPS walking distance and an "Abrir en Google Maps" action. | [LocationGuidance.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/core/decision/LocationGuidance.kt), [LocationGuidanceTest.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/test/java/co/edu/uniandes/unieat/core/decision/LocationGuidanceTest.kt), [LocationCard.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/LocationCard.kt), [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2) |
+| Camilo Andrés Molina Plata | **BQ-05 — Location Guidance for the Selected Establishment.** For the establishment a student has selected, which entrance and location references are currently available, and which need an uncertainty warning because details are missing or location discrepancies remain unresolved? | **Type 2:** the location card is shown to the student in the menu detail, before they walk to the establishment. | A pure Kotlin function turns a `DailyMenu` into `LocationGuidance`: available references (pin, storefront photo, address, entrance description), an explicit label for each missing one, a warning when `location` reports remain `pending`, and the last update time. The card renders it with an OpenStreetMap pin, GPS walking distance and an "Abrir en Google Maps" action. Opening Maps emits `location_open`, and every request carries `X-UniEat-Platform: android`, so BQ-05 usage and location reports are attributed to Android instead of `unknown`. | [LocationGuidance.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/core/decision/LocationGuidance.kt), [LocationGuidanceTest.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/test/java/co/edu/uniandes/unieat/core/decision/LocationGuidanceTest.kt), [LocationCard.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/LocationCard.kt), [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #10](https://github.com/cmolina12/UniEat-Android/pull/10) |
 |  |  |  |  |  |
 |  |  |  |  |  |
  
@@ -58,9 +58,12 @@ The **implementation responsibility** below follows code and PR history; it does
 | Functionality and view | Implementer | Behavior, repository path and PR/commit evidence |
 |---|---|---|
 | Android base project: Gradle setup, models, `ApiClient`, `MenuRepository`, navigation and theme | Camilo | Shared foundation ported from the iOS models and the `api-v1` contract; contract tests decode the documented feed and 410 responses. [MenuRepository.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/repository/MenuRepository.kt), [40ce6a3](https://github.com/cmolina12/UniEat-Android/commit/40ce6a3) |
-| Menu detail and BQ-05 location card (view 03) | Camilo | `MenuDetailViewModel` exposes loading/content/gone/error states; the card shows the OpenStreetMap pin, address, entrance, missing-information labels and pending-report warnings. [MenuDetailViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/MenuDetailViewModel.kt), [LocationCard.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/LocationCard.kt), [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4) |
+| Menu detail and BQ-05 location card (view 03) | Camilo | `MenuDetailViewModel` exposes loading/content/gone/session-expired/error states; the card shows the OpenStreetMap pin, address, entrance, missing-information labels and pending-report warnings. [MenuDetailViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/MenuDetailViewModel.kt), [LocationCard.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/LocationCard.kt), [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4) |
 | GPS walking distance, "Tú" marker and arrival prompt | Camilo | `FusedLocationProviderClient` with Haversine walking distance and the student's position on the map; explained permission request; full fallback when permission is denied or GPS is off; "¿Ya llegaste?" within ~50 m. [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4) |
 | Report a change (view 06) | Camilo | Bottom sheet sending `POST /reports`, including the `location` kind that feeds the BQ-05 warning. [ReportSheet.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/ReportSheet.kt), [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2) |
+| Session expiry in the menu detail (authentication integration) | Camilo | `AUTH_REQUIRED` on `GET /menus/:id` becomes a `SessionExpired` state and returns to Samuel's login with a cleared back stack, as the feed already does, instead of an error whose retry could never succeed. [MenuDetailViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/MenuDetailViewModel.kt), [PR #27](https://github.com/cmolina12/UniEat-Android/pull/27) |
+| Recommendation reason in the detail (smart-feature integration) | Camilo | "Elige por mí" passes the chosen criterion and the backend `rank-v1` explanation to the detail route, which shows "Por qué te lo recomendamos"; opened from the feed, no card appears. [RecommendationNote.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/RecommendationNote.kt), [PR #28](https://github.com/cmolina12/UniEat-Android/pull/28) |
+| Platform attribution, `location_open` and BQ-05 metrics card (view 10) | Camilo | `X-UniEat-Platform: android` on every request and `location_open` from the Maps buttons ([PR #10](https://github.com/cmolina12/UniEat-Android/pull/10)). The Rendimiento tab uses each role's endpoint (restaurants: `/restaurant/performance`), requests `platform=all`, labels the platform scope the server reports, and adds a BQ-05 card split iOS / Android / no platform with location-reference coverage ([PR #29](https://github.com/cmolina12/UniEat-Android/pull/29)). |
 |  |  |  |
 |  |  |  |
  
@@ -103,20 +106,23 @@ flowchart LR
     D["Android menu detail: GET /menus/:id"] --> API["Shared API v1"]
     D --> G["LocationGuidance (BQ-05): available, missing, pending reports"]
     G --> CARD["Location card"]
-    E["detail_open, arrival"] --> Q["Persisted EventQueue (retry on reconnect)"]
+    E["detail_open, location_open, arrival"] --> Q["Persisted EventQueue (retry on reconnect)"]
     Q --> B["POST /events/batch, platform = android"]
     B --> IE[("interaction_events")]
-    R["Location report"] --> API
-    API --> CR[("community_reports: pending / resolved")]
+    R["Location report (X-UniEat-Platform: android)"] --> API
+    API --> CR[("community_reports: platform + pending / resolved")]
     CR --> G
+    IE --> AGG["location_guidance_snapshot: by platform"]
+    CR --> AGG
+    AGG --> DASH["BQ-05 section: HTML dashboard + Android Rendimiento card"]
 ```
  
-**Android pipeline rationale.** BQ-05 is answered at the moment of decision: the menu detail returns the establishment's location fields and its community reports, and the pure `LocationGuidance` function decides which references are available, which are missing, and whether unresolved location reports require a warning. Students close the loop by submitting `location` reports, which stay `pending` until resolved and are never shown as confirmed corrections. Usage of the answer is measured with `detail_open` and self-reported `arrival` events, sent with a client-generated `eventId` and `platform = "android"` through a persisted queue that retries after connectivity returns, so the shared service can deduplicate them.
+**Android pipeline rationale.** BQ-05 is answered at the moment of decision: the menu detail returns the establishment's location fields and its community reports, and the pure `LocationGuidance` function decides which references are available, which are missing, and whether unresolved location reports require a warning. Students close the loop by submitting `location` reports, which stay `pending` until resolved and are never shown as confirmed corrections. Usage of the answer is measured with `detail_open`, `location_open` (opening Google Maps from the card) and self-reported `arrival` events, sent with a client-generated `eventId` and `platform = "android"` through a persisted queue that retries after connectivity returns, so the shared service can deduplicate them. Reports carry the `X-UniEat-Platform: android` header, so the BQ-05 dashboard section can split iOS, Android and unmarked records instead of counting Android as `unknown`. Location-reference coverage (coordinates, entrance description, photo) is computed on the server from the establishments, independent of the period.
  
 | Android event/data source | Processing and platform attribution | BQ/metric | Dashboard or in-app output | Evidence |
 |---|---|---|---|---|
-| `detail_open`, `arrival` events | Client-generated `eventId` UUID and `platform = "android"`; persisted local queue retried on reconnect behind the reusable `EventTracker` interface; `POST /events/batch` deduplicates by `eventId`. | BQ-05 usage: location-card opens and self-reported arrivals | Shared event tables; in-app location card | [EventTracker.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/analytics/EventTracker.kt), [EventQueue.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/analytics/EventQueue.kt) |
-| `location` community reports | `POST /reports` with kind `location`, stored as `pending` until resolved. | BQ-05 discrepancy warning | Warning on the location card | [ReportSheet.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/ReportSheet.kt) |
+| `detail_open`, `location_open`, `arrival` events | Client-generated `eventId` UUID and `platform = "android"`; persisted local queue retried on reconnect behind the reusable `EventTracker` interface; `POST /events/batch` deduplicates by `eventId`. | BQ-05 usage: Maps opens from the location card and self-reported arrivals | BQ-05 section of `GET /admin/dashboard` (HTML dashboard) and the Rendimiento card, split by platform ([backend PR #2](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/2)) | [EventTracker.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/analytics/EventTracker.kt), [EventQueue.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/analytics/EventQueue.kt) |
+| `location` community reports | `POST /reports` with kind `location` and header `X-UniEat-Platform: android`, stored as `pending` until confirmed or dismissed. | BQ-05 discrepancy warning; pending vs. resolved reports | Warning on the location card; pending / confirmed / dismissed counts by platform in the BQ-05 section | [ReportSheet.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/detail/ReportSheet.kt) |
  
 ## 4. Architecture, communication and rationale
  
@@ -162,10 +168,15 @@ flowchart LR
       REPO --> FR["FakeMenuRepository (debug seed data)"]
       RR --> AC["ApiClient (Ktor)"]
       VM --> ET["EventTracker + persisted EventQueue"]
+      VM --> AN["AnalyticsRepository: performance + BQ-05"]
+      AN --> AC
       VM --> LOC["FusedLocationProvider (GPS)"]
       V --> OSM["OpenStreetMap tiles (osmdroid)"]
+      SM["SessionManager: persisted session + token refresh"] --> SA["SupabaseAuthRepository"]
+      AC -->|"access token"| SM
     end
-    AC -->|"HTTPS JSON + user JWT"| EDGE["Edge Function api-v1"]
+    SA --> AUTH["Supabase Auth"]
+    AC -->|"HTTPS JSON + user JWT + X-UniEat-Platform: android"| EDGE["Edge Function api-v1"]
     ET -->|"POST /events/batch"| EDGE
 ```
  
@@ -200,7 +211,7 @@ The iOS client implements the ten MS7 view states through [ScreenGalleryView](ht
 | Phone sensor | On-demand CoreLocation suggests an area; permission denial or inaccurate readings fall back to manual selection. | GPS via `FusedLocationProviderClient`: walking distance and a "Tú" marker on the location card (Camilo). [PR #2](https://github.com/cmolina12/UniEat-Android/pull/2), [PR #4](https://github.com/cmolina12/UniEat-Android/pull/4) |
 | Type 2 BQ feature | BQ-03's ranked/explained feed and BQ-04's versioned live detail answer student decisions. | BQ-05 location card in the menu detail (Camilo). [LocationGuidance.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/core/decision/LocationGuidance.kt) |
 | Context awareness | Location-derived area suggestion and network-aware offline cache adapt to device/user context. | The card stays usable without location permission or GPS and explains why; "¿Ya llegaste?" appears within ~50 m (Camilo). |
-| Smart feature | “Elige por mí” chooses among filtered, context-ranked menus with an explanation and uncertainty labels. |  |
-| Authentication | Supabase Auth, token refresh and Keychain; effective role comes from `GET /me`. |  |
-| External service other than authentication | API v1 supplies live feed, publications, reports, events and metrics from PostgreSQL; Apple Maps can open directions. | `GET /menus/:id`, `POST /reports` and `POST /events/batch` on API v1; OpenStreetMap tiles; Google Maps directions (Camilo). |
+| Smart feature | “Elige por mí” chooses among filtered, context-ranked menus with an explanation and uncertainty labels. | Detail integration (Camilo): the recommendation's criterion and backend explanation are shown in the menu detail. [PR #28](https://github.com/cmolina12/UniEat-Android/pull/28) |
+| Authentication | Supabase Auth, token refresh and Keychain; effective role comes from `GET /me`. | Detail integration (Camilo): the menu detail returns to the login when the session expires (`AUTH_REQUIRED`). [PR #27](https://github.com/cmolina12/UniEat-Android/pull/27) |
+| External service other than authentication | API v1 supplies live feed, publications, reports, events and metrics from PostgreSQL; Apple Maps can open directions. | `GET /menus/:id`, `POST /reports` and `POST /events/batch` on API v1; `GET /performance`, `GET /restaurant/performance`, `GET /admin/dashboard` (BQ-05) and `GET /restaurant/location-guidance` for the metrics tab; OpenStreetMap tiles; Google Maps directions (Camilo). |
  
