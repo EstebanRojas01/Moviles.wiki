@@ -5,6 +5,10 @@ backend. [Sprint 2](../wiki/Sprint-2) remains the historical record, including A
 The Android subgroup must add its own Sprint 3 implementation and evidence; iOS changes do not establish
 completion for Android. Code, automated checks, real-device evidence and pilot results are recorded separately.
 
+Integrated iOS baseline: `67a3519` (#45 and Juan's #47/#49/#51). Integrity corrections and performance
+improvements are under review in #52/#53. Backend code is on `main` through direct commits/push;
+deployment and human evidence are separate steps.
+
 ## 1. Plan, ownership and integration
 
 Deadline: **31 October 2026, 05:00 America/Bogota** (10:00 UTC).
@@ -17,19 +21,35 @@ Deadline: **31 October 2026, 05:00 America/Bogota** (10:00 UTC).
 | Juan Esteban | [#29 BQ-04 clarity](https://github.com/k-alvarezr/UniEat---iOS/issues/29), [#31 concurrency, closed](https://github.com/k-alvarezr/UniEat---iOS/issues/31), [#35 connectivity](https://github.com/k-alvarezr/UniEat---iOS/issues/35), [#37 caching](https://github.com/k-alvarezr/UniEat---iOS/issues/37), [#43 new BQ-07](https://github.com/k-alvarezr/UniEat---iOS/issues/43), [#48 Spanish comments](https://github.com/k-alvarezr/UniEat---iOS/issues/48), [backend #15](https://github.com/EstebanRojas01/UniEat---iOS-Back/issues/15) |
 | Both | [#39 documentation](https://github.com/k-alvarezr/UniEat---iOS/issues/39), [#44 device validation, ethics video and delivery](https://github.com/k-alvarezr/UniEat---iOS/issues/44) |
 
+Implementation issues #30/#32/#34/#38 and backend #14 are now closed with integrated code and CI evidence.
+#36 remains open for physical evidence. Juan's #31/#33/#46/#48/#50 are closed.
+Kevin's optimization tasks are [#54 clock](https://github.com/k-alvarezr/UniEat---iOS/issues/54),
+[#55 session cleanup](https://github.com/k-alvarezr/UniEat---iOS/issues/55),
+[#56 drafts/events](https://github.com/k-alvarezr/UniEat---iOS/issues/56),
+[#57 feed/catalog](https://github.com/k-alvarezr/UniEat---iOS/issues/57) and
+[#58 shared images](https://github.com/k-alvarezr/UniEat---iOS/issues/58), with review/integration in #52/#53.
+Juan owns [#59 cross-review and iPhone regressions](https://github.com/k-alvarezr/UniEat---iOS/issues/59)
+and [#60 Instruments measurements](https://github.com/k-alvarezr/UniEat---iOS/issues/60), linked as concrete
+subtasks of #39/#44. At this update both have eight open iOS assignments, including shared issues.
+Closing an implementation task does not imply completion of physical evidence or delivery.
+
 Baseline: Juan's storage [PR #40](https://github.com/k-alvarezr/UniEat---iOS/pull/40), concurrency
 [#41](https://github.com/k-alvarezr/UniEat---iOS/pull/41), and Kevin's preparation
 [#42](https://github.com/k-alvarezr/UniEat---iOS/pull/42) are integrated into iOS `main`.
 Preparation split presentation state into feature ViewModels, retained per-entity domain models, introduced
 the reporting Facade, protected session boundaries, and made report retries keep their identity and observation time.
 
-Sprint 3 code is proposed in [iOS #45](https://github.com/k-alvarezr/UniEat---iOS/pull/45) and
-[backend #16](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/16).
-Backend #16 is stacked on the still-required [preparation #13](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/13).
-Review/merge #13 before #16, apply migrations in order, deploy `api-v1`, and then distribute the app and dashboard.
-A passing PR does not deploy the service or supply device evidence. Juan's remaining issues stay assigned to him.
+iOS #45 is integrated. Juan added Spanish comments (#49) and refined reporting/session/presentation (#51).
+Those changes remain the baseline. [#52](https://github.com/k-alvarezr/UniEat---iOS/pull/52) covers
+clock/session/durability corrections; [#53](https://github.com/k-alvarezr/UniEat---iOS/pull/53) covers
+feed/images and is stacked on #52. Integrate #52 first, then update #53's base to `main`.
+
+Backend PR #13/#16 were closed after adopting direct commits/push to `main`; their code was retained.
+Subsequent backend corrections are integrated in `bb7bd6d`. There is no backend PR acceptance dependency.
+Apply migrations in order and deploy `api-v1` before distributing the updated app/dashboard. A push or
+passing CI does not deploy Supabase or supply device evidence. Juan's remaining issues stay assigned to him.
 Juan's newer feed-loading fix [#47](https://github.com/k-alvarezr/UniEat---iOS/pull/47), commit `ebdf3a7`,
-is now merged into `main` and included in the proposed Sprint 3 branch: a cached view being refreshed says “Actualizando menús…”
+is merged into `main` and retained in the optimization branches: a cached view being refreshed says “Actualizando menús…”
 while the request is pending. His original branch and authorship are preserved.
 
 ## 2. Feature inventory
@@ -44,7 +64,7 @@ while the request is pending. His original branch and authorship are preserved.
 | Detail validity, versions, reported changes / BQ-04 | Juan's behavior retained; his remaining offline and NSCache improvements stay in #35/#37; clarity in #29 is a continuation of BQ-04 |
 | Wait observations, selection and self-reported arrival | Existing actions retained; numeric observations and explicit excessive-line complaints are distinct |
 | Community reports | Existing durable SwiftData outbox, original version, retry UUID and observed time preserved; rejection stays visible for review |
-| Publish, edit, close and restore draft | Juan's async file I/O, optimistic version checks and server authorization retained; his remaining offline work is #35 |
+| Publish, edit, close and restore draft | Juan's file draft, optimistic versions and authorization retained; #52 adds debounced/lifecycle persistence and errors, #53 invalidates feed/catalog after mutation; remaining per-view evidence/work is #35 |
 | Establishment request, approval and role administration | Existing server-authorized flows retained; no offline approval or permission inference |
 | Admin dashboard and restaurant metrics | One shared dashboard/pipeline, role-scoped restaurant metrics retained; Kevin adds BQ-08 to iOS and HTML; Juan adds BQ-07 through separate tasks |
 | Offline and insufficient-wait states | Per-feature recovery described below; no replacement of unknown waits by zero |
@@ -55,7 +75,7 @@ while the request is pending. His original branch and authorship are preserved.
 |---|---|---|
 | BQ-03 | Kevin / type 2, Sprint 2 | Contextual menu selection; retained as the online source of ranking |
 | BQ-04 | Juan / type 2, Sprint 2 | Publication validity and reported changes; retained and improved, not counted as Juan's new BQ |
-| **BQ-08** | **Kevin / type 3, Sprint 3** | Original [Sprint 1 question](../wiki/Sprint-1#6-business-questions): does displaying the wait indicator reduce an initial selection followed within ten minutes by an excessive-line complaint or another establishment choice? Implemented in proposed iOS/backend PRs; real pilot data pending |
+| **BQ-08** | **Kevin / type 3, Sprint 3** | Original [Sprint 1 question](../wiki/Sprint-1#6-business-questions): does displaying the wait indicator reduce an initial selection followed within ten minutes by an excessive-line complaint or another establishment choice? Code integrated in iOS/backend; #53 improves exposure tracking without changing the definition. Deployment/real pilot evidence pending |
 | **BQ-07** | **Juan / type 3, Sprint 3** | Original Sprint 1 question: compare perceived menu accuracy when positive confirmations are available versus outdated-only reports. Planned in #43 / backend #15; implementation and evidence pending |
 
 For BQ-07, both variants need the **same post-visit assessment**. Compare accuracy among completed common
@@ -103,7 +123,7 @@ Five is a display threshold, not statistical significance. Voluntary enrollment,
 carryover across sessions and unobserved dissatisfaction limit causal claims. Selection is not purchase.
 
 Technical contract, deployment and SQL/test definitions:
-[backend design](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/feat/sprint3-bq08-pilot/docs/sprint3-bq08.md).
+[backend design](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/docs/sprint3-bq08.md).
 There are no production pilot results claimed on this page.
 
 ## 4. Architecture, threading and local storage
@@ -111,10 +131,11 @@ There are no production pilot results claimed on this page.
 `AppStore` composes dependencies and navigation. Feature ViewModels own presentation actions/state;
 domain entities remain shared across views. `ReportingFacade` coordinates queue/save/send/acknowledgement.
 Observer updates propagate shared session, feed and connectivity changes without duplicating those values.
+The following policies include corrections under review in #52/#53, not changes already deployed.
 
 | Owner / strategy | Location and decisions | Why |
 |---|---|---|
-| Kevin: bounded child tasks | `FeedImageStore.prefetch`, `withTaskGroup`, up to four children; ImageIO processing in utility detached task; cancellation when account/feed changes | Overlap I/O while bounding network pressure and keeping image decoding off the UI actor |
+| Kevin: bounded child tasks | #53: `FeedImageStore.prefetch`, four child I/O tasks; per-URL coordinator bounds work across views/groups; shared Kingfisher manager/cache/processor with background decoding | Overlap I/O, share images across consumers and avoid a second download/disk route |
 | Kevin: persistence actor | `LocalContentService` constructs `LocalContentStore` (`@ModelActor`) on utility executor; own ModelContext on the shared container, Sendable results returned to MainActor | Serialize database work without passing mutable SwiftData objects between actors |
 | Juan: existing concurrent detail and account work | `async let` cached detail/network and account/establishments; detached utility detail/draft file reads retained from #41; issue #31 is closed | Display cached detail during network wait and overlap independent reads; explain the implemented scopes/cancellation and verify them during device review |
 | Shared reporting | Bounded TaskGroup retry with session preflight; database acknowledgements remain on its owner actor | Preserve identity, user isolation and pending work through failures |
@@ -124,62 +145,75 @@ Observer updates propagate shared session, feed and connectivity changes without
 | One SwiftData container | Existing `MenuSnapshot` → `PendingReport`; added `SavedMenu` → `SavedDish` (inverse/cascade); `FeedCacheRecord` | Preserve Juan's outbox and use relational saved dishes; user keys keep account content separate |
 | Migration | Old per-user UserDefaults saved-menu values; duplicate-safe import and commit before removing old key | Preserve existing saves, including interrupted migration/retry |
 | Durable feed | Up to 24 filter snapshots plus one unfiltered catalog per user | Restore exact filters or compute offline choices from known menus after relaunch |
-| Local files | Juan's detail JSON and draft retained; SHA256-named public JPEG thumbnails in Caches, atomic writes, max 720 px | Useful offline snapshots and smaller image I/O; OS may purge Caches |
+| Local files | Juan's detail JSON/draft retained; #52 serializes file I/O, revokes old sessions and orders draft revisions; #53 stores downsampled public images in one Kingfisher cache with hashed paths | Durable draft and recoverable snapshots/images; late writes cannot recreate forgotten files; OS may purge Caches |
 | Preferences / Keychain | Filters, per-user pilot opt-in and events in preferences; auth credentials in Keychain | Small settings/retry values, separated from relational entities and image data |
 
 An open/migration failure keeps the original store and exposes a recoverable error. New reports are not
 reported as saved when persistence fails. Tests include opening the prior report schema on disk and adding
-saved content without deleting its reports. Account changes clear presentation/caches, while owner-scoped
-pending work stays available to its owner.
+saved content without deleting its reports. Automatic expiration retains owner-scoped pending work.
+Manual sign-out keeps Juan's warning/confirmation, attempts submissions and forgets indicated
+reports/feed/detail/draft/events; bookmarks remain. #52 captures identity before waiting, rechecks it after,
+revokes old work, serializes cleanup and waits before another login. Cleanup failures are visible.
 
 ## 5. Eventual connectivity by feature
 
 | View / scenario | Implemented behavior and recovery | Owner / status |
 |---|---|---|
-| Today loses network after load | Dated stored feed/catalog; expired/known-closed menus removed; explicit retry/pull refresh; no false online empty-search success | Kevin, proposed #45 |
-| Filters change offline | Local catalog checks budget/diet on same dish, time/area/payment where known; keeps server order and identifies copied context | Kevin, proposed #45 |
-| Saved menus after offline relaunch | Actor reads relational values; account-scoped saved date; opens saved snapshot; detail refresh remains available | Kevin, proposed #45 |
-| Pick for me offline | Uses the same filtered local feed; excludes expired choices and does not invent wait estimates | Kevin, proposed #45 |
-| No compatible copy/catalog | Clear update failure and retry; no fabricated results | Kevin, proposed #45 |
+| Today loses network after load | Dated stored feed/catalog; expired/known-closed menus removed; explicit retry/pull refresh; no false online empty-search success | Kevin, #45 integrated; #53 optimization in review |
+| Filters change offline | Local catalog checks budget/diet on same dish, time/area/payment where known; keeps server order and identifies copied context | Kevin, #45 integrated; #53 optimization in review |
+| Saved menus after offline relaunch | Actor reads relational values; account-scoped saved date; opens saved snapshot; detail refresh remains available | Kevin, #45 integrated |
+| Pick for me offline | Uses the same filtered local feed; excludes expired choices and does not invent wait estimates | Kevin, #45 integrated |
+| No compatible copy/catalog | Clear update failure and retry; no fabricated results | Kevin, #45 integrated |
 | Detail, reporting, publishing | Existing concurrent cached detail, durable retry and draft preserved; complete per-view evidence/improvements stay in #35 | Juan, remaining work |
 | Dashboard unavailable | Existing error/retry and last response behavior retained; dedicated NSCache/LRU strategy is #37 | Juan, remaining work |
 | Role changes or approvals without network | Require server response; never grant access from stale client inference | Existing protection |
 
 GPS can operate without internet using downloaded coordinates; Maps routing has its own connectivity.
-The server remains authority for unknown remote closures, permissions and live ranking. `ServerClock` advances
-from server time with uptime during the process; a cold offline launch estimates elapsed time from the stored
-reference and local clock, so copies remain explicitly identified until resynchronization.
+The server remains authority for unknown remote closures, permissions and live ranking. #51 used a local
+clock offset; #52 restores monotonic elapsed time without broad clock notifications. The corrected clock
+advances from server time with uptime during the process; a cold offline launch estimates elapsed time from
+the saved reference/local clock, so copies stay identified until resynchronization.
 
 ## 6. Caching policies
 
 | Cache / owner | Parameters and invalidation | Justification |
 |---|---|---|
 | Feed NSCache / Kevin | User + normalized filters; TTL 30 s; countLimit 12; encoded JSON cost target 4 MiB; clear on account change; forced refresh bypasses it | Fast back navigation without stale filters or cross-user JSON; NSCache may evict earlier |
-| Kingfisher 8.14.0 / Kevin | 50 MiB / 100 images in memory, 100 MiB / seven days on disk; downsample and cancel disappearing image work | Reuse downloaded images and reduce decoding/network; offline uses cached image/local thumbnail |
-| Hashed thumbnail files / Kevin | Seven days, 50 MiB; delete oldest/expired JPEGs; public image URLs only | Bounded smaller offline image copies, independent of protected account JSON |
+| Kingfisher 8.14.0 / Kevin, #53 | One active cache: 50 MiB / 100 images in memory, 50 MiB / seven days on disk; shared 720 × 480 processor; per-URL work bounded at four | Views read cache only; view/group requests share a network route and do not store another original |
+| Image upgrade / Kevin, #53 | Import legacy JPEGs and previous Kingfisher files even offline; remove old file only after new disk copy is confirmed | Preserve existing photos; unused legacy files occupy space until migrated/expired, so the active limit is not an immediate total-storage guarantee |
 | Durable feed / Kevin | Account/filter snapshots, capped count, freshness date and validity checks | Recovery across process launches; not presented as live data |
 | Detail NSCache and panel LRU / Juan | Parameters and evidence to be supplied in #37 | Separate responsibility; not claimed complete by Kevin's cache implementation |
 
 Authenticated API responses use an ephemeral transport without URLCache; application cache keys supply the
 identity/filter boundary. Public photos can share cache across accounts. Memory, latency and energy parameters
 are initial policies; device measurements have not been performed.
+In #53, rows retain identity and exposure tasks change with analytical context. Compatible snapshots remain
+visible during refresh, including valid empty results; disk is read when recovery is needed. Server results
+render before persistence. Catalog freshness survives relaunch, unfiltered feed responses are reused, and
+catalog warm-up does not download all photos. Publishing invalidates memory/catalog freshness.
 
 ## 7. Verification and evidence register
 
-Backend automated validation passed: **37 domain tests, 26 API integration tests and 32 pgTAP assertions**,
-including previous regressions ([final backend CI run](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41000701116)).
+Backend `bb7bd6d` passed **37 domain tests, 6 dashboard-script race tests, 26 API tests and 32 pgTAP assertions**
+([CI run](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41029192864)). It skips redundant
+quota reads on identified retries, parallelizes independent lookups after quota checks and prevents late
+dashboard responses/token renewals from restoring a previous period/session. No SQL/BQ definitions changed.
 The BQ-08 fixtures are synthetic, transaction-rolled-back tests; they are not user evidence.
-iOS final CI passed **12 core tests, the simulator build and 22 application XCTest tests** on commit
-`e339de7`, including migration, user boundaries, TTL, offline filtering, pilot visibility, cached-first loading,
-cached-to-live exposure and bounded thumbnail processing
-([CI run](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41001226154)).
-Both Sprint 3 PRs are ready for review. [iOS #45 checks](https://github.com/k-alvarezr/UniEat---iOS/pull/45/checks)
-remain the source of the latest result if new commits are added.
+iOS #52 (`496d67d`) passed **12 core tests, simulator build and 37 application XCTest tests**
+([CI run](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41030639676)), including monotonic/cold
+clock, session cleanup, late writes, draft durability, partial event acknowledgements and prior regressions.
+iOS #53 (`80fcf09`) passed **12 core tests, simulator build and 45 application XCTest tests**
+([CI run](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41053353103)), including shared/bounded
+image work, offline migration from both image stores, legacy unfiltered snapshots, catalog freshness,
+stable exposure context and the previous integrity regressions. Both #52/#53 are ready for review;
+[latest #53 checks](https://github.com/k-alvarezr/UniEat---iOS/pull/53/checks) remain authoritative if commits change.
 
 | Required evidence | Who records it | Status / destination |
 |---|---|---|
 | Real iPhone: online load → save → airplane mode → relaunch → Today/Filters/Saved/Pick for me → reconnect | Kevin | Pending; add screenshots and commit/device/iOS details in #44 and here |
 | Real iPhone: detail/report/publish recovery and partner's concurrency/cache strategies | Juan | Pending his remaining tasks and device evidence |
+| Cross-review of clock/session/draft/feed/image corrections and iPhone regression matrix | Juan | [#59](https://github.com/k-alvarezr/UniEat---iOS/issues/59), pending authentic results |
+| Instruments: cold/warm cache, requests/bytes, disk, memory and UI work | Juan | [#60](https://github.com/k-alvarezr/UniEat---iOS/issues/60), pending measurements; no speedup percentages claimed |
 | Real pilot control/treatment and same-period iOS/HTML dashboard | Both | Pending deployment and voluntary participants; no efficacy claim yet |
 | Readable screenshots for each implemented strategy/view | Each author | Pending real captures; no substitute mockups |
 | Six-minute ethics video | Team | Pending recording, accessible link and course-rubric verification |
@@ -189,4 +223,4 @@ remain the source of the latest result if new commits are added.
 Record evidence before the deadline and verify link permissions. The PDFs remain the assignment references;
 this page documents implementation and outstanding delivery work, not a completed viva voce or submission.
 Detailed iOS rationale and review scenarios:
-[implementation notes](https://github.com/k-alvarezr/UniEat---iOS/blob/feat/sprint3-kevin-offline-pilot/docs/sprint3.md).
+[implementation notes under review](https://github.com/k-alvarezr/UniEat---iOS/blob/perf/sprint3-feed-images/docs/sprint3.md).
