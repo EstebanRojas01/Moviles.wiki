@@ -14,7 +14,7 @@ Deadline: **31 October 2026, 05:00 America/Bogota** (10:00 UTC).
 | Owner | Work and tracked acceptance criteria |
 |---|---|
 | Kevin | [#30 BQ-08](https://github.com/k-alvarezr/UniEat---iOS/issues/30), [#32 concurrency](https://github.com/k-alvarezr/UniEat---iOS/issues/32), [#34 storage](https://github.com/k-alvarezr/UniEat---iOS/issues/34), [#36 connectivity](https://github.com/k-alvarezr/UniEat---iOS/issues/36), [#38 caching](https://github.com/k-alvarezr/UniEat---iOS/issues/38), [backend #14](https://github.com/EstebanRojas01/UniEat---iOS-Back/issues/14) |
-| Juan Esteban | [#29 BQ-04 clarity](https://github.com/k-alvarezr/UniEat---iOS/issues/29), [#31 concurrency](https://github.com/k-alvarezr/UniEat---iOS/issues/31), [#35 connectivity](https://github.com/k-alvarezr/UniEat---iOS/issues/35), [#37 caching](https://github.com/k-alvarezr/UniEat---iOS/issues/37), [#43 new BQ-07](https://github.com/k-alvarezr/UniEat---iOS/issues/43), [backend #15](https://github.com/EstebanRojas01/UniEat---iOS-Back/issues/15) |
+| Juan Esteban | [#29 BQ-04 clarity](https://github.com/k-alvarezr/UniEat---iOS/issues/29), [#31 concurrency, closed](https://github.com/k-alvarezr/UniEat---iOS/issues/31), [#35 connectivity](https://github.com/k-alvarezr/UniEat---iOS/issues/35), [#37 caching](https://github.com/k-alvarezr/UniEat---iOS/issues/37), [#43 new BQ-07](https://github.com/k-alvarezr/UniEat---iOS/issues/43), [#48 Spanish comments](https://github.com/k-alvarezr/UniEat---iOS/issues/48), [backend #15](https://github.com/EstebanRojas01/UniEat---iOS-Back/issues/15) |
 | Both | [#39 documentation](https://github.com/k-alvarezr/UniEat---iOS/issues/39), [#44 device validation, ethics video and delivery](https://github.com/k-alvarezr/UniEat---iOS/issues/44) |
 
 Baseline: Juan's storage [PR #40](https://github.com/k-alvarezr/UniEat---iOS/pull/40), concurrency
@@ -29,7 +29,7 @@ Backend #16 is stacked on the still-required [preparation #13](https://github.co
 Review/merge #13 before #16, apply migrations in order, deploy `api-v1`, and then distribute the app and dashboard.
 A passing PR does not deploy the service or supply device evidence. Juan's remaining issues stay assigned to him.
 Juan's newer feed-loading fix [#47](https://github.com/k-alvarezr/UniEat---iOS/pull/47), commit `ebdf3a7`,
-is also included in the proposed Sprint 3 branch: a cached view being refreshed says “Actualizando menús…”
+is now merged into `main` and included in the proposed Sprint 3 branch: a cached view being refreshed says “Actualizando menús…”
 while the request is pending. His original branch and authorship are preserved.
 
 ## 2. Feature inventory
@@ -116,7 +116,7 @@ Observer updates propagate shared session, feed and connectivity changes without
 |---|---|---|
 | Kevin: bounded child tasks | `FeedImageStore.prefetch`, `withTaskGroup`, up to four children; ImageIO processing in utility detached task; cancellation when account/feed changes | Overlap I/O while bounding network pressure and keeping image decoding off the UI actor |
 | Kevin: persistence actor | `LocalContentService` constructs `LocalContentStore` (`@ModelActor`) on utility executor; own ModelContext on the shared container, Sendable results returned to MainActor | Serialize database work without passing mutable SwiftData objects between actors |
-| Juan: existing concurrent detail and account work | `async let` cached detail/network and account/establishments; detached utility detail/draft file reads retained from #41 | Display cached detail during network wait and overlap independent reads; remaining dedup/cancellation work in #31 |
+| Juan: existing concurrent detail and account work | `async let` cached detail/network and account/establishments; detached utility detail/draft file reads retained from #41; issue #31 is closed | Display cached detail during network wait and overlap independent reads; explain the implemented scopes/cancellation and verify them during device review |
 | Shared reporting | Bounded TaskGroup retry with session preflight; database acknowledgements remain on its owner actor | Preserve identity, user isolation and pending work through failures |
 
 | Storage | Data and scope | Rationale |
@@ -167,11 +167,14 @@ are initial policies; device measurements have not been performed.
 ## 7. Verification and evidence register
 
 Backend automated validation passed: **37 domain tests, 26 API integration tests and 32 pgTAP assertions**,
-including previous regressions ([CI run](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/40998881153)).
+including previous regressions ([final backend CI run](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41000701116)).
 The BQ-08 fixtures are synthetic, transaction-rolled-back tests; they are not user evidence.
-iOS CI runs core decisions, simulator build and application XCTest, including migration, user boundaries,
-TTL, offline filtering, pilot visibility and bounded thumbnail processing. Final PR checks are the source of
-the current result: [iOS #45 checks](https://github.com/k-alvarezr/UniEat---iOS/pull/45/checks).
+iOS final CI passed **12 core tests, the simulator build and 22 application XCTest tests** on commit
+`e339de7`, including migration, user boundaries, TTL, offline filtering, pilot visibility, cached-first loading,
+cached-to-live exposure and bounded thumbnail processing
+([CI run](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41001226154)).
+Both Sprint 3 PRs are ready for review. [iOS #45 checks](https://github.com/k-alvarezr/UniEat---iOS/pull/45/checks)
+remain the source of the latest result if new commits are added.
 
 | Required evidence | Who records it | Status / destination |
 |---|---|---|
