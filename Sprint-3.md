@@ -2,8 +2,9 @@
 
 This page tracks the iOS subgroup (Kevin Álvarez and Juan Esteban Rojas) and its changes to the shared
 backend. [Sprint 2](../wiki/Sprint-2) remains the historical record, including Android contributions.
-The Android subgroup must add its own Sprint 3 implementation and evidence; iOS changes do not establish
-completion for Android. Code, automated checks, real-device evidence and pilot results are recorded separately.
+The Android subgroup (Camilo Molina, Samuel Rozen and Juan José Murillo) records its Sprint 3 work in the
+**Android** subsection of each section below; iOS changes do not establish completion for Android, and Android
+changes do not establish completion for iOS. Code, automated checks, real-device evidence and pilot results are recorded separately.
 
 Integrated iOS baseline: `67a3519` (#45 and Juan's #47/#49/#51). Integrity corrections and performance
 improvements are under review in #52/#53; complete per-screen offline recovery and a bounded local-filter
@@ -68,6 +69,23 @@ Juan's newer feed-loading fix [#47](https://github.com/k-alvarezr/UniEat---iOS/p
 is merged into `main` and retained in the optimization branches: a cached view being refreshed says “Actualizando menús…”
 while the request is pending. His original branch and authorship are preserved.
 
+### Android: plan and ownership
+
+[Android repository](https://github.com/cmolina12/UniEat-Android) ·
+[Sprint 3 milestone](https://github.com/cmolina12/UniEat-Android/milestone/2) ·
+[Sprint 3 Kanban](https://github.com/users/cmolina12/projects/3). Each feature is developed on its own branch
+and integrated through a pull request; issues carry the owner's name in the title and are assigned to that owner.
+
+| Owner | Android issues |
+|---|---|
+| Camilo | BQ-10 [#41](https://github.com/cmolina12/UniEat-Android/issues/41) [#42](https://github.com/cmolina12/UniEat-Android/issues/42) [#43](https://github.com/cmolina12/UniEat-Android/issues/43) [#44](https://github.com/cmolina12/UniEat-Android/issues/44) (A/B variant [#38](https://github.com/cmolina12/UniEat-Android/issues/38)–[#40](https://github.com/cmolina12/UniEat-Android/issues/40) dropped, see §3), local storage [#47](https://github.com/cmolina12/UniEat-Android/issues/47), multithreading [#48](https://github.com/cmolina12/UniEat-Android/issues/48), caching [#49](https://github.com/cmolina12/UniEat-Android/issues/49), eventual connectivity in his views [#75](https://github.com/cmolina12/UniEat-Android/issues/75). All closed. |
+| Samuel | Sprint 3 BQ [#50](https://github.com/cmolina12/UniEat-Android/issues/50). Open. |
+| Juan José | Sprint 3 BQ [#51](https://github.com/cmolina12/UniEat-Android/issues/51), BQ-11 backend and dashboard [#79](https://github.com/cmolina12/UniEat-Android/issues/79) [#80](https://github.com/cmolina12/UniEat-Android/issues/80), BQ-06 measured wait [#81](https://github.com/cmolina12/UniEat-Android/issues/81), storage [#82](https://github.com/cmolina12/UniEat-Android/issues/82), multithreading [#83](https://github.com/cmolina12/UniEat-Android/issues/83), caching [#84](https://github.com/cmolina12/UniEat-Android/issues/84), connectivity [#85](https://github.com/cmolina12/UniEat-Android/issues/85), wiki [#86](https://github.com/cmolina12/UniEat-Android/issues/86). Open. |
+| Team | Strategy inventory [#45](https://github.com/cmolina12/UniEat-Android/issues/45), connectivity in every feature [#46](https://github.com/cmolina12/UniEat-Android/issues/46), wiki [#52](https://github.com/cmolina12/UniEat-Android/issues/52)–[#54](https://github.com/cmolina12/UniEat-Android/issues/54), ethics video [#55](https://github.com/cmolina12/UniEat-Android/issues/55), real device [#56](https://github.com/cmolina12/UniEat-Android/issues/56), Firebase APK [#57](https://github.com/cmolina12/UniEat-Android/issues/57), Bloque Neón [#58](https://github.com/cmolina12/UniEat-Android/issues/58). |
+
+Camilo's Sprint 3 pull requests: [#61](https://github.com/cmolina12/UniEat-Android/pull/61)–[#74](https://github.com/cmolina12/UniEat-Android/pull/74), [#76](https://github.com/cmolina12/UniEat-Android/pull/76), [#77](https://github.com/cmolina12/UniEat-Android/pull/77), [#78](https://github.com/cmolina12/UniEat-Android/pull/78) in Android and [backend #9](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/9)–[backend #12](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/12) in the
+shared backend. Samuel's and Juan José's Sprint 3 work is recorded by them in their issues above.
+
 ## 2. Feature inventory
 
 | Feature carried from Sprint 2 | Sprint 3 behavior / owner |
@@ -84,6 +102,27 @@ while the request is pending. His original branch and authorship are preserved.
 | Establishment request, approval and role administration | Existing server-authorized flows retained; no offline approval or permission inference |
 | Admin dashboard and restaurant metrics | One shared dashboard/pipeline, role-scoped restaurant metrics retained; Kevin adds BQ-08 to iOS and HTML; Juan adds BQ-07 through separate tasks |
 | Offline and insufficient-wait states | Per-feature recovery described below; no replacement of unknown waits by zero |
+
+### Android: feature inventory
+
+Sprint 2 features (see [Sprint 2 §2](../wiki/Sprint-2#android-functionality)) are all retained. Sprint 3 additions
+and changes by Camilo:
+
+| Feature | Sprint 3 behavior | PR |
+|---|---|---|
+| Account creation | Register from the login screen, with the same validation rules as iOS | [#61](https://github.com/cmolina12/UniEat-Android/pull/61) |
+| Establishment photos | Coil-loaded photos in the feed cards and the detail, with a placeholder when missing | [#64](https://github.com/cmolina12/UniEat-Android/pull/64) |
+| Validity in the feed | "Vence a las HH:MM" on each card; clearer diet text | [#65](https://github.com/cmolina12/UniEat-Android/pull/65) |
+| Restaurant flow (as in iOS) | Publicar (create, edit, close a menu), Mis establecimientos (request an establishment with a map pin), Admin (approve requests, change roles) | [#66](https://github.com/cmolina12/UniEat-Android/pull/66) |
+| BQ-10 "No encontré el local" | New report kind from the report sheet and a link in the location card; BQ-10 card in Rendimiento | [#67](https://github.com/cmolina12/UniEat-Android/pull/67), [#68](https://github.com/cmolina12/UniEat-Android/pull/68) |
+| Offline report queue | Reports made without signal are stored and sent automatically when it returns | [#69](https://github.com/cmolina12/UniEat-Android/pull/69) |
+| Offline Rendimiento, Perfil, Publicar, Mis establecimientos, Admin | Last result saved with its time; drafts kept; network-only actions disabled with a reason | [#70](https://github.com/cmolina12/UniEat-Android/pull/70)–[#74](https://github.com/cmolina12/UniEat-Android/pull/74) |
+| Recent menu details in memory | A menu opened again appears at once and refreshes in the background | [#76](https://github.com/cmolina12/UniEat-Android/pull/76) |
+| Emulator test fixes | Rendimiento ignores outdated period responses; Publicar says what is missing and allows cancelling an edit; a double tap no longer opens the detail twice | [#77](https://github.com/cmolina12/UniEat-Android/pull/77) |
+| Slow network | Shorter timeouts; the saved copy is shown with "Actualizando…" while the request is pending | [#78](https://github.com/cmolina12/UniEat-Android/pull/78) |
+
+Feed, filters, recommendation and BQ-06 (Juan José) and login, session, profile and BQ-01 (Samuel) are carried from
+Sprint 2; their Sprint 3 changes are tracked in their issues in §1.
 
 ## 3. Business questions
 
@@ -142,6 +181,37 @@ Technical contract, deployment and SQL/test definitions:
 [backend design](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/docs/sprint3-bq08.md).
 There are no production pilot results claimed on this page.
 
+### Android business questions
+
+| BQ | Author / type | Rationale and status |
+|---|---|---|
+| **BQ-10: Entrance Information Presentation** | Camilo / **Type 3** (feature analysis), [Sprint 1 §6.3](../wiki/Sprint-1#bq-10--entrance-information-presentation) | Do establishments with complete location references (pin, photo and entrance description) get more reported arrivals and fewer "couldn't find it" reports than establishments missing at least one? It evaluates whether the location card (BQ-05, Sprint 2) actually helps students reach the place. **Implemented end to end.** |
+| Samuel's Sprint 3 BQ | Samuel | Tracked in [#50](https://github.com/cmolina12/UniEat-Android/issues/50). |
+| **BQ-11: Attention by Food Category and Price Range** | Juan José / Type 4, [Sprint 1 §6.4](../wiki/Sprint-1#bq-11--attention-by-food-category-and-price-range) | Tracked in [#51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80). |
+
+#### BQ-10 pipeline and design decision
+
+Sprint 1 defined BQ-10 as a controlled pilot (map and photo versus address only). Before building it, the production
+coverage was checked ([#44](https://github.com/cmolina12/UniEat-Android/issues/44)): too few establishments had both a pin and a photo to split users into two variants,
+and hiding the map from half the users would look like a defect to anyone testing the app. BQ-10 was therefore
+implemented as an **observational** comparison between establishments that already differ in completeness; nothing
+is hidden from any user. The variant issues [#38](https://github.com/cmolina12/UniEat-Android/issues/38)–[#40](https://github.com/cmolina12/UniEat-Android/issues/40) were closed as not planned.
+
+1. **Event.** The student taps "No encontré el local" in the report sheet or the location card. The app sends
+   `POST /reports` with kind `not_found` ([#67](https://github.com/cmolina12/UniEat-Android/pull/67)); offline, the report waits in the Room queue ([#69](https://github.com/cmolina12/UniEat-Android/pull/69)).
+   Arrivals come from the existing "¿Ya llegaste? / Sí, llegué" prompt (`arrival` event).
+2. **Storage and contract.** The backend accepts `not_found` as an observation, not as a pending menu correction
+   ([backend #9](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/9)).
+3. **Aggregation in PostgreSQL.** `location_completeness_snapshot(p_days)` classifies each establishment with a visible
+   menu in the period as complete or incomplete, and counts location opens, arrivals, not-found reports and the
+   not-found share per group ([backend #9](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/9), [backend #10](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/10)). Endpoint `GET /location-completeness`.
+4. **Visualization.** BQ-10 card in Android Rendimiento (admins see both groups; restaurants also see what their
+   establishment is missing) and a BQ-10 section in the shared HTML dashboard ([backend #11](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/11)). A notice is shown when a
+   group has too few observations; the app only formats the numbers the server computes.
+
+No production results are claimed: the demo catalog has 6 complete and 2 incomplete establishments, and the counts
+come from testing.
+
 ## 4. Architecture, threading and local storage
 
 `AppStore` composes dependencies and navigation. Feature ViewModels own presentation actions/state;
@@ -170,6 +240,28 @@ saved content without deleting its reports. Automatic expiration retains owner-s
 Manual sign-out keeps Juan's warning/confirmation, attempts submissions and forgets indicated
 reports/feed/detail/draft/events; bookmarks remain. #52 captures identity before waiting, rechecks it after,
 revokes old work, serializes cleanup and waits before another login. Cleanup failures are visible.
+
+### Android: multithreading and local storage
+
+Multithreading uses Kotlin coroutines. The rule followed everywhere: disk and network work runs on
+`Dispatchers.IO`; state for Compose is updated from `viewModelScope`, which runs on Main.
+
+| Owner / strategy | Location | Why |
+|---|---|---|
+| Camilo: nested coroutines on IO | [PerformanceViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/performance/PerformanceViewModel.kt): `viewModelScope.launch` → `withContext(io)` → four `async` requests (dashboard, BQ-01 feed loads, BQ-05, BQ-10) awaited together | The four requests are independent; in parallel the tab waits for the slowest one instead of the sum. The previous job is cancelled when the period changes, so a late answer cannot overwrite the new period ([#77](https://github.com/cmolina12/UniEat-Android/pull/77)) |
+| Camilo: one coroutine on IO, result on Main | [ReportQueue.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/ReportQueue.kt), [PerformanceSnapshots.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/PerformanceSnapshots.kt), [OfflineStore.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/OfflineStore.kt): `withContext(Dispatchers.IO)` for every read/write; the caller resumes on Main | File and database access must never block the UI thread |
+| Camilo: background work with constraints | [ReportFlushWorker.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/ReportFlushWorker.kt): WorkManager `CoroutineWorker`, `NetworkType.CONNECTED`, exponential backoff from 30 s, unique work (`KEEP`) | Sends queued reports when the signal returns, even if the app was closed; one worker at a time |
+| Camilo: serialized file access | `FileOfflineStore`: one `Mutex` around every file operation | A draft saved while the screen also reads it never sees a half-written file |
+| Samuel, Juan José | Their strategies are tracked in their issues ([#83](https://github.com/cmolina12/UniEat-Android/issues/83) for Juan José) | |
+
+| Storage (Camilo) | Data and scope | Rationale |
+|---|---|---|
+| **Relational, Room** | [PendingReport.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/PendingReport.kt): `pending_reports` table with the report, its menu version and the time it was observed | A report made in a basement is not lost; it is sent later with the version the student actually saw. Rows survive a process restart ([#69](https://github.com/cmolina12/UniEat-Android/pull/69)) |
+| **Preferences, DataStore** (`unieat_settings`) | [PerformancePreferences.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/PerformancePreferences.kt): Rendimiento period (7/28). [ProfileCache.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/ProfileCache.kt): last `GET /me` for the signed-in user id | Small key-value settings. The saved profile keeps the role, the tabs and the role sections when the app is opened offline ([#70](https://github.com/cmolina12/UniEat-Android/pull/70), [#71](https://github.com/cmolina12/UniEat-Android/pull/71)) |
+| **Files, app-private JSON** | `PerformanceSnapshots`: last dashboard per role and period. [OfflineStore.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/local/OfflineStore.kt): last lists and drafts of Publicar, Mis establecimientos and Admin | Larger structured results. Each file is written to a temporary file and moved over the old one (atomic), so a crash never leaves a damaged copy ([#70](https://github.com/cmolina12/UniEat-Android/pull/70), [#72](https://github.com/cmolina12/UniEat-Android/pull/72)) |
+
+Everything is account-scoped and deleted on sign-out. A file that cannot be read (damaged or from an older model)
+counts as "nothing saved" instead of crashing.
 
 ## 5. Eventual connectivity by feature
 
@@ -201,6 +293,39 @@ clock offset; #52 restores monotonic elapsed time without broad clock notificati
 advances from server time with uptime during the process; a cold offline launch estimates elapsed time from
 the saved reference/local clock, so copies stay identified until resynchronization.
 
+### Android: eventual connectivity by view (Camilo)
+
+Connectivity is observed with [ConnectivityMonitor](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/network/ConnectivityMonitor.kt): a system network
+callback exposed as a `Flow`, which counts as online only a network with **validated** internet (a Wi-Fi without
+internet is offline). Every view reacts to it: when the signal returns it reloads by itself and re-enables its
+buttons. Each view has its own message and behavior; there is no single generic "no connection" screen.
+
+| View / scenario | Strategy (class 15) | Behavior without signal and recovery | PR |
+|---|---|---|---|
+| Feed and Elige por mí, signal lost after loading | Network falling back to cache; cached on network response | The last feed for those filters is shown with "Sin conexión · menús guardados a las HH:MM"; expired menus are removed using the server clock | Sprint 2, [#78](https://github.com/cmolina12/UniEat-Android/pull/78) |
+| Menu detail and location card | Cache then network (recent details, see §6); network falling back to cache (menu taken from the saved feed) | The menu is shown from the saved copy with its save time; the address, entrance description and GPS walking distance work offline. A closed or expired menu is never shown again | [#34](https://github.com/cmolina12/UniEat-Android/pull/34), [#76](https://github.com/cmolina12/UniEat-Android/pull/76) |
+| Report sheet, including "No encontré el local" | Queued write (Room + WorkManager) | The report is accepted and the student is told it will be sent; the detail shows "N reporte(s) esperando señal". Sent automatically when the signal returns | [#69](https://github.com/cmolina12/UniEat-Android/pull/69) |
+| Rendimiento (BQ-05, BQ-10) | Network falling back to cache; cached on network response | Last result for that role and period with "datos guardados a las HH:MM"; without a copy, an explicit message instead of an endless spinner | [#70](https://github.com/cmolina12/UniEat-Android/pull/70) |
+| Perfil and the app tabs, cold start offline | Cache (last `GET /me`) | Role, tabs and the admin/restaurant sections open; actions that need the server are disabled in gray with the reason | [#71](https://github.com/cmolina12/UniEat-Android/pull/71), [#73](https://github.com/cmolina12/UniEat-Android/pull/73), [#74](https://github.com/cmolina12/UniEat-Android/pull/74) |
+| Publicar | Saved lists + draft on disk; publish/close are **network only** | The form is saved while typing (debounced) and restored; the buttons explain that publishing needs signal. A publication creates a new version, so sending it hours later could overwrite a newer one (anti-pattern of delayed conflicting writes) | [#72](https://github.com/cmolina12/UniEat-Android/pull/72), [#77](https://github.com/cmolina12/UniEat-Android/pull/77) |
+| Mis establecimientos | Saved list + request draft with its pin; send is **network only** | The request and the pin are kept; "Buscar dirección" points to the GPS, which works offline | [#72](https://github.com/cmolina12/UniEat-Android/pull/72), [#74](https://github.com/cmolina12/UniEat-Android/pull/74) |
+| Admin (requests, roles) | Saved lists; approve and change role are **network only** | Lists are readable with their save time; a missing list is not shown as an empty list. Privileged changes require a fresh server answer | [#72](https://github.com/cmolina12/UniEat-Android/pull/72) |
+| Login | Network only | The typed fields are kept and the message says that signing in needs internet | Sprint 2 |
+| Sign-out offline | Local clean-up | All saved copies, drafts and the queue are deleted even without signal | [#72](https://github.com/cmolina12/UniEat-Android/pull/72) |
+
+#### Basement, elevator and Q-building scenarios
+
+| Test | What happens in UniEat Android |
+|---|---|
+| **Basement** (no signal at all, cold start) | Profile and tabs from DataStore; feed, detail, Rendimiento and the restaurant/admin lists from their saved copies with their time; reports queued |
+| **Elevator** (signal lost in the middle of a load) | The request fails or times out and the view falls back to its saved copy; when the signal returns the view reloads by itself and queued reports are sent |
+| **Q building** (weak, slow signal) | Connect 5 s, between packets 8 s, whole request 10 s ([ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt)). While a request is pending, the feed, the detail and Rendimiento already show the saved copy with "Actualizando… · mientras tanto, menús guardados a las HH:MM" instead of a spinner ([#78](https://github.com/cmolina12/UniEat-Android/pull/78)) |
+
+Screenshots of each scenario: _pending_.
+
+The feed, filter and recommendation views of Juan José and the login/profile views of Samuel keep the Sprint 2
+behavior listed above; their Sprint 3 connectivity work is tracked in [#85](https://github.com/cmolina12/UniEat-Android/issues/85) and [#46](https://github.com/cmolina12/UniEat-Android/issues/46).
+
 ## 6. Caching policies
 
 | Cache / owner | Parameters and invalidation | Justification |
@@ -219,6 +344,17 @@ In #53, rows retain identity and exposure tasks change with analytical context. 
 visible during refresh, including valid empty results; disk is read when recovery is needed. Server results
 render before persistence. Catalog freshness survives relaunch, unfiltered feed responses are reused, and
 catalog warm-up does not download all photos. Publishing invalidates memory/catalog freshness.
+
+### Android caching policies (Camilo)
+
+| Cache | Parameters and invalidation | Justification |
+|---|---|---|
+| **Coil** image cache | Memory and disk cache of the library for establishment photos in the feed and the detail | Photos are the heaviest content; scrolling back or opening the detail does not download them again ([#64](https://github.com/cmolina12/UniEat-Android/pull/64)) |
+| **`LruCache`** ([MenuDetailCache](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/cache/MenuDetailCache.kt)) | `androidx.collection.LruCache<String, Entry>`, up to **20** menu details, key = menu id. A menu that returns 410 (closed/expired) is removed; cleared on sign-out | A student compares a few menus going back and forth. 20 details are far below 1 MB and cover one lunch decision. LRU keeps the ones being compared and evicts the oldest. Access is synchronized, so it is safe from any coroutine ([#76](https://github.com/cmolina12/UniEat-Android/pull/76)) |
+| **`SparseArrayCompat`** in [PerformanceViewModel](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/performance/PerformanceViewModel.kt) | Int key = period in days (7 or 28), value = last dashboard for that period; replaced on every successful load | Int keys without autoboxing and two entries at most, so a `HashMap<Integer, …>` would waste memory. Switching back to a period is instant ([#76](https://github.com/cmolina12/UniEat-Android/pull/76)) |
+
+The disk copies of §4 (feed, Rendimiento, lists) survive a process restart; the in-memory caches above only make
+the current session faster and are never presented as live data.
 
 ## 7. Verification and evidence register
 
@@ -276,3 +412,22 @@ Record evidence before the deadline and verify link permissions. The PDFs remain
 this page documents implementation and outstanding delivery work, not a completed viva voce or submission.
 Detailed iOS rationale and review scenarios:
 [implementation notes under review](https://github.com/k-alvarezr/UniEat---iOS/blob/fix/sprint3-offline-screen-coverage/docs/sprint3.md).
+
+### Android verification and evidence
+
+All 254 Android JVM unit tests pass on `main` after [#78](https://github.com/cmolina12/UniEat-Android/pull/78) (`./gradlew testDebugUnitTest`). They include the offline
+store and DataStore round trips, the report queue, offline Profile/Publicar/Admin states, LRU eviction order and
+removal on 410, the SparseArray period switch, the outdated-period race, and timeouts treated as offline. The
+backend BQ-10 function, endpoint and the demo-menu refresh are covered by the [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions).
+
+Camilo's views were tested on the emulator with the student, restaurant and admin accounts (airplane mode, cold
+start offline, rotation, process death, mock GPS, denied location permission, sign-out offline); results are in
+each PR. The demo menus are renewed by pg_cron ([backend #12](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/12)) so the catalog stays valid for the TAs.
+
+| Required evidence | Who | Status |
+|---|---|---|
+| Real Android device run | Team | [#56](https://github.com/cmolina12/UniEat-Android/issues/56), pending |
+| Screenshots of the offline scenarios above | Camilo | [#53](https://github.com/cmolina12/UniEat-Android/issues/53), pending |
+| APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
+| Samuel's and Juan José's BQs and strategies | Each author | [#50](https://github.com/cmolina12/UniEat-Android/issues/50), [#51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
+| Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
