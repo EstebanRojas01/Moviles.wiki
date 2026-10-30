@@ -6,8 +6,8 @@ The Android subgroup must add its own Sprint 3 implementation and evidence; iOS 
 completion for Android. Code, automated checks, real-device evidence and pilot results are recorded separately.
 
 Integrated iOS baseline: `67a3519` (#45 and Juan's #47/#49/#51). Integrity corrections and performance
-improvements are under review in #52/#53. Backend code is on `main` through direct commits/push;
-deployment and human evidence are separate steps.
+improvements are under review in #52/#53. Backend code is on `main` through direct commits/push.
+The shared Supabase environment was deployed and verified on 30 October; human evidence remains pending.
 
 ## 1. Plan, ownership and integration
 
@@ -46,8 +46,13 @@ feed/images and is stacked on #52. Integrate #52 first, then update #53's base t
 
 Backend PR #13/#16 were closed after adopting direct commits/push to `main`; their code was retained.
 Subsequent backend corrections are integrated in `bb7bd6d`. There is no backend PR acceptance dependency.
-Apply migrations in order and deploy `api-v1` before distributing the updated app/dashboard. A push or
-passing CI does not deploy Supabase or supply device evidence. Juan's remaining issues stay assigned to him.
+The shared `unieat-dev` Supabase environment now has all 12 migrations and `api-v1` version **12**
+(`ACTIVE`, revision `e269969`, deployed 30 October at 07:43 America/Bogota). Its Supabase client is
+pinned to the already tested version 2.117.2.
+Juan's BQ-10 and demo-refresh objects were already present and were verified before reconciling their
+migration history. New report-retry/BQ-08 migrations were applied after a transaction-rolled-back rehearsal.
+[Deployment record](https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/main/docs/supabase-deployment-2026-10-30.md)
+contains the deployed revision and checks. Juan's remaining issues stay assigned to him.
 Juan's newer feed-loading fix [#47](https://github.com/k-alvarezr/UniEat---iOS/pull/47), commit `ebdf3a7`,
 is merged into `main` and retained in the optimization branches: a cached view being refreshed says “Actualizando menús…”
 while the request is pending. His original branch and authorship are preserved.
@@ -198,7 +203,17 @@ Backend `bb7bd6d` passed **37 domain tests, 6 dashboard-script race tests, 26 AP
 ([CI run](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41029192864)). It skips redundant
 quota reads on identified retries, parallelizes independent lookups after quota checks and prevents late
 dashboard responses/token renewals from restoring a previous period/session. No SQL/BQ definitions changed.
+The deployed revision `e269969` passed the same complete suite after pinning its dependency
+([deployment CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41057175825)).
 The BQ-08 fixtures are synthetic, transaction-rolled-back tests; they are not user evidence.
+
+The shared Supabase project was checked after deployment: **17 remote HTTP checks passed**, including
+real Auth sign-in, automatic feed/detail, JWT rejection, role enforcement and BQ-08 consent/platform validation.
+The temporary diagnostic identity was removed. SQL checks verified RLS, private RPC grants, stable retries,
+report timestamp preservation and suppressed empty-pilot rates; probe assignments were rolled back.
+Existing profile/menu/report/event counts were preserved. Juan's two demo cron jobs remain active and
+their latest runs succeeded. No invalid public indexes or public tables without RLS were found.
+There are zero pilot assignments; this is deployment evidence, not an efficacy result.
 iOS #52 (`496d67d`) passed **12 core tests, simulator build and 37 application XCTest tests**
 ([CI run](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41030639676)), including monotonic/cold
 clock, session cleanup, late writes, draft durability, partial event acknowledgements and prior regressions.
@@ -214,7 +229,7 @@ stable exposure context and the previous integrity regressions. Both #52/#53 are
 | Real iPhone: detail/report/publish recovery and partner's concurrency/cache strategies | Juan | Pending his remaining tasks and device evidence |
 | Cross-review of clock/session/draft/feed/image corrections and iPhone regression matrix | Juan | [#59](https://github.com/k-alvarezr/UniEat---iOS/issues/59), pending authentic results |
 | Instruments: cold/warm cache, requests/bytes, disk, memory and UI work | Juan | [#60](https://github.com/k-alvarezr/UniEat---iOS/issues/60), pending measurements; no speedup percentages claimed |
-| Real pilot control/treatment and same-period iOS/HTML dashboard | Both | Pending deployment and voluntary participants; no efficacy claim yet |
+| Real pilot control/treatment and same-period iOS/HTML dashboard | Both | Backend deployed/verified; voluntary participants and real outcomes pending; no efficacy claim yet |
 | Readable screenshots for each implemented strategy/view | Each author | Pending real captures; no substitute mockups |
 | Six-minute ethics video | Team | Pending recording, accessible link and course-rubric verification |
 | Cross-explanation of partner's code | Both | Rehearse actor ownership, TaskGroup, persistence, cache invalidation and per-view failure recovery |
