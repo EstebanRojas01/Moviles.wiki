@@ -165,17 +165,14 @@ assignment infrastructure can be reused, but its availability does not implement
 ### BQ-08 pipeline and definitions
 
 ```mermaid
-flowchart LR
-    Consent[Voluntary opt-in in Profile] --> Assign[Server session assignment]
-    Assign --> A[(experiment_assignments)]
-    A --> UI[Control hides wait / treatment shows wait]
-    UI --> Queue[Local events with exposure metadata]
-    Queue --> API[events/batch validates identity and assignment]
-    API --> E[(interaction_events)]
-    Report[Long-line report with observedAt] --> R[(community_reports)]
-    A --> SQL[bq08_snapshot]
-    E --> SQL
-    R --> SQL
+flowchart TD
+    Consent[Voluntary opt-in in Profile] --> Assign[Server assigns control or treatment]
+    Assign --> UI[App records live exposure and selection]
+    UI --> Sync[Local queue and authenticated API]
+    Report[Report with original observedAt] --> Sync
+    Assign --> DB[(Shared PostgreSQL database)]
+    Sync --> DB
+    DB --> SQL[bq08_snapshot: complete 10-minute follow-up]
     SQL --> Dash[Existing iOS and HTML dashboard]
 ```
 
