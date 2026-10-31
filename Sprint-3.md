@@ -89,7 +89,7 @@ and integrated through a pull request; issues carry the owner's name in the titl
 
 Camilo's Sprint 3 pull requests: [#61](https://github.com/cmolina12/UniEat-Android/pull/61)–[#74](https://github.com/cmolina12/UniEat-Android/pull/74), [#76](https://github.com/cmolina12/UniEat-Android/pull/76), [#77](https://github.com/cmolina12/UniEat-Android/pull/77), [#78](https://github.com/cmolina12/UniEat-Android/pull/78) in Android and [backend #9](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/9)–[backend #12](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/12) in the
 shared backend. Samuel's Sprint 3 pull request: [#106](https://github.com/cmolina12/UniEat-Android/pull/106) (BQ-13 pilot, storage, concurrency, cache policies, connectivity-aware login).
-Juan José's Sprint 3 work is recorded in his issues above.
+Juan José's Sprint 3 work is recorded in his issues above. Juan José's measured-wait storage, concurrency, caching and connectivity work is merged into `main` and described in §2, §4, §5 and §6.
 
 #### Android: changes after the Sprint 2 feedback
 
@@ -163,6 +163,14 @@ Sprint 3 additions and changes by Samuel (login, session, profile and BQ-01 are 
 | Connectivity-aware login and sign-up | Offline, the button is disabled with a notice before sending; fields are kept; the notice clears when the signal returns | [#106](https://github.com/cmolina12/UniEat-Android/pull/106) |
 
 Feed, filters, recommendation and BQ-06 (Juan José) are carried from Sprint 2; his Sprint 3 changes are tracked in his issues in §1.
+
+Sprint 3 additions by Juan José:
+
+| Feature | Sprint 3 behavior | Issue |
+|---|---|---|
+| BQ-06 measured wait | After "Sí, llegué" the arrival time is saved. While it is fresh (45 min) the detail shows "Ya me atendieron"; tapping it computes the wait in whole minutes (1–45, anything outside is discarded) and stores it as a pending report | [#81](https://github.com/cmolina12/UniEat-Android/issues/81) |
+| Pending wait report | The next time a menu detail opens, the pending measurement is sent as a `long_line` report with `observedWaitMinutes`; a short message confirms it | [#85](https://github.com/cmolina12/UniEat-Android/issues/85) |
+| "Elige por mí" pick cache | The option already chosen for a position is reused instead of sorting the list again | [#84](https://github.com/cmolina12/UniEat-Android/issues/84) |
 
 ## 3. Business questions
 
@@ -416,7 +424,9 @@ Multithreading uses Kotlin coroutines. The rule followed everywhere: disk and ne
 | Samuel: fire-and-forget recording on IO | `FeedViewModel` launches `startPilotLoad` without awaiting it; `CachePilot.save` uses `withContext(io)` | Recording never delays the render it measures, and Room never runs on Main |
 | Samuel: background upload with constraints | [CachePilotUpload.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/pilot/CachePilotUpload.kt): `CachePilotUploadWorker` (`CoroutineWorker`), `NetworkType.CONNECTED`, exponential backoff from 30 s, unique work `unieat-cache-pilot-flush` (`KEEP`); at launch `startCachePilot()` closes finished visits without needing network | Visits are sent even if the app was closed; closing does not wait for the network-constrained job |
 | Samuel: fifth parallel `async` | `PerformanceViewModel.load`: BQ-13 summary requested together with Camilo's four requests (admin only) | The tab still waits for the slowest request, not the sum |
-| Juan José | Tracked in [#83](https://github.com/cmolina12/UniEat-Android/issues/83) | |
+| Juan José: three `async` reads awaited together | [WaitMeasurementViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/wait/WaitMeasurementViewModel.kt): `finishMeasurement` launches on `Dispatchers.IO` and starts `async` reads of arrival time, menu id and version, then awaits them. The children inherit IO from the parent `launch` | Structured concurrency: if one read fails, the parent cancels the other two. The time gain is small because DataStore keeps preferences in memory after the first read ([#83](https://github.com/cmolina12/UniEat-Android/issues/83)) |
+| Juan José: one coroutine on IO, result on Main | `tryAgain` reads the pending report, sends it and deletes it inside one `launch(Dispatchers.IO)`, then `withContext(Dispatchers.Main)` shows a Toast | Replaces two nested coroutines joined by a callback. Disk and network stay off the UI thread, and the Toast runs on Main as Android requires |
+| Juan José: `Mutex` around check-then-write | `refreshCanFinish`, `saveArrivalVM` and `finishMeasurement` run their cache and DataStore steps inside `cacheMutex.withLock` | `LruCache` is thread-safe per call, but "look up, read DataStore, store" is three steps. Without the lock, a stale "no arrival" could be cached right after an arrival was saved and "Ya me atendieron" would not appear. `Mutex` and not `synchronized`, because the block suspends |
 
 | Storage (Camilo) | Data and scope | Rationale |
 |---|---|---|
@@ -558,6 +568,15 @@ no screenshot upload is imposed as an acceptance criterion here.
 The feed, filter and recommendation views of Juan José keep the Sprint 2 behavior listed above; his Sprint 3
 connectivity work is tracked in [#85](https://github.com/cmolina12/UniEat-Android/issues/85) and [#46](https://github.com/cmolina12/UniEat-Android/issues/46).
 
+### Android: eventual connectivity by view (Juan José)
+
+| View / scenario | Strategy (class 15) | Behavior without signal and recovery | Issue |
+|---|---|---|---|
+| "Ya me atendieron" in the menu detail (BQ-06 measured wait) | Local first (DataStore); the report is a queued write retried when a detail opens | Confirming arrival and tapping "Ya me atendieron" need no signal: the arrival time and the measured minutes are saved on the phone. When a menu detail opens, the pending measurement is sent as a `long_line` report with `observedWaitMinutes`; on success it is deleted and the Toast "Tu medición de espera se envió" appears. If the request fails (`ApiException`, for example offline) it stays saved for the next attempt | [#85](https://github.com/cmolina12/UniEat-Android/issues/85) |
+| Basement or elevator while waiting in line | Local first (DataStore) | The app can be closed while waiting: the arrival survives in DataStore for 45 minutes, so "Ya me atendieron" is offered again when the detail is reopened, even from the saved copy | [#82](https://github.com/cmolina12/UniEat-Android/issues/82) |
+
+Limits: one pending measurement is kept at a time (a new one replaces it), and there is no WorkManager job, so it is retried when a detail opens, not in the background.
+
 ## 6. Caching policies
 
 ### iOS: actual structures, parameters and decisions
@@ -597,6 +616,13 @@ prefetch every photo or count as a user's BQ-03 query.
 |---|---|---|
 | **Feed cache policy as a Strategy** ([FeedCachePolicy.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/repository/FeedCachePolicy.kt)) | `CacheThenNetwork` (copy while loading and when offline) or `NetworkOnly` (neither); chosen by `FeedCachePolicy.of(variant)`. Non-participants get `CacheThenNetwork` | The only thing the BQ-13 pilot changes; `FeedViewModel` has no branches per group, so both variants run the same code ([#94](https://github.com/cmolina12/UniEat-Android/issues/94)) |
 | **TTL 24 h** on the saved feed | `FeedCachePolicy.MAX_COPY_AGE`; an older copy is ignored and the copy age is sent to the pilot | Menus last at most a day; an older copy would show an empty list that reads as "no menus match", which is false |
+
+### Android caching policies (Juan José)
+
+| Cache | Parameters and invalidation | Justification |
+|---|---|---|
+| **`LruCache`** of arrivals (`arrivalCache` in [AppContainer.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/AppContainer.kt), read in [WaitMeasurementViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/wait/WaitMeasurementViewModel.kt)) | `androidx.collection.LruCache<String, Long>`, up to **20** entries, key = menu id, value = arrival time or `0L` for "no arrival" (LruCache does not accept null). `evictAll()` after every write or delete of the arrival in DataStore. Freshness (45 min) is computed on every read from the stored time | 20 because the campus has few restaurants (17 in the seeds, about 8 active in the feed) and each entry is a string and a long. Everything is evicted because DataStore keeps only one arrival, so saving one for another menu makes every cached answer wrong. The look-up → DataStore → store sequence runs inside a `Mutex`, so a stale "no arrival" cannot be cached while an arrival is being saved. Logcat tag `ArrivalCache` shows `hit` / `miss` ([#84](https://github.com/cmolina12/UniEat-Android/issues/84)) |
+| **`SparseArrayCompat`** in [RecommendScreen.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/feed/RecommendScreen.kt) ("Elige por mí") | Int key = `index % menus.size`, value = the `DailyMenu` chosen by the active strategy; at most one entry per menu. Created with `remember(content.menus, strategy)`, so it is emptied when the list or the criterion changes; an empty list skips the cache | Int keys in two plain arrays (a sorted `int[]` and the values), with no `Integer` boxing and no `Entry` objects, so it uses less memory than `HashMap<Int, DailyMenu>`. Keys arrive in order, so inserts append at the end. The cache follows the list, not the index reset, so when the network answer replaces the saved copy an old pick is never shown. Each new "Elegir otra opción" is a miss; after a full loop the positions hit. "Menor fila" stays fixed until the list changes. Logcat tag `PickCache` ([#84](https://github.com/cmolina12/UniEat-Android/issues/84)) |
 
 The disk copies of §4 (feed, Rendimiento, lists) survive a process restart; the in-memory caches above only make
 the current session faster and are never presented as live data.
@@ -666,13 +692,22 @@ project is pending with Kevin. Manual checks on an **Android 15 emulator (Pixel 
 | BQ-13 card | "Solo este dispositivo", visits per group, time to menus, ended without selection |
 | Login offline | Notice and disabled button; enabled again when the signal returns |
 
+**Juan José (wait measurement and caches).** How to check it on the emulator or a phone, with Logcat filtered by `ArrivalCache` and `PickCache`:
+
+| What | Expected |
+|---|---|
+| Open the same menu detail twice | `ArrivalCache miss`, then `hit` |
+| "Elige por mí": tap "Elegir otra opción" until the list loops | `PickCache miss` for each new position and `hit` after the loop; changing the criterion starts again with `miss` |
+| Confirm arrival within 50 m of the restaurant (or with a mock location), wait at least 1 minute, turn the network off, tap "Ya me atendieron" and reopen a detail | No message; the measurement stays pending |
+| Turn the network on and open a detail | Toast "Tu medición de espera se envió" |
+
 | Required evidence | Who | Status |
 |---|---|---|
 | Real Android device run | Team | [#56](https://github.com/cmolina12/UniEat-Android/issues/56), pending |
 | Offline scenarios and behavior | Camilo | Documented in §5; original optional images retained in the wiki files/history |
 | APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
 | Samuel's BQ-13 and strategies | Samuel | App implemented and documented (§2–§6, [#106](https://github.com/cmolina12/UniEat-Android/pull/106)) |
-| Juan José's BQ and strategies | Juan José | Juan José [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
+| Juan José's BQ and strategies | Juan José | Storage, multithreading, caching and connectivity in `main` and documented (§2, §4–§6, [#81](https://github.com/cmolina12/UniEat-Android/issues/81)–[#85](https://github.com/cmolina12/UniEat-Android/issues/85)); BQ-11 tracked in [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80) |
 | Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), sent |
 
 
