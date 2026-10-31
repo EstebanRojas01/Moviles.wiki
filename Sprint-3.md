@@ -606,23 +606,15 @@ remaining author's real implementation/evidence. The slots below reserve that wo
 
 ### Final delivery actions and links
 
-- [x] Consolidated Sprint 3 wiki page with iOS ownership, code, decisions, current CI and preserved Android sections.
-- [x] iOS implementation/optimization PRs through #82 integrated into `main`; 71 app tests passed on a physical iPhone.
-- [x] Juan's Sprint 3 BQ-12 (Type 4, Sprint 1 identifier) implemented and deployed.
-- [ ] Complete remaining individual Android material.
-- [ ] Complete the real-device demonstration for each platform using the scenarios in §5; screenshots are optional, with no mandatory upload slots.
-- [ ] Complete the team's cross-review/QA follow-ups in #59/#60 and document corrections; no separate Instruments upload requirement is claimed.
-- [ ] Record and link the **six-minute ethics video**: **PENDING LINK**. Add authors, duration and access verification. Discuss consent, user-linked events, retention/account isolation, estimation uncertainty, participant withdrawal and responsible interpretation; align the final video with the course competences sheet.
-- [ ] Rehearse each author's own four strategy groups and explanation of the same-platform partner's code.
-- [ ] iOS: team sends the required Teams notice/coordinates the TA's physical-device test: **PENDING RECORD**.
-- [ ] Android: team sends Firebase invitations/APK to the assigned TAs and the required Teams notice: **PENDING RECORD**; see the Android issues in §7 and the activity's recipient list.
-- [ ] Team submits the **group repository link in Bloque Neón before the deadline** and records confirmation: **PENDING RECORD**.
-- [ ] Verify public wiki/project access, repository/source permissions, video link permissions and legibility of any optional visual material before submission.
-
-The activity provides a ten-minute grace period for the distribution/coordination messages after the deadline;
-this is not an extension of the wiki/repository submission deadline. GitHub edit timestamps are part of the
-course's submission verification. No Teams message, invitation, video, pilot result or submission is claimed
-as completed by writing this page.
+- [x] Sprint 3 wiki with features, BQs, strategies per author and Android sections.
+- [x] iOS work merged into `main` (through #82); 71 app tests passed on a physical iPhone.
+- [x] Kevin's BQ-08 and Juan's BQ-12 implemented and deployed in the shared dashboard.
+- [x] iOS offline behavior shown on a physical iPhone for Kevin's and Juan's views (§5).
+- [ ] Android: Samuel's and Juan José's individual material (BQ, strategies, connectivity).
+- [ ] Android: Firebase invitations/APK to the TAs and Teams notice.
+- [ ] iOS: Teams notice to coordinate the TA's physical-device test.
+- [ ] Team: six-minute ethics video, linked here: **PENDING LINK**.
+- [ ] Team: repository link submitted in Bloque Neón before 05:00.
 
 ## 9. References and maintenance
 
