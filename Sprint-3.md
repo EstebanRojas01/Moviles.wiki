@@ -409,6 +409,16 @@ These are implementation/demo protocols; §7 distinguishes automated checks from
 GPS may work offline; external Maps routing/geocoding has its own availability. Connectivity feedback does
 not guarantee that unknown server updates or remote permissions have been verified.
 
+### iOS: behavior on a physical iPhone (Juan's views)
+
+Airplane mode on Juan's iPhone (iOS 27.2), app built from `main` `572559b`, 30 October 2026, 9:26–9:29 p.m.
+Each view keeps working with its own message instead of one generic offline screen.
+
+| Detail offline | Report queued | Publish draft | Rendimiento offline |
+|---|---|---|---|
+| <img src="assets/sprint3-ios/detail-offline.jpg" width="200" alt="Menu detail opened offline from the saved copy"> | <img src="assets/sprint3-ios/report-queued-offline.jpg" width="200" alt="Report sheet offline: the report is saved and sent later"> | <img src="assets/sprint3-ios/publish-draft-offline.jpg" width="200" alt="Publish form offline with the recovered draft"> | <img src="assets/sprint3-ios/rendimiento-offline.jpg" width="200" alt="Rendimiento offline showing the last panel for the period"> |
+| **Memory → file → network.** The detail opens from the saved copy with its time ("copia guardada a las 9:04 p.m.; puede haber cambios"). Validity, version and reported changes stay readable; saving and preparing reports remain available. | **Queued write.** The report is stored in SwiftData with its ID, menu version and observed time: "Tu reporte quedó guardado y se enviará cuando el servicio esté disponible". It is sent automatically when the service returns. | **Local draft, network-only publish.** The form is autosaved on the device ("Recuperamos tu borrador · Borrador guardado en este dispositivo"); publishing, editing or closing a menu is disabled until there is connection. | **Period cache.** The last panel for the selected period stays visible with its update time; switching between 7 and 28 days uses the panel cache. Figures are not refreshed until the connection returns. |
+
 ### Android: eventual connectivity by view (Camilo)
 
 Connectivity is observed with [ConnectivityMonitor](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/network/ConnectivityMonitor.kt): a system network
