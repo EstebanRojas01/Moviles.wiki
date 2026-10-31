@@ -673,7 +673,7 @@ project is pending with Kevin. Manual checks on an **Android 15 emulator (Pixel 
 | APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
 | Samuel's BQ-13 and strategies | Samuel | App implemented and documented (§2–§6, [#106](https://github.com/cmolina12/UniEat-Android/pull/106)) |
 | Juan José's BQ and strategies | Juan José | Juan José [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
-| Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
+| Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), sent |
 
 
 ## 8. Ethics video
