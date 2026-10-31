@@ -15,7 +15,7 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 | MS7 | Smart/CAS value and 10 high-fidelity native mockups | [MS7](../wiki/MS7) |
 | Sprint 1 | Solution context and design | [Sprint 1](../wiki/Sprint-1) |
 | Sprint 2 | App implementation, analytics pipeline, architecture, views and evidence | [Sprint 2](../wiki/Sprint-2) |
-| Sprint 3 | Connectivity, storage, concurrency, caching, new BQs and evidence register | [Sprint 3](../wiki/Sprint-3) |
+| Sprint 3 | Complete feature inventory, individual BQs/strategies, iOS and Android evidence, delivery checklist | [Sprint 3](../wiki/Sprint-3) |
 | Prototipo | Demo navegable del daily menu feed | [Prototipo](../wiki/Prototipo) |
 
 ## Accesos directos
@@ -29,6 +29,9 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 - [MS7: Smart/CAS value proposition and mockups](../wiki/MS7)
 - [Sprint 2: implementation and analytics evidence](../wiki/Sprint-2)
 - [Sprint 3: implementation, ownership and evidence](../wiki/Sprint-3)
+- [Sprint 3: business questions and shared analytics](../wiki/Sprint-3#3-business-questions)
+- [Sprint 3: per-view offline behavior and scenarios](../wiki/Sprint-3#5-eventual-connectivity-by-feature)
+- [Sprint 3: evidence slots and delivery checklist](../wiki/Sprint-3#7-verification-and-evidence-register)
 
 ## Equipo
 
