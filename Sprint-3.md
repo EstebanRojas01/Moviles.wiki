@@ -86,6 +86,22 @@ and integrated through a pull request; issues carry the owner's name in the titl
 Camilo's Sprint 3 pull requests: [#61](https://github.com/cmolina12/UniEat-Android/pull/61)–[#74](https://github.com/cmolina12/UniEat-Android/pull/74), [#76](https://github.com/cmolina12/UniEat-Android/pull/76), [#77](https://github.com/cmolina12/UniEat-Android/pull/77), [#78](https://github.com/cmolina12/UniEat-Android/pull/78) in Android and [backend #9](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/9)–[backend #12](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/12) in the
 shared backend. Samuel's and Juan José's Sprint 3 work is recorded by them in their issues above.
 
+#### Android: changes after the Sprint 2 feedback
+
+| Sprint 2 feedback | What changed |
+|---|---|
+| *"BQ-01 instrumentation remains incomplete because backend ingestion and aggregation are unclear."* | The pipeline is complete end to end (Samuel, [Android #24](https://github.com/cmolina12/UniEat-Android/pull/24), [backend #3](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/3)). **Capture:** each feed load is stored on the phone with connection type, device model, OS version, timestamps and outcome. **Ingestion:** WorkManager uploads settled records to `POST /telemetry/feed-loads` when there is network; `load_id` is the primary key of `feed_load_telemetry`, so a retried upload is not counted twice. **Aggregation:** PostgreSQL `feed_load_summary(p_days)` groups by connection, device, OS and hour; failure rate = failures / (rendered + failures), abandoned loads are reported apart, and p95 uses `percentile_disc(0.95)`. **Visualization:** `GET /telemetry/feed-loads/summary` (admin only, Type 1 question for the team) feeds the BQ-01 card in Rendimiento. |
+| *"The feed architectural tactics are identified, but their table lacks individual explanations."* | Each feed tactic (Juan José's feed slice) explained below. |
+| *"No Kanban board linked."* | The [Android Sprint 3 board](https://github.com/users/cmolina12/projects/3) is linked in §1 and every Android issue is on it, next to the [iOS board](https://github.com/users/k-alvarezr/projects/2/views/6). |
+| "Elegir este menú" gave no visual feedback (noted in the Sprint 2 review of the detail) | The button turns into a confirmation and a second tap is not counted again ([#98](https://github.com/cmolina12/UniEat-Android/pull/98)). |
+
+| Feed tactic | Where | What it does | Why |
+|---|---|---|---|
+| Single error envelope | [ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt) | Every backend error arrives as `{error: {code, message}}` and becomes one `ApiException` with that code | The screen reacts to the code, not to text: `OFFLINE` shows the saved copy, `AUTH_REQUIRED` returns to the login, `GONE` removes the menu. One place maps errors for every view |
+| Server clock | [FeedViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/feed/FeedViewModel.kt), [ServerClock.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/common/ServerClock.kt) | `clockOffset = serverNow − device time`; "vigente / por vencer" is computed with the server's time | A phone with a wrong clock would show an expired menu as valid, or hide a valid one. A saved copy keeps its offset, so validity stays correct offline |
+| Timeouts on every request | [ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt) | Connect 5 s, silence 8 s, whole request 30 s (Sprint 3) | No endless spinner: a dead link fails in seconds and the view falls back to its saved copy, while a slow answer can still finish |
+| Stale responses discarded | [FeedViewModel.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/ui/feed/FeedViewModel.kt) | Filters are collected with `collectLatest`, which cancels the request in flight when the filters change | A slow answer for the old filters can never overwrite the results of the new ones |
+
 ## 2. Feature inventory
 
 | Feature carried from Sprint 2 | Sprint 3 behavior / owner |
