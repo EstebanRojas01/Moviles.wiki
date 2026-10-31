@@ -639,7 +639,7 @@ upload is not separately prescribed by the supplied activity/rubric. No measured
 
 ### Android verification and evidence
 
-All 257 Android JVM unit tests pass after [#87](https://github.com/cmolina12/UniEat-Android/pull/87) and [#88](https://github.com/cmolina12/UniEat-Android/pull/88) (`./gradlew testDebugUnitTest`). They include the offline
+All 307 Android JVM unit tests pass on `main` with [#87](https://github.com/cmolina12/UniEat-Android/pull/87), [#88](https://github.com/cmolina12/UniEat-Android/pull/88), [#98](https://github.com/cmolina12/UniEat-Android/pull/98), [#106](https://github.com/cmolina12/UniEat-Android/pull/106) and [#107](https://github.com/cmolina12/UniEat-Android/pull/107) (`./gradlew testDebugUnitTest`); #107 makes the elevator case follow Samuel's cache policy. They include the offline
 store and DataStore round trips, the report queue, offline Profile/Publicar/Admin states, LRU eviction order and
 removal on 410, the SparseArray period switch, the outdated-period race, and timeouts treated as offline. The
 backend BQ-10 function, endpoint and the demo-menu refresh are covered by the [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions).
