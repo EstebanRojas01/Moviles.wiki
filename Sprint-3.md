@@ -168,7 +168,7 @@ Each student's new question is distinct from their Sprint 2 question.
 | BQ-04: Publication Validity and Reported Changes | Juan / Type 2 / Sprint 2 | Validity/version/report notices before a student travels (answered in the detail). The dashboard now adds an analytic reading: which validity state the menus students open are in (active / expiring / no longer available). Not counted as the new BQ. |
 | BQ-06: Current Waiting Estimate | Juan José / Type 2 / Sprint 2 | Retained. In Sprint 3 Juan José measures the wait in Android ([#81](https://github.com/cmolina12/UniEat-Android/issues/81)) and Juan adds the "comparable historical reports" part of the original question (usual wait). It is an improvement, not a new Sprint 3 BQ. |
 | **BQ-08: Waiting-Time Indicator Evaluation** | **Kevin / Type 3 / Sprint 3** | Does displaying a wait indicator reduce selections followed within ten minutes by a long-line complaint or another-establishment selection, compared with no indicator? Evaluates whether to keep/redesign the feature; connects to PAS-06 and students' limited breaks. **Implemented in app, API, SQL and shared dashboard; real pilot outcomes not established here.** |
-| **BQ-12: Gaps in Published Offerings** | **Juan / Type 4 / Sprint 3** | Which combinations of area, time of day, budget and diet do students search for, and in which do they find no menu? Aggregated demand that restaurants and vendors near campus can use to decide what, where and when to publish. **Implemented in API, SQL and the shared dashboard from the searches the apps already send.** |
+| **BQ-12: Gaps in Published Offerings** | **Juan / Type 4 / Sprint 3** | Which combinations of area, time of day, budget, diet and payment method do students search for, and in which do they find no menu? Aggregated demand that restaurants and vendors near campus can use to decide what, where and when to publish. **Implemented in API, SQL and the shared dashboard from the searches the apps already send.** |
 
 BQ-12 is Type 4 because its value is for businesses outside the app: it shows uncovered demand to restaurants and
 vendors, not a decision about a UniEat feature. Sprint 1 grouped by food category; the apps do not search by category,
@@ -233,7 +233,7 @@ flowchart TD
    real searches count. No new app event was needed.
 2. **Grouping.** `bq12_snapshot(p_days)` (7 or 28 days) groups each answered search by area, time of day in
    America/Bogota (morning before 11, lunch 11–15, afternoon 15–18, evening), budget range and diet. An empty filter
-   is shown as "Any area" or "No limit".
+   is shown as "Any area", "No limit" or "Any payment".
 3. **Answer.** For each combination: searches and searches with no valid menu. A combination needs at least
    **3 searches** before it is shown as a gap with its share. The dashboard shows the biggest gaps first (the
    opportunity), then the most searched combinations (where demand is).
