@@ -412,31 +412,35 @@ not guarantee that unknown server updates or remote permissions have been verifi
 ### iOS: behavior on a physical iPhone (Juan's views)
 
 Airplane mode on Juan's iPhone (iOS 27.2), app built from `main` `572559b`, 30 October 2026, 9:26–9:29 p.m.
-Each view keeps working with its own message instead of one generic offline screen.
+Each view keeps working with its own message instead of one generic offline screen. Screenshots from left to right:
 
-| Detail offline | Report queued | Publish draft | Rendimiento offline |
-|---|---|---|---|
-| <img src="assets/sprint3-ios/detail-offline.jpg" width="200" alt="Menu detail opened offline from the saved copy"> | <img src="assets/sprint3-ios/report-queued-offline.jpg" width="200" alt="Report sheet offline: the report is saved and sent later"> | <img src="assets/sprint3-ios/publish-draft-offline.jpg" width="200" alt="Publish form offline with the recovered draft"> | <img src="assets/sprint3-ios/rendimiento-offline.jpg" width="200" alt="Rendimiento offline showing the last panel for the period"> |
-| **Memory → file → network.** | **Queued write.** | **Local draft, network-only publish.** | **Period cache.** |
+<p>
+<img src="assets/sprint3-ios/detail-offline.jpg" width="210" alt="Menu detail opened offline from the saved copy">
+<img src="assets/sprint3-ios/report-queued-offline.jpg" width="210" alt="Report sheet offline: the report is saved and sent later">
+<img src="assets/sprint3-ios/publish-draft-offline.jpg" width="210" alt="Publish form offline with the recovered draft">
+<img src="assets/sprint3-ios/rendimiento-offline.jpg" width="210" alt="Rendimiento offline showing the last panel for the period">
+</p>
 
-- **Detail offline:** The detail opens from the saved copy with its time ("copia guardada a las 9:04 p.m.; puede haber cambios"). Validity, version and reported changes stay readable; saving and preparing reports remain available.
-- **Report queued:** The report is stored in SwiftData with its ID, menu version and observed time: "Tu reporte quedó guardado y se enviará cuando el servicio esté disponible". It is sent automatically when the service returns.
-- **Publish draft:** The form is autosaved on the device ("Recuperamos tu borrador · Borrador guardado en este dispositivo"); publishing, editing or closing a menu is disabled until there is connection.
-- **Rendimiento offline:** The last panel for the selected period stays visible with its update time; switching between 7 and 28 days uses the panel cache. Figures are not refreshed until the connection returns.
+1. **Detail offline** · **Memory → file → network.** The detail opens from the saved copy with its time ("copia guardada a las 9:04 p.m.; puede haber cambios"). Validity, version and reported changes stay readable; saving and preparing reports remain available.
+2. **Report queued** · **Queued write.** The report is stored in SwiftData with its ID, menu version and observed time: "Tu reporte quedó guardado y se enviará cuando el servicio esté disponible". It is sent automatically when the service returns.
+3. **Publish draft** · **Local draft, network-only publish.** The form is autosaved on the device ("Recuperamos tu borrador · Borrador guardado en este dispositivo"); publishing, editing or closing a menu is disabled until there is connection.
+4. **Rendimiento offline** · **Period cache.** The last panel for the selected period stays visible with its update time; switching between 7 and 28 days uses the panel cache. Figures are not refreshed until the connection returns.
 
 ### iOS: behavior on a physical iPhone (Kevin's views)
 
-Same iPhone and build, airplane mode, 30 October 2026, 9:34–9:35 p.m., after loading online and relaunching the app.
+Same iPhone and build, airplane mode, 30 October 2026, 9:34–9:35 p.m., after loading online and relaunching the app. Screenshots from left to right:
 
-| Today offline | Filters offline | Saved offline | Pick for me offline |
-|---|---|---|---|
-| <img src="assets/sprint3-ios/today-offline.jpg" width="200" alt="Today feed offline from the saved copy with the applied budget"> | <img src="assets/sprint3-ios/filters-offline.jpg" width="200" alt="Filters offline applied to the saved catalog"> | <img src="assets/sprint3-ios/saved-offline.jpg" width="200" alt="Saved menus offline with their save date"> | <img src="assets/sprint3-ios/pick-for-me-offline.jpg" width="200" alt="Pick for me offline using the downloaded options"> |
-| **Durable feed copy (SwiftData).** | **Local filtering.** | **Relational saved menus.** | **Shared local result.** |
+<p>
+<img src="assets/sprint3-ios/today-offline.jpg" width="210" alt="Today feed offline from the saved copy with the applied budget">
+<img src="assets/sprint3-ios/filters-offline.jpg" width="210" alt="Filters offline applied to the saved catalog">
+<img src="assets/sprint3-ios/saved-offline.jpg" width="210" alt="Saved menus offline with their save date">
+<img src="assets/sprint3-ios/pick-for-me-offline.jpg" width="210" alt="Pick for me offline using the downloaded options">
+</p>
 
-- **Today offline:** Today shows the downloaded menus for the applied filters ("Hasta $20.000"); detail, filters and Pick for me stay reachable. Queue data is shown as "Fila sin datos", never as zero.
-- **Filters offline:** Filters stay editable and are applied to the catalog saved at 9:34 p.m., with the offline-filter LRU reusing recent results; availability is checked again when the connection returns.
-- **Saved offline:** Bookmarks are read from SwiftData for this account with their save date; expired copies are marked and their current state is checked in the detail when online.
-- **Pick for me offline:** Pick for me uses the same applied filters and downloaded options ("8 opciones compatibles"), labels the copy age and hides expired menus.
+1. **Today offline** · **Durable feed copy (SwiftData).** Today shows the downloaded menus for the applied filters ("Hasta $20.000"); detail, filters and Pick for me stay reachable. Queue data is shown as "Fila sin datos", never as zero.
+2. **Filters offline** · **Local filtering.** Filters stay editable and are applied to the catalog saved at 9:34 p.m., with the offline-filter LRU reusing recent results; availability is checked again when the connection returns.
+3. **Saved offline** · **Relational saved menus.** Bookmarks are read from SwiftData for this account with their save date; expired copies are marked and their current state is checked in the detail when online.
+4. **Pick for me offline** · **Shared local result.** Pick for me uses the same applied filters and downloaded options ("8 opciones compatibles"), labels the copy age and hides expired menus.
 
 ### Android: eventual connectivity by view (Camilo)
 
