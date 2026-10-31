@@ -6,7 +6,7 @@ eventual connectivity, local storage, concurrency, caching, implementation evide
 [Sprint 1](../wiki/Sprint-1) contains the original questions and design; [Sprint 2](../wiki/Sprint-2) remains the historical record.
 
 **Implementation snapshot: 30 October 2026.** iOS was checked against `main` at `572559b`, including Juan's
-folder/name refactor, caches, unified admin metrics, the usual-wait improvement to BQ-06 and the dish-removal,
+folder/name refactor, caches, unified admin metrics and the dish-removal,
 Filters-button and area-filter fixes. **71 application XCTest tests passed on a physical iPhone (iOS 27.2)**; the
 last complete simulator CI run (`fb8854e`) also passed 12 core tests. Backend `main` is `245e4e8` (BQ-12), with passing CI. Physical-device
 evidence, pilot outcomes and delivery actions are recorded separately; a passing test or a closed issue
@@ -49,7 +49,7 @@ real-device coordination have their own checklist in §8.
 | Owner | Sprint 3 implementation | Evidence / remaining work |
 |---|---|---|
 | Kevin | BQ-08; concurrent feed-image loading and local-content actor; relational saved menus/feed; image files and preferences; NSCache feed, offline-filter LRU and Kingfisher; Today, Filters, Saved and Pick for me offline; cross-screen recovery corrections | Implementation [#30][i30], [#32][i32], [#34][i34], [#36][i36], [#38][i38], [#54-#58][i54] and [#62][i62] integrated/closed. Physical-device walkthrough and delivery remain in [#44][i44]; image uploads are optional. |
-| Juan Esteban | BQ-12; detail/account concurrency; SwiftData report outbox; detail/draft files; BQ-04 clarity; detail LRU and panel NSCache; usual-wait improvement to BQ-06; unified admin metrics; detail/report/publish/performance offline; Sprint 3 bug fixes | Implementation [#29][i29], [#31][i31], [#33][i33], [#35][i35] and [#37][i37] closed. BQ-12 in [backend #20][back-pr20] ([backend #19][back-i19]); usual-wait improvement in [#75][pr75] / [backend #18][back-pr18] ([#43][i43] / [backend #15][back-i15]). Cross-review [#59][i59] and Instruments [#60][i60] remain open. |
+| Juan Esteban | BQ-12; detail/account concurrency; SwiftData report outbox; detail/draft files; BQ-04 clarity; detail LRU and panel NSCache; unified admin metrics; detail/report/publish/performance offline; Sprint 3 bug fixes | Implementation [#29][i29], [#31][i31], [#33][i33], [#35][i35] and [#37][i37] closed. BQ-12 in [backend #20][back-pr20] ([backend #19][back-i19]). Cross-review [#59][i59] and Instruments [#60][i60] remain open. |
 | Both | Shared architecture, session boundaries, integration and explanation of the partner's strategies | [#39 wiki/oral preparation][i39], [#44 physical evidence/video/delivery][i44]. Individual authorship follows commits and PRs, including shared corrections. |
 
 Issue #36 was closed after integration; its [closing comment][i36-close] records the physical validation follow-up in
@@ -65,9 +65,9 @@ original plan, but the implemented structures are **LRU for details and NSCache 
 | [#52][pr52], [#53][pr53], [#61][pr61] | Session/draft/event durability, stable feed rows, one active image pipeline, account copy and contextual offline behavior across screens. **All three are merged into main.** |
 | [#65][pr65], [#71][pr71], [#73][pr73] | Juan's subsequent revision: simpler current clock, common SessionGate implementation, fewer account requests, clear folders/type names and architecture comments. The names/policies below describe this revision. |
 | [#72][pr72], [#74][pr74] | Juan's detail LRU and panel NSCache, then a concise BQ-04 validity summary/bar in iOS Rendimiento. BQ-04 remains a Sprint 2 question, not Juan's new Sprint 3 BQ. |
-| [#75][pr75], [#78][pr78] | Juan's usual-wait improvement to BQ-06 and one question-card format in Rendimiento (BQ-03, BQ-04, BQ-08; general activity only for restaurants). Profile button only on main tabs, no duplicated "saved view" card in Today, report sheet limited to changes. BQ-08's recent-evidence rule remains unchanged. |
+| [#75][pr75], [#78][pr78] | Juan's one question-card format in Rendimiento (BQ-03, BQ-04, BQ-08; general activity only for restaurants). Profile button only on main tabs, no duplicated "saved view" card in Today, report sheet limited to changes. BQ-08's recent-evidence rule remains unchanged. |
 | [#77][pr77], [#80][pr80], [#82][pr82] | Bug fixes found on the iPhone: removing a dish no longer crashes Publish (ID-based bindings); the first card's photo no longer covers the Filters button (`contentShape`); choosing an area in Filters is sent with the search ("Todas" option). |
-| Backend [#17][back-pr17], [#18][back-pr18], [#20][back-pr20] | BQ-04 percentages and simple analytic reading; usual wait by establishment, weekday and time; BQ-12 aggregation and dashboard section. Migrations and `api-v1` deployed. |
+| Backend [#17][back-pr17], [#18][back-pr18], [#20][back-pr20] | BQ-04 percentages and simple analytic reading; BQ-12 aggregation and dashboard section. Migrations and `api-v1` deployed. |
 
 The [public Kanban][kanban] preserves Sprint 2 history and filters Sprint 3 by milestones. Kevin is project
 admin and Juan has Write access. Flow: **Backlog → Ready → In progress → In review → Done**. Frontend changes
@@ -121,7 +121,7 @@ shared backend. Samuel's and Juan José's Sprint 3 work is recorded by them in t
 | Pick for me | Uses the applied feed and filters, including offline options; preserves the server's order rather than inventing a second ranking | [RecommendationViewModel][src-recommend] |
 | Saved menus | Account-scoped SwiftData menu/dish relationships, original save date, local removal and recovery after relaunch | [SavedMenusViewModel][src-saved], [local models][src-local-models] |
 | Menu detail / BQ-04 | Validity, current version, changes and pending reports; memory/file fallback and current server response; known expired/closed menus restrict actions | [MenuDetailViewModel][src-detail], [MenuDetailService][src-detail-service] |
-| Queue indicator (BQ-06 improvement) | Recent estimate (3 students in 30 min) or, if missing, "Normalmente ~X min a esta hora" from the same establishment, weekday and time in the last 4 weeks; otherwise no data, never zero. Feed ranking and BQ-08 keep the recent-only rule | [WaitTimeCard][src-wait-card], [WaitIndicatorPilot][src-pilot] |
+| Queue indicator / insufficient information | Estimate only with supported evidence (3 students in the last 30 min, or the usual wait for that establishment and time); otherwise no data, never zero. Feed ranking and BQ-08 keep the recent-only rule | [WaitTimeCard][src-wait-card], [WaitIndicatorPilot][src-pilot] |
 | Selection and self-reported arrival | Distinct user actions recorded against publication/version; arrival requires a selection; neither action verifies a purchase | [MenuDetailViewModel][src-detail], [EventService][src-events] |
 | Community reports | Persist before sending; stable retry ID, observed time, original version and explicit rejection state; student reports do not silently overwrite official publications | [ReportFacade][src-reports], [LocalDatabase][src-database] |
 | Publish / edit / close | Restaurant permissions, approved establishment and optimistic `expectedVersion`; durable new-publication draft, late-read protection and feed/catalog invalidation after mutation. Removing one of several dishes no longer crashes the form | [PublishViewModel][src-publish], [PublishService][src-publish-service] |
@@ -166,7 +166,6 @@ Each student's new question is distinct from their Sprint 2 question.
 |---|---|---|
 | BQ-03: Relevant Menus for the Current Student | Kevin / Type 2 / Sprint 2 | Ranked valid menus for budget, diet, area and available time. Retained in the feed; automatic catalog warm-up is excluded from user-search counts. |
 | BQ-04: Publication Validity and Reported Changes | Juan / Type 2 / Sprint 2 | Validity/version/report notices before a student travels (answered in the detail). The dashboard now adds an analytic reading: which validity state the menus students open are in (active / expiring / no longer available). Not counted as the new BQ. |
-| BQ-06: Current Waiting Estimate | Juan José / Type 2 / Sprint 2 | Retained. In Sprint 3 Juan José measures the wait in Android ([#81](https://github.com/cmolina12/UniEat-Android/issues/81)) and Juan adds the "comparable historical reports" part of the original question (usual wait). It is an improvement, not a new Sprint 3 BQ. |
 | **BQ-08: Waiting-Time Indicator Evaluation** | **Kevin / Type 3 / Sprint 3** | Does displaying a wait indicator reduce selections followed within ten minutes by a long-line complaint or another-establishment selection, compared with no indicator? Evaluates whether to keep/redesign the feature; connects to PAS-06 and students' limited breaks. **Implemented in app, API, SQL and shared dashboard; real pilot outcomes not established here.** |
 | **BQ-12: Gaps in Published Offerings** | **Juan / Type 4 / Sprint 3** | Which combinations of area, time of day, budget, diet and payment method do students search for, and in which do they find no menu? Aggregated demand that restaurants and vendors near campus can use to decide what, where and when to publish. **Implemented in API, SQL and the shared dashboard from the searches the apps already send.** |
 
@@ -487,7 +486,7 @@ the current session faster and are never presented as live data.
 | Scope / revision | Actual evidence | Meaning / limits |
 |---|---|---|
 | iOS `main` `572559b` | **71 app XCTest on Juan's physical iPhone (iOS 27.2)**, zero failures; [last complete simulator CI][ios-ci] at `fb8854e`: 12 core + 71 app tests | Includes cache, BQ-04/usual-wait decoding, dish-removal and earlier storage/session/feed/image/report tests. |
-| Backend `main` `245e4e8` | [CI run 41157898405][back-ci]: **37 domain tests, 6 dashboard tests, 28 API tests, 39 pgTAP assertions**, all passed | Includes BQ-12 and usual-wait tests; synthetic SQL fixtures are transaction-rolled-back test data, not participants. |
+| Backend `main` `245e4e8` | [CI run 41157898405][back-ci]: **37 domain tests, 6 dashboard tests, 28 API tests, 39 pgTAP assertions**, all passed | Includes BQ-12 tests; synthetic SQL fixtures are transaction-rolled-back test data, not participants. |
 | Shared environment, 30–31 October | Migrations `bq04_clarity`, `wait_history` and `bq12_searches` applied; `api-v1` deployed after each backend PR | Read-only checks confirmed BQ-04, usual-wait and BQ-12 responses in production. |
 | Shared environment, read-only check 30 October | `api-v1` **v13 ACTIVE**, all **14 local/remote migration entries aligned**, including BQ-04 and historical wait | This verifies deployment metadata/history and BQ-08's database aggregate. The [earlier v12 deployment record][back-deployment] remains historical; this check does not claim a new authenticated HTTP walkthrough. |
 | Earlier integration evidence | [#52 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41030639676), [#53 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41053353103), [#61 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41096035267) | Historical regression records and authorship. Current source/CI above supersede old policy/name descriptions. |
@@ -498,7 +497,7 @@ Existing data and demo cron jobs were preserved. The record had no real pilot as
 current participant counts or an efficacy result. The implemented analytics use the shared database/pipeline
 and existing panel.
 
-**Demonstration data.** To show the usual wait during the viva, the production database contains wait reports for the
+**Demonstration data.** To show the queue indicator during the viva, the production database contains wait reports for the
 previous two weeks marked `note = '[demo-bq07]'` (script `scripts/demo/fila_historial_seed.sql`). They are demonstration
 data, not real observations, and are removed with `fila_historial_cleanup.sql`. Recent waits are shown live by
 reporting from three accounts. BQ-12 uses real searches only.
@@ -576,7 +575,7 @@ remaining author's real implementation/evidence. The slots below reserve that wo
 
 - [x] Consolidated Sprint 3 wiki page with iOS ownership, code, decisions, current CI and preserved Android sections.
 - [x] iOS implementation/optimization PRs through #82 integrated into `main`; 71 app tests passed on a physical iPhone.
-- [x] Juan's Sprint 3 BQ-12 (Type 4, Sprint 1 identifier) implemented and deployed; usual wait documented as a BQ-06 improvement.
+- [x] Juan's Sprint 3 BQ-12 (Type 4, Sprint 1 identifier) implemented and deployed.
 - [ ] Complete remaining individual Android material.
 - [ ] Complete the real-device demonstration for each platform using the scenarios in §5; screenshots are optional, with no mandatory upload slots.
 - [ ] Complete the team's cross-review/QA follow-ups in #59/#60 and document corrections; no separate Instruments upload requirement is claimed.
