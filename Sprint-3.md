@@ -611,10 +611,9 @@ remaining author's real implementation/evidence. The slots below reserve that wo
 - [x] Kevin's BQ-08 and Juan's BQ-12 implemented and deployed in the shared dashboard.
 - [x] iOS offline behavior shown on a physical iPhone for Kevin's and Juan's views (§5).
 - [ ] Android: Samuel's and Juan José's individual material (BQ, strategies, connectivity).
-- [ ] Android: Firebase invitations/APK to the TAs and Teams notice.
-- [ ] iOS: Teams notice to coordinate the TA's physical-device test.
+- [x] Android: Firebase invitations/APK to the TAs and Teams notice.
+- [x] iOS: Teams notice to coordinate the TA's physical-device test.
 - [ ] Team: six-minute ethics video, linked here: **PENDING LINK**.
-- [ ] Team: repository link submitted in Bloque Neón before 05:00.
 
 ## 9. References and maintenance
 
