@@ -2,7 +2,7 @@
 
 UniEat helps students compare current menus before deciding where to eat near Universidad de los Andes.
 This page consolidates the Sprint 3 deliverable: the Sprint 2 feature inventory, new business questions,
-eventual connectivity, local storage, concurrency, caching, implementation evidence and delivery checklist.
+eventual connectivity, local storage, concurrency, caching and implementation evidence.
 [Sprint 1](../wiki/Sprint-1) contains the original questions and design; [Sprint 2](../wiki/Sprint-2) remains the historical record.
 
 **Implementation snapshot: 30 October 2026.** iOS was checked against `main` at `572559b`, including Juan's
@@ -35,14 +35,11 @@ does not establish completion of those actions.
 5. [Eventual connectivity by feature](#5-eventual-connectivity-by-feature)
 6. [Caching policies](#6-caching-policies)
 7. [Verification and evidence register](#7-verification-and-evidence-register)
-8. [Individual explanation and delivery checklist](#8-individual-explanation-and-delivery-checklist)
-9. [References and maintenance](#9-references-and-maintenance)
 
 ## 1. Plan, ownership and integration
 
 **Deadline: 31 October 2026, 05:00 America/Bogota (10:00 UTC).** The written deliverable is this wiki in
-the group repository. The repository link must be submitted through Bloque Neón; distribution, video and
-real-device coordination have their own checklist in §8.
+the group repository. The repository link must be submitted through Bloque Neón.
 
 ### iOS: ownership and current status
 
@@ -570,63 +567,6 @@ each PR. The demo menus are renewed by pg_cron ([backend #12](https://github.com
 | APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
 | Samuel's and Juan José's BQs and strategies | Each author | Samuel [#89](https://github.com/cmolina12/UniEat-Android/issues/89)–[#95](https://github.com/cmolina12/UniEat-Android/issues/95); Juan José [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
 | Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
-
-## 8. Individual explanation and delivery checklist
-
-### Requirement-to-section map
-
-| Deliverable / viva voce requirement | Where it is consolidated | Remaining acceptance |
-|---|---|---|
-| All Sprint 2 and Sprint 3 features and feedback corrections | §1-§2 | Verify on device with the submitted commit |
-| New BQ per student, author/type/rationale, original Sprint 1 question | §3 | Kevin BQ-08 and Juan BQ-12 implemented; each Android author's own completion; real results if claimed |
-| DB-connected analytics and GUI in the same dashboard/pipeline | §3, §7 | Actual app/panel demonstration; no manual data files replacing the pipeline |
-| Concurrency per author: scope, I/O/Main separation, results/cancellation | §4 | Each student explains their own and their partner's implementation |
-| Local relational storage, files and preferences/Keychain | §4 | Show persistence/relaunch and ownership; explain recoverable cache versus user/pending data |
-| Eventual connectivity for each feature, useful offline navigation/actions | §5 and demonstration guidance §7 | Show the documented behavior and useful offline features; screenshots are optional |
-| Image library and cache structure/parameters/decisions | §6 | Explain eviction/TTL/keys/costs; physical measurements where claimed |
-| Collaboration: issues, milestones, Kanban, commits and PR review | §1 links and repository history | Preserve authentic authorship/reviews and update actual task criteria |
-| Real devices, video, distribution and submission | Checklist below | Human actions and accessible links still required |
-
-The viva voce rubric evaluates BQ (10), concurrency (20), storage (20), connectivity (20), caching (20)
-and explanation of the same-platform partner's strategies (20). Start by justifying the four technical
-strategy groups, about one minute each, then demonstrate code/actions and answer questions. Listed code
-and parameters support preparation; they do not certify individual understanding or guarantee points.
-
-### Remaining Android author spaces
-
-The Android subsections contain their subgroup's published text; optional screenshot embeds were removed without deleting their files. This text comes from wiki
-revisions `e975dd2`/`84d7381`/`13c06c7`, not independently re-audited as iOS work. Extend those sections with each
-remaining author's real implementation/evidence. The slots below reserve that work without overwriting Camilo.
-
-| Author | New BQ and analytics slot | Concurrency / storage / caching slot | Per-view connectivity and device evidence slot |
-|---|---|---|---|
-| Samuel Rozen | **TO COMPLETE:** BQ-13 app → database → shared panel and actual code/PR; [#89](https://github.com/cmolina12/UniEat-Android/issues/89)–[#91](https://github.com/cmolina12/UniEat-Android/issues/91) | **TO COMPLETE:** storage [#92](https://github.com/cmolina12/UniEat-Android/issues/92), concurrency [#93](https://github.com/cmolina12/UniEat-Android/issues/93), cache [#94](https://github.com/cmolina12/UniEat-Android/issues/94), with source/decisions | **TO COMPLETE:** own-screen connectivity [#95](https://github.com/cmolina12/UniEat-Android/issues/95), device/OS/commit and observed behavior; optional supporting media |
-| Juan José Murillo | **TO COMPLETE:** BQ-11 question/type/rationale, aggregation and shared panel; [Android #51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80) | **TO COMPLETE:** individual evidence for [#82](https://github.com/cmolina12/UniEat-Android/issues/82), [#83](https://github.com/cmolina12/UniEat-Android/issues/83), [#84](https://github.com/cmolina12/UniEat-Android/issues/84) | **TO COMPLETE:** [#85](https://github.com/cmolina12/UniEat-Android/issues/85), [#86](https://github.com/cmolina12/UniEat-Android/issues/86), own-screen/device demonstration |
-| Camilo Molina | Published BQ-10 comparison/design decision in §3 | Published Kotlin/Room/DataStore/files/Coil/LruCache/SparseArray decisions in §4/§6 | Published emulator scenarios in §5; physical-device/distribution follow-up remains in §7 |
-
-### Final delivery actions and links
-
-- [x] Sprint 3 wiki with features, BQs, strategies per author and Android sections.
-- [x] iOS work merged into `main` (through #82); 71 app tests passed on a physical iPhone.
-- [x] Kevin's BQ-08 and Juan's BQ-12 implemented and deployed in the shared dashboard.
-- [x] iOS offline behavior shown on a physical iPhone for Kevin's and Juan's views (§5).
-- [ ] Android: Samuel's and Juan José's individual material (BQ, strategies, connectivity).
-- [x] Android: Firebase invitations/APK to the TAs and Teams notice.
-- [x] iOS: Teams notice to coordinate the TA's physical-device test.
-- [ ] Team: six-minute ethics video, linked here: **PENDING LINK**.
-
-## 9. References and maintenance
-
-- Course references supplied to the team: **ISIS3510-SPRINT3-Activity description**, pp. 1–6, and **VivaVoce3**.
-  They define the inventory/justifications, individual implementation/explanation, real-device demonstration,
-  collaboration, ethics video and submission requirements mapped in §8.
-- [Sprint 1 definitions and original BQs](../wiki/Sprint-1#6-business-questions), [Sprint 2 implementation](../wiki/Sprint-2).
-- [Current iOS architecture][ios-architecture], [iOS source snapshot][ios-tree], [shared BQ-08 contract][back-bq08],
-  [recorded deployment][back-deployment], and CI/review links above.
-
-Update the corresponding platform/author section with each merged change and actual evidence. Keep the
-recorded commit and test link together. Replace pending slots only when the artifact/action exists; an issue
-closed for implementation is not a substitute for a pending device/video/delivery record.
 
 [ios-repo]: https://github.com/k-alvarezr/UniEat---iOS
 [ios-tree]: https://github.com/k-alvarezr/UniEat---iOS/tree/572559b
