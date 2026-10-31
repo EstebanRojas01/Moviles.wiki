@@ -119,7 +119,7 @@ and changes by Camilo:
 | Offline Rendimiento, Perfil, Publicar, Mis establecimientos, Admin | Last result saved with its time; drafts kept; network-only actions disabled with a reason | [#70](https://github.com/cmolina12/UniEat-Android/pull/70)–[#74](https://github.com/cmolina12/UniEat-Android/pull/74) |
 | Recent menu details in memory | A menu opened again appears at once and refreshes in the background | [#76](https://github.com/cmolina12/UniEat-Android/pull/76) |
 | Emulator test fixes | Rendimiento ignores outdated period responses; Publicar says what is missing and allows cancelling an edit; a double tap no longer opens the detail twice | [#77](https://github.com/cmolina12/UniEat-Android/pull/77) |
-| Slow network | Shorter timeouts; the saved copy is shown with "Actualizando…" while the request is pending | [#78](https://github.com/cmolina12/UniEat-Android/pull/78) |
+| Slow network | A dead link is detected in seconds, a slow answer is allowed to finish; the saved copy is shown with "Actualizando…" while the request is pending, and the notice appears when the signal drops after loading | [#78](https://github.com/cmolina12/UniEat-Android/pull/78), [#87](https://github.com/cmolina12/UniEat-Android/pull/87), [#88](https://github.com/cmolina12/UniEat-Android/pull/88) |
 
 Feed, filters, recommendation and BQ-06 (Juan José) and login, session, profile and BQ-01 (Samuel) are carried from
 Sprint 2; their Sprint 3 changes are tracked in their issues in §1.
@@ -318,10 +318,25 @@ buttons. Each view has its own message and behavior; there is no single generic 
 | Test | What happens in UniEat Android |
 |---|---|
 | **Basement** (no signal at all, cold start) | Profile and tabs from DataStore; feed, detail, Rendimiento and the restaurant/admin lists from their saved copies with their time; reports queued |
-| **Elevator** (signal lost in the middle of a load) | The request fails or times out and the view falls back to its saved copy; when the signal returns the view reloads by itself and queued reports are sent |
-| **Q building** (weak, slow signal) | Connect 5 s, between packets 8 s, whole request 10 s ([ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt)). While a request is pending, the feed, the detail and Rendimiento already show the saved copy with "Actualizando… · mientras tanto, menús guardados a las HH:MM" instead of a spinner ([#78](https://github.com/cmolina12/UniEat-Android/pull/78)) |
+| **Elevator** (signal lost during or after a load) | During a load, the request fails or times out and the view falls back to its saved copy. After a load, the feed, the detail and Rendimiento switch to the copy saved when the data arrived, so the "Sin conexión · guardado a las HH:MM" notice appears at once ([#87](https://github.com/cmolina12/UniEat-Android/pull/87)). When the signal returns the view reloads by itself and queued reports are sent |
+| **Q building** (weak, slow signal) | A dead link fails fast: connect 5 s, silence between packets 8 s. A slow answer may take up to 30 s ([ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt)). While a request is pending, the feed, the detail and Rendimiento already show the saved copy with "Actualizando… · mientras tanto, menús guardados a las HH:MM" instead of a spinner ([#78](https://github.com/cmolina12/UniEat-Android/pull/78)). The first version capped the whole request at 10 s; on the emulator's EDGE profile the 15 KB feed was still downloading at 10 s and always ended as "Sin conexión", so the ceiling became 30 s ([#88](https://github.com/cmolina12/UniEat-Android/pull/88)). The same test now loads the fresh feed in about 18 s, with the saved copy visible meanwhile |
 
-Screenshots of each scenario: _pending_.
+Screenshots (Android emulator, airplane mode or EDGE speed with GPRS delay over cellular, 30 October 2026):
+
+| Basement: cold start | Basement: Rendimiento | Detail offline | Report queued |
+|---|---|---|---|
+| <img src="assets/sprint3-android/coldstart-feed-offline.jpg" width="200" alt="Feed opened offline with the saved copy and its time"> | <img src="assets/sprint3-android/coldstart-rendimiento-offline.jpg" width="200" alt="Rendimiento opened offline with the saved data and its time"> | <img src="assets/sprint3-android/detail-offline.jpg" width="200" alt="Menu detail offline from the saved copy"> | <img src="assets/sprint3-android/report-queued-offline.jpg" width="200" alt="Report sheet: report saved and sent when the signal returns"> |
+| Role tabs restored from DataStore; "menús guardados a las HH:MM" | "datos guardados a las HH:MM · se actualizan al volver la señal" | "menú guardado a las HH:MM · puede haber cambiado" | "No encontré el local" accepted offline and kept in Room |
+
+| Pending reports | Perfil (restaurant) | Publicar | Admin: requests and roles |
+|---|---|---|---|
+| <img src="assets/sprint3-android/detail-pending-reports.jpg" width="200" alt="Detail showing one report waiting for signal"> | <img src="assets/sprint3-android/perfil-offline.jpg" width="200" alt="Profile offline with role and establishments"> | <img src="assets/sprint3-android/publicar-offline.jpg" width="200" alt="Publish form offline with draft notice"> | <img src="assets/sprint3-android/admin-offline-roles.jpg" width="200" alt="Admin lists offline with disabled actions"> |
+| "1 reporte esperando señal" | Saved establishments; request kept as draft | Draft kept on disk; publish and close need signal | Lists readable; approve and "Hacer admin" disabled |
+
+| Elevator: feed | Elevator: detail | Elevator: Rendimiento | Q building: while loading |
+|---|---|---|---|
+| <img src="assets/sprint3-android/elevator-feed.jpg" width="200" alt="Feed after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/elevator-detail.jpg" width="200" alt="Detail after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/elevator-rendimiento.jpg" width="200" alt="Rendimiento after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/q-building-actualizando.jpg" width="200" alt="Feed on EDGE showing the saved copy while updating"> |
+| Signal lost after loading | Signal lost after loading | Signal lost after loading | "Actualizando… · mientras tanto, menús guardados a las HH:MM" |
 
 The feed, filter and recommendation views of Juan José and the login/profile views of Samuel keep the Sprint 2
 behavior listed above; their Sprint 3 connectivity work is tracked in [#85](https://github.com/cmolina12/UniEat-Android/issues/85) and [#46](https://github.com/cmolina12/UniEat-Android/issues/46).
@@ -415,7 +430,7 @@ Detailed iOS rationale and review scenarios:
 
 ### Android verification and evidence
 
-All 254 Android JVM unit tests pass on `main` after [#78](https://github.com/cmolina12/UniEat-Android/pull/78) (`./gradlew testDebugUnitTest`). They include the offline
+All 257 Android JVM unit tests pass after [#87](https://github.com/cmolina12/UniEat-Android/pull/87) and [#88](https://github.com/cmolina12/UniEat-Android/pull/88) (`./gradlew testDebugUnitTest`). They include the offline
 store and DataStore round trips, the report queue, offline Profile/Publicar/Admin states, LRU eviction order and
 removal on 410, the SparseArray period switch, the outdated-period race, and timeouts treated as offline. The
 backend BQ-10 function, endpoint and the demo-menu refresh are covered by the [backend CI](https://github.com/EstebanRojas01/UniEat---iOS-Back/actions).
@@ -427,7 +442,7 @@ each PR. The demo menus are renewed by pg_cron ([backend #12](https://github.com
 | Required evidence | Who | Status |
 |---|---|---|
 | Real Android device run | Team | [#56](https://github.com/cmolina12/UniEat-Android/issues/56), pending |
-| Screenshots of the offline scenarios above | Camilo | [#53](https://github.com/cmolina12/UniEat-Android/issues/53), pending |
+| Screenshots of the offline scenarios above | Camilo | [#53](https://github.com/cmolina12/UniEat-Android/issues/53), done (§5) |
 | APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
 | Samuel's and Juan José's BQs and strategies | Each author | [#50](https://github.com/cmolina12/UniEat-Android/issues/50), [#51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
 | Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
