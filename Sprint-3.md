@@ -5,9 +5,9 @@ This page consolidates the Sprint 3 deliverable: the Sprint 2 feature inventory,
 eventual connectivity, local storage, concurrency, caching, implementation evidence and delivery checklist.
 [Sprint 1](../wiki/Sprint-1) contains the original questions and design; [Sprint 2](../wiki/Sprint-2) remains the historical record.
 
-**Implementation snapshot: 30 October 2026.** iOS was checked against `main` at `516255c`, including Juan's
-latest folder/name refactor, cache implementation and BQ-04 summary. Its simulator build, **12 core tests
-and 69 application XCTest tests passed**. Backend `main` is `1da6c87`, with passing CI. Physical-device
+**Implementation snapshot: 30 October 2026.** iOS was checked against `main` at `fb8854e`, including Juan's
+folder/name refactor, caches, BQ-04 summary, revised BQ-07 and dish-removal fix. Its simulator build, **12 core tests
+and 71 application XCTest tests passed**. Backend `main` is `2c1ca98`, with passing CI. Physical-device
 evidence, pilot outcomes and delivery actions are recorded separately; a passing test or a closed issue
 does not establish completion of those actions.
 
@@ -15,7 +15,7 @@ does not establish completion of those actions.
 |---|---|---|
 | iOS | [SwiftUI app][ios-repo] · [main snapshot][ios-tree] · [CI][ios-ci] | Kevin David Alvarez Romero and Juan Esteban Rojas Castañeda; implementation verified against source and GitHub history |
 | Shared backend | [Supabase service][back-repo] · [CI][back-ci] | Auth, one PostgreSQL database, `api-v1` and the existing analytics dashboard; access to private repository links requires its permissions |
-| Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | Contributions and screenshots already published by Camilo, Samuel and Juan José are preserved in the Android subsections; each author maintains their remaining evidence |
+| Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | Contributions already published by Camilo, Samuel and Juan José remain in the Android subsections; optional image embeds were removed at Kevin's request, while their files were retained |
 | Coordination | [Public iOS Kanban][kanban] · [iOS milestone][ios-milestone] · [backend milestone][back-milestone] | Issues, owners, review and integration history |
 
 ## Contents
@@ -40,12 +40,12 @@ real-device coordination have their own checklist in §8.
 
 | Owner | Sprint 3 implementation | Evidence / remaining work |
 |---|---|---|
-| Kevin | BQ-08; concurrent feed-image loading and local-content actor; relational saved menus/feed; image files and preferences; NSCache feed, offline-filter LRU and Kingfisher; Today, Filters, Saved and Pick for me offline; cross-screen recovery corrections | Implementation [#30][i30], [#32][i32], [#34][i34], [#36][i36], [#38][i38], [#54-#58][i54] and [#62][i62] integrated/closed. iPhone captures and final demonstration remain in [#44][i44]. |
-| Juan Esteban | Detail/account concurrency; SwiftData report outbox; detail/draft files; BQ-04 clarity; detail LRU and panel NSCache; detail/report/publish/performance offline | Implementation [#29][i29], [#31][i31], [#33][i33], [#35][i35] and [#37][i37] closed. New BQ-07 remains [#43][i43] / [backend #15][back-i15]; cross-review evidence [#59][i59] and Instruments [#60][i60] remain open. |
+| Kevin | BQ-08; concurrent feed-image loading and local-content actor; relational saved menus/feed; image files and preferences; NSCache feed, offline-filter LRU and Kingfisher; Today, Filters, Saved and Pick for me offline; cross-screen recovery corrections | Implementation [#30][i30], [#32][i32], [#34][i34], [#36][i36], [#38][i38], [#54-#58][i54] and [#62][i62] integrated/closed. Physical-device walkthrough and delivery remain in [#44][i44]; image uploads are optional. |
+| Juan Esteban | Detail/account concurrency; SwiftData report outbox; detail/draft files; BQ-04 clarity; detail LRU and panel NSCache; detail/report/publish/performance offline | Implementation [#29][i29], [#31][i31], [#33][i33], [#35][i35] and [#37][i37] closed. Revised BQ-07 implemented in [#75][pr75] / [backend #18][back-pr18], with [#43][i43] / [backend #15][back-i15] closed; definition alignment below remains to document. Cross-review [#59][i59] and Instruments [#60][i60] remain open. |
 | Both | Shared architecture, session boundaries, integration and explanation of the partner's strategies | [#39 wiki/oral preparation][i39], [#44 physical evidence/video/delivery][i44]. Individual authorship follows commits and PRs, including shared corrections. |
 
-Issue #36 was closed after integration; its [closing comment][i36-close] explicitly keeps iPhone captures in
-#44/the wiki. #35 likewise closes code coverage, not the final device evidence. #37's title preserves the
+Issue #36 was closed after integration; its [closing comment][i36-close] records the physical validation follow-up in
+#44/the wiki; its image-upload suggestion is not imposed as a separate course requirement. #35 likewise closes code coverage, not the final device demonstration. #37's title preserves the
 original plan, but the implemented structures are **LRU for details and NSCache for panels**, as described in §6.
 
 ### iOS: integrated changes and feedback corrections
@@ -57,6 +57,7 @@ original plan, but the implemented structures are **LRU for details and NSCache 
 | [#52][pr52], [#53][pr53], [#61][pr61] | Session/draft/event durability, stable feed rows, one active image pipeline, account copy and contextual offline behavior across screens. **All three are merged into main.** |
 | [#65][pr65], [#71][pr71], [#73][pr73] | Juan's subsequent revision: simpler current clock, common SessionGate implementation, fewer account requests, clear folders/type names and architecture comments. The names/policies below describe this revision. |
 | [#72][pr72], [#74][pr74] | Juan's detail LRU and panel NSCache, then a concise BQ-04 validity summary/bar in iOS Rendimiento. BQ-04 remains a Sprint 2 question, not Juan's new Sprint 3 BQ. |
+| [#75][pr75], [#77][pr77] | Juan's usual-wait fallback and simpler question cards, then stable dish-ID bindings so removing a dish does not crash the publishing form. BQ-08's recent-evidence rule remains unchanged. |
 
 The [public Kanban][kanban] preserves Sprint 2 history and filters Sprint 3 by milestones. Kevin is project
 admin and Juan has Write access. Flow: **Backlog → Ready → In progress → In review → Done**. Frontend changes
@@ -74,7 +75,7 @@ and integrated through a pull request; issues carry the owner's name in the titl
 | Owner | Android issues |
 |---|---|
 | Camilo | BQ-10 [#41](https://github.com/cmolina12/UniEat-Android/issues/41) [#42](https://github.com/cmolina12/UniEat-Android/issues/42) [#43](https://github.com/cmolina12/UniEat-Android/issues/43) [#44](https://github.com/cmolina12/UniEat-Android/issues/44) (A/B variant [#38](https://github.com/cmolina12/UniEat-Android/issues/38)–[#40](https://github.com/cmolina12/UniEat-Android/issues/40) dropped, see §3), local storage [#47](https://github.com/cmolina12/UniEat-Android/issues/47), multithreading [#48](https://github.com/cmolina12/UniEat-Android/issues/48), caching [#49](https://github.com/cmolina12/UniEat-Android/issues/49), eventual connectivity in his views [#75](https://github.com/cmolina12/UniEat-Android/issues/75). All closed. |
-| Samuel | Sprint 3 BQ [#50](https://github.com/cmolina12/UniEat-Android/issues/50). Open. |
+| Samuel | BQ-13 pilot, upload and backend [#89](https://github.com/cmolina12/UniEat-Android/issues/89), [#90](https://github.com/cmolina12/UniEat-Android/issues/90), [#91](https://github.com/cmolina12/UniEat-Android/issues/91); storage/concurrency/cache/connectivity [#92](https://github.com/cmolina12/UniEat-Android/issues/92)–[#95](https://github.com/cmolina12/UniEat-Android/issues/95). Open at this check; each author must add actual implementation/validation. |
 | Juan José | Sprint 3 BQ [#51](https://github.com/cmolina12/UniEat-Android/issues/51), BQ-11 backend and dashboard [#79](https://github.com/cmolina12/UniEat-Android/issues/79) [#80](https://github.com/cmolina12/UniEat-Android/issues/80), BQ-06 measured wait [#81](https://github.com/cmolina12/UniEat-Android/issues/81), storage [#82](https://github.com/cmolina12/UniEat-Android/issues/82), multithreading [#83](https://github.com/cmolina12/UniEat-Android/issues/83), caching [#84](https://github.com/cmolina12/UniEat-Android/issues/84), connectivity [#85](https://github.com/cmolina12/UniEat-Android/issues/85), wiki [#86](https://github.com/cmolina12/UniEat-Android/issues/86). Open. |
 | Team | Strategy inventory [#45](https://github.com/cmolina12/UniEat-Android/issues/45), connectivity in every feature [#46](https://github.com/cmolina12/UniEat-Android/issues/46), wiki [#52](https://github.com/cmolina12/UniEat-Android/issues/52)–[#54](https://github.com/cmolina12/UniEat-Android/issues/54), ethics video [#55](https://github.com/cmolina12/UniEat-Android/issues/55), real device [#56](https://github.com/cmolina12/UniEat-Android/issues/56), Firebase APK [#57](https://github.com/cmolina12/UniEat-Android/issues/57), Bloque Neón [#58](https://github.com/cmolina12/UniEat-Android/issues/58). |
 
@@ -110,7 +111,7 @@ shared backend. Samuel's and Juan José's Sprint 3 work is recorded by them in t
 | Pick for me | Uses the applied feed and filters, including offline options; preserves the server's order rather than inventing a second ranking | [RecommendationViewModel][src-recommend] |
 | Saved menus | Account-scoped SwiftData menu/dish relationships, original save date, local removal and recovery after relaunch | [SavedMenusViewModel][src-saved], [local models][src-local-models] |
 | Menu detail / BQ-04 | Validity, current version, changes and pending reports; memory/file fallback and current server response; known expired/closed menus restrict actions | [MenuDetailViewModel][src-detail], [MenuDetailService][src-detail-service] |
-| Queue indicator / insufficient information | Only supported wait evidence becomes a numeric estimate; missing evidence is not zero; BQ-08 controls visibility for participants | [WaitTimeCard][src-wait-card], [WaitIndicatorPilot][src-pilot] |
+| Queue indicator / insufficient information | Recent estimate or labeled historical fallback in detail; missing evidence is not zero. Feed ranking and BQ-08 retain the recent-only rule | [WaitTimeCard][src-wait-card], [WaitIndicatorPilot][src-pilot] |
 | Selection and self-reported arrival | Distinct user actions recorded against publication/version; arrival requires a selection; neither action verifies a purchase | [MenuDetailViewModel][src-detail], [EventService][src-events] |
 | Community reports | Persist before sending; stable retry ID, observed time, original version and explicit rejection state; student reports do not silently overwrite official publications | [ReportFacade][src-reports], [LocalDatabase][src-database] |
 | Publish / edit / close | Restaurant permissions, approved establishment and optimistic `expectedVersion`; durable new-publication draft, late-read protection and feed/catalog invalidation after mutation | [PublishViewModel][src-publish], [PublishService][src-publish-service] |
@@ -156,11 +157,15 @@ Each student's new question is distinct from their Sprint 2 question.
 | BQ-03: Relevant Menus for the Current Student | Kevin / Type 2 / Sprint 2 | Ranked valid menus for budget, diet, area and available time. Retained in the feed; automatic catalog warm-up is excluded from user-search counts. |
 | BQ-04: Publication Validity and Reported Changes | Juan / Type 2 / Sprint 2 | Validity/version/report notices before a student travels. Continued in Sprint 3 through clearer dashboard percentages, distinct menu counts and a concise iOS summary; not counted as the new BQ. |
 | **BQ-08: Waiting-Time Indicator Evaluation** | **Kevin / Type 3 / Sprint 3** | Does displaying a wait indicator reduce selections followed within ten minutes by a long-line complaint or another-establishment selection, compared with no indicator? Evaluates whether to keep/redesign the feature; connects to PAS-06 and students' limited breaks. **Implemented in app, API, SQL and shared dashboard; real pilot outcomes not established here.** |
-| **BQ-07: Positive Accuracy Confirmations** | **Juan / Type 3 / Sprint 3** | Does a positive-confirmation option improve the reported menu-match rate versus outdated-only reporting, using the same post-visit assessment? Evaluates whether positive confirmations should be retained. **End-to-end implementation/evidence pending in [#43][i43] / [backend #15][back-i15].** |
+| **BQ-07: Waiting time for the selected establishment (revised)** | **Juan / Type 2 / Sprint 3 implementation** | Current detail shows a recent estimate or a labeled usual wait for that establishment, weekday and time; the shared dashboard shows its basis per establishment. Implemented in [iOS #75][pr75] / [backend #18][back-pr18]; original positive-confirmation proposal discarded. **Document the replacement rationale and alignment with the Sprint 1 identifiers/category limits.** |
 
-For BQ-07, both variants need the **same post-visit assessment** and response rates. Positive-confirmation
-counts alone cannot fairly compare perceived accuracy because only one variant offers that action. BQ-08's
-assignment infrastructure can be reused, but its availability does not implement BQ-07's assessment or metrics.
+The BQ-07 implementation now differs from the original Sprint 1 positive-confirmation question. It closely
+matches Sprint 1's BQ-06 wait-estimation topic: the team should explicitly record the replacement rationale,
+identifier mapping and consistency with the course's question-type limits. Do not present the discarded
+confirmation experiment as implemented. The new historical fallback uses the same establishment, weekday
+and ±30-minute time slot over four weeks, one observation per student/day and at least three observations.
+`waitMinutes` remains recent-only for ranking and BQ-08; historical-only evidence does not make a pilot
+exposure eligible.
 
 ### BQ-08 pipeline and definitions
 
@@ -205,12 +210,92 @@ Voluntary enrollment, repeated users, effects between sessions and unobserved co
 interpretation. Selection is not purchase; no complaint is not verified satisfaction. Test fixtures are
 not participant results. [Backend contract and definitions][back-bq08].
 
+### BQ-08: how to test the app-to-dashboard flow
+
+**Open the UniEat dashboard.** From the updated backend checkout, run:
+
+```sh
+python -m http.server 8765 --bind 127.0.0.1 --directory dashboard
+```
+
+On macOS use `python3` instead of `python`. Open `http://127.0.0.1:8765/` and sign in with a **UniEat
+admin email/password**. The project URL/publishable key must match the iOS app. A GitHub/Supabase console
+session is separate from this app account. Stop the local server with Ctrl+C when finished; opening the
+HTML directly is also supported. The HTML table gives the detailed counters; the simplified iOS
+Rendimiento card shows the resulting answer and completed group sizes.
+
+Select **Last 7 days** (or 28 for older observations), then find **“BQ-08 · Does displaying the wait indicator
+help?”**. It refreshes every three seconds while visible. This dashboard reads the data; opening it does
+not enroll a student or generate a selection.
+
+1. **Prepare an eligible menu.** Use an active publication whose recent queue estimate has at least three
+   observations from different students in the last 30 minutes. Prepare these before enrolling the pilot
+   accounts, or use separate supporting accounts, so an earlier selection does not consume a participant's
+   first eligible attempt. In iOS: open the menu, choose it, mark
+   self-reported arrival and use “¿Cuánta fila hay?” → “Enviar tiempo de fila”. For a genuine pilot use actual
+   observations; controlled synthetic data belongs in a local/test environment. The new historical
+   “Normalmente…” estimate alone does **not** satisfy BQ-08's recent-evidence rule.
+2. **Enroll from the student app.** Sign in as a student, go to Perfil and enable **“Participar en la evaluación
+   del indicador de fila”**. Admin/restaurant accounts cannot enroll. Keep the app connected and return to Hoy;
+   refresh after the queue evidence is available. The server randomly assigns control or treatment for that
+   session. Control shows “Evaluación en curso”; treatment shows the supported `~N min de fila` indicator.
+3. **Record the initial selection.** After viewing that live feed card, open it and tap **“Elegir este menú”**.
+   Opening a detail alone is not a selection. Keep the same student account for follow-up. The menu/version
+   must match its recorded exposure; offline copies do not create eligible initial observations.
+4. **Exercise follow-up.** Within ten minutes, either choose a menu from a **different establishment**, or
+   use “Reportar un cambio” → **“La fila fue demasiado larga”**. For a no-outcome case do neither. Sending a
+   numeric number of wait minutes is an observation, not that complaint. Both outcomes together count once.
+5. **Observe completion.** Refresh the dashboard while waiting. A selection remains “Windows in progress”
+   until its full ten-minute window has elapsed, even if a complaint arrived earlier. Afterwards it moves
+   to “Complete selections”; the combined outcome appears for that completed follow-up when applicable.
+6. **Interpret the comparison.** A numeric rate requires five completed eligible selections in that variant;
+   the difference needs both variants to meet that minimum. Assignment is random, so ten sessions do not
+   guarantee five per group. Each assigned session contributes one initial selection. Repeated clicks in
+   one session do not fill the sample, and repeated users must not be presented as independent participants.
+
+| Dashboard row | Expected transition / diagnostic |
+|---|---|
+| Assigned sessions | Increases after successful opt-in/assignment; zero means there is no enrolled assignment in the selected period |
+| Exposed sessions | Increases after an eligible live feed impression; assigned but zero exposed suggests missing recent queue evidence, offline/cached source or unsent events |
+| Windows in progress | Increases after the first eligible selection until ten minutes have elapsed |
+| Complete selections | Increases when that observation window is complete; it is the rate denominator |
+| Combined outcomes (counted once) | Increases for a completed follow-up with complaint or another-establishment selection |
+| Combined outcome rate / result | `—` / “Insufficient data” is correct below the minimum; a negative with-minus-without difference is an observed lower outcome rate with the indicator, not causal proof |
+
+**Read-only diagnostic, 30 October 2026:** the shared seven-day aggregate had **0 assignments in both
+variants**, and the database had **8 active menus, 0 with sufficient recent queue evidence**. Thus a missing
+comparison was expected: no eligible cohort had started. Deployment inspection found `api-v1` **v13 ACTIVE**
+and all **14 migrations aligned**. No pilot events or assignments were inserted during this check.
+
+For the project owner, `select public.bq08_snapshot(7);` in Supabase SQL Editor inspects the same aggregate
+used by the endpoint. It diagnoses the pipeline; it does not create a participant or replace the dashboard.
+If a student's assignment succeeds but the exposure does not increase, first check the recent-evidence rule
+and a live refresh. If exposure exists but no initial selection appears, check the actual “Elegir este menú”
+action, matching publication/version and event upload.
+
+**Automated calculation check (local stack).** In a disposable local Supabase environment with Docker running:
+
+```sh
+npm ci
+npm run start
+npm run db:reset
+npx supabase test db --local supabase/tests/database/bq08.test.sql
+```
+
+`db:reset` recreates that local test database. The BQ-08 file has **14 pgTAP assertions**, uses synthetic
+fixtures inside a transaction and ends with rollback. It covers complete/incomplete windows, no double
+counting, numeric/late complaints, offline exclusion and sample suppression. Consequently it does **not**
+leave demo figures in the dashboard after it finishes. The integration suite additionally tests assignment,
+consent, roles and event metadata. These tests passed in [backend CI][back-ci]; this workstation's Docker
+daemon was stopped, so a new local SQL execution was not claimed. The app/pilot walkthrough remains the
+way to demonstrate real data flowing through the system.
+
 ### Android business questions
 
 | BQ | Author / type | Rationale and status |
 |---|---|---|
 | **BQ-10: Entrance Information Presentation** | Camilo / **Type 3** (feature analysis), [Sprint 1 §6.3](../wiki/Sprint-1#bq-10--entrance-information-presentation) | Do establishments with complete location references (pin, photo and entrance description) get more reported arrivals and fewer "couldn't find it" reports than establishments missing at least one? It evaluates whether the location card (BQ-05, Sprint 2) actually helps students reach the place. **Implemented end to end.** |
-| Samuel's Sprint 3 BQ | Samuel | Tracked in [#50](https://github.com/cmolina12/UniEat-Android/issues/50). |
+| **BQ-13: Connectivity and Cache Evaluation** | Samuel / Type 5 (Type*, combining Types 1 and 3), [Sprint 1](../wiki/Sprint-1#bq-13--connectivity-and-cache-evaluation) | Compare feed-rendering time and sessions without selection between cache-enabled and online-only variants under comparable connections; supports the cache decision. Current tracking: [#89](https://github.com/cmolina12/UniEat-Android/issues/89)–[#95](https://github.com/cmolina12/UniEat-Android/issues/95), open; implementation/results still to be documented by Samuel. |
 | **BQ-11: Attention by Food Category and Price Range** | Juan José / Type 4, [Sprint 1 §6.4](../wiki/Sprint-1#bq-11--attention-by-food-category-and-price-range) | Tracked in [#51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80). |
 
 #### BQ-10 pipeline and design decision
@@ -358,7 +443,7 @@ The protection is useful local navigation/actions plus feedback, not one generic
 
 ### iOS: reproducible connectivity scenarios
 
-These are implementation/demo protocols; their physical-device capture slots are in §7.
+These are implementation/demo protocols; §7 distinguishes automated checks from the physical demonstration. Screenshots are optional.
 
 | Scenario | Actions to reproduce | Expected behavior / what to record |
 |---|---|---|
@@ -401,22 +486,8 @@ buttons. Each view has its own message and behavior; there is no single generic 
 | **Elevator** (signal lost during or after a load) | During a load, the request fails or times out and the view falls back to its saved copy. After a load, the feed, the detail and Rendimiento switch to the copy saved when the data arrived, so the "Sin conexión · guardado a las HH:MM" notice appears at once ([#87](https://github.com/cmolina12/UniEat-Android/pull/87)). When the signal returns the view reloads by itself and queued reports are sent |
 | **Q building** (weak, slow signal) | A dead link fails fast: connect 5 s, silence between packets 8 s. A slow answer may take up to 30 s ([ApiClient.kt](https://github.com/cmolina12/UniEat-Android/blob/main/app/src/main/java/co/edu/uniandes/unieat/data/remote/ApiClient.kt)). While a request is pending, the feed, the detail and Rendimiento already show the saved copy with "Actualizando… · mientras tanto, menús guardados a las HH:MM" instead of a spinner ([#78](https://github.com/cmolina12/UniEat-Android/pull/78)). The first version capped the whole request at 10 s; on the emulator's EDGE profile the 15 KB feed was still downloading at 10 s and always ended as "Sin conexión", so the ceiling became 30 s ([#88](https://github.com/cmolina12/UniEat-Android/pull/88)). The same test now loads the fresh feed in about 18 s, with the saved copy visible meanwhile |
 
-Screenshots (Android emulator, airplane mode or EDGE speed with GPRS delay over cellular, 30 October 2026):
-
-| Basement: cold start | Basement: Rendimiento | Detail offline | Report queued |
-|---|---|---|---|
-| <img src="assets/sprint3-android/coldstart-feed-offline.jpg" width="200" alt="Feed opened offline with the saved copy and its time"> | <img src="assets/sprint3-android/coldstart-rendimiento-offline.jpg" width="200" alt="Rendimiento opened offline with the saved data and its time"> | <img src="assets/sprint3-android/detail-offline.jpg" width="200" alt="Menu detail offline from the saved copy"> | <img src="assets/sprint3-android/report-queued-offline.jpg" width="200" alt="Report sheet: report saved and sent when the signal returns"> |
-| Role tabs restored from DataStore; "menús guardados a las HH:MM" | "datos guardados a las HH:MM · se actualizan al volver la señal" | "menú guardado a las HH:MM · puede haber cambiado" | "No encontré el local" accepted offline and kept in Room |
-
-| Pending reports | Perfil (restaurant) | Publicar | Admin: requests and roles |
-|---|---|---|---|
-| <img src="assets/sprint3-android/detail-pending-reports.jpg" width="200" alt="Detail showing one report waiting for signal"> | <img src="assets/sprint3-android/perfil-offline.jpg" width="200" alt="Profile offline with role and establishments"> | <img src="assets/sprint3-android/publicar-offline.jpg" width="200" alt="Publish form offline with draft notice"> | <img src="assets/sprint3-android/admin-offline-roles.jpg" width="200" alt="Admin lists offline with disabled actions"> |
-| "1 reporte esperando señal" | Saved establishments; request kept as draft | Draft kept on disk; publish and close need signal | Lists readable; approve and "Hacer admin" disabled |
-
-| Elevator: feed | Elevator: detail | Elevator: Rendimiento | Q building: while loading |
-|---|---|---|---|
-| <img src="assets/sprint3-android/elevator-feed.jpg" width="200" alt="Feed after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/elevator-detail.jpg" width="200" alt="Detail after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/elevator-rendimiento.jpg" width="200" alt="Rendimiento after the signal dropped, with saved-copy notice"> | <img src="assets/sprint3-android/q-building-actualizando.jpg" width="200" alt="Feed on EDGE showing the saved copy while updating"> |
-| Signal lost after loading | Signal lost after loading | Signal lost after loading | "Actualizando… · mientras tanto, menús guardados a las HH:MM" |
+The subgroup's existing image files remain in wiki history/assets as optional supporting material;
+no screenshot upload is imposed as an acceptance criterion here.
 
 The feed, filter and recommendation views of Juan José and the login/profile views of Samuel keep the Sprint 2
 behavior listed above; their Sprint 3 connectivity work is tracked in [#85](https://github.com/cmolina12/UniEat-Android/issues/85) and [#46](https://github.com/cmolina12/UniEat-Android/issues/46).
@@ -463,9 +534,9 @@ the current session faster and are never presented as live data.
 
 | Scope / revision | Actual evidence | Meaning / limits |
 |---|---|---|
-| iOS `main` `516255c` | [CI run 41145884740][ios-ci]: simulator build, **12 core tests + 69 app XCTest, zero failures** | Includes four new detail/panel cache tests, 17 offline-screen regressions, three offline-filter LRU tests and earlier storage/session/feed/image/report tests. Simulator evidence, not a physical iPhone run. |
-| Backend `main` `1da6c87` | [CI run 41145707612][back-ci]: **37 domain tests, 6 dashboard tests, 27 API tests, 32 pgTAP assertions**, all passed | Latest BQ-04 additions included; synthetic SQL fixtures are transaction-rolled-back test data, not pilot participants. |
-| Shared deployment record, 30 October at 07:43 America/Bogota | [Recorded deployment][back-deployment]: `api-v1` v12, revision `e269969`, 12 migrations, Supabase client 2.117.2; 17 remote HTTP checks passed | This is the last deployment recorded by this audit, not a new live deployment check. Later backend `1da6c87` BQ-04 code needs deployment confirmation; code CI alone does not prove deployment. |
+| iOS `main` `fb8854e` | [CI run 41155343708][ios-ci]: simulator build, **12 core tests + 71 app XCTest, zero failures** | Includes four new detail/panel cache tests, 17 offline-screen regressions, three offline-filter LRU tests and earlier storage/session/feed/image/report tests. Simulator evidence, not a physical iPhone run. |
+| Backend `main` `2c1ca98` | [CI run 41152829321][back-ci]: **37 domain tests, 6 dashboard tests, 28 API tests, 41 pgTAP assertions**, all passed | Latest BQ-04/BQ-07 additions included; synthetic SQL fixtures are transaction-rolled-back test data, not pilot participants. |
+| Shared environment, read-only check 30 October | `api-v1` **v13 ACTIVE**, all **14 local/remote migration entries aligned**, including BQ-04 and historical wait | This verifies deployment metadata/history and BQ-08's database aggregate. The [earlier v12 deployment record][back-deployment] remains historical; this check does not claim a new authenticated HTTP walkthrough. |
 | Earlier integration evidence | [#52 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41030639676), [#53 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41053353103), [#61 CI](https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41096035267) | Historical regression records and authorship. Current source/CI above supersede old policy/name descriptions. |
 
 The recorded deployment verified Auth, JWT/role enforcement, automatic feed/detail, consent/platform checks,
@@ -474,48 +545,22 @@ Existing data and demo cron jobs were preserved. The record had no real pilot as
 current participant counts or an efficacy result. The implemented analytics use the shared database/pipeline
 and existing panel; the pending BQs listed in §3 are not implied to be complete.
 
-### iOS: capture and demonstration slots
+### iOS: demonstration and verification
 
-**No physical iPhone captures have been attached to this page at this update.** The source and closed
-implementation issues are not presented as photographic evidence. Replace each pending slot with actual
-images/video and a short explanation after running the scenario. Keep Android emulator images attributed
-to Android; they do not establish an iOS device result.
+The activity's wiki item 2 (page 2) requires describing eventual-connectivity scenarios, justifying the
+strategies and showing how the app behaves. It does **not** prescribe screenshots, a screenshot count or
+one image upload per view. The viva voce rubric requires useful offline navigation/features, code and
+explanation; the activity also requires a real-device demonstration. Screenshots are an optional way to
+support this, not an additional mandatory deliverable.
 
-| ID / owner | Required capture or measurement | State / location |
-|---|---|---|
-| IOS-01 / Kevin | Today, Filters, Saved and Pick for me: online load → save → airplane mode → relaunch → navigate → reconnect; show copy date and missing-copy case | **PENDING UPLOAD** · [#44][i44] |
-| IOS-02 / Juan | Detail offline, pending report/version/time, reconnection upload and unavailable/expired menu | **PENDING UPLOAD** · [#44][i44], [#59][i59] |
-| IOS-03 / Juan | New-publication draft survives relaunch; publish/edit/close blocked offline; account/list revalidated on recovery | **PENDING UPLOAD** · [#44][i44] |
-| IOS-04 / Both | Profile/roles/approvals: dated account copy, missing versus empty list, server authority and account switch | **PENDING UPLOAD** · [#44][i44], [#59][i59] |
-| IOS-05 / Kevin | BQ-08 voluntary opt-in, both variants, eligible exposure/selection and same-period iOS/HTML panel; insufficient-data display if no real cohort | **PENDING UPLOAD**; label participant/test data honestly |
-| IOS-06 / Each author | Code/screens demonstrating actor/async-let/TaskGroup scopes and relational/file/preferences behavior, including relaunch | **PENDING DEMONSTRATION**; use §4 code links |
-| IOS-07 / Juan with Kevin | Cold/warm image/detail/panel cache: network request count/bytes, disk, resident memory, UI responsiveness and Instruments trace | **PENDING MEASUREMENT** · [#60][i60]; no speedup percentage claimed |
-| IOS-08 / Both | Upgrade with prior reports/saves, sign-out/account switch, GPS denied/offline and network loss in flight | **PENDING DEVICE REGRESSION RECORD** · [#44][i44], [#59][i59] |
+The scenarios and expected behavior are documented in §5. Demonstrate Today/Filters/Saved/Pick for me,
+detail/report retry, publication draft/permission recovery and period-specific metrics on the submitted
+physical-device build. Record an honest short result if documenting a run; no screenshot placeholder is
+required. Automated CI is not a claim that this physical walkthrough already happened.
 
-For every uploaded record include: **author, date/time, physical device model, iOS version, app commit,
-account role, initial cache/network state, steps, expected/observed result and image/video/trace link**.
-An image should be readable at full resolution; use a caption and link to the original. If an operation
-fails, record it and its corrective issue rather than marking the scenario passed.
-
-<details>
-<summary>iOS evidence entry template (fill with an actual run)</summary>
-
-```text
-ID: IOS-__
-Author / date:
-Device / iOS / app commit:
-Role / starting data / network conditions:
-Steps:
-Expected result:
-Observed result:
-Capture or trace URL:
-Related issue / correction:
-```
-
-Upload original files under assets/sprint3-ios/ when available. No broken image placeholders are inserted
-before those files exist.
-
-</details>
+The remaining team QA follow-ups are [#44 physical-device regression/delivery][i44], [#59 cross-review][i59]
+and [#60 Instruments][i60]. Instruments measurements can substantiate performance claims; an Instruments
+upload is not separately prescribed by the supplied activity/rubric. No measured speedup is claimed here.
 
 ### Android verification and evidence
 
@@ -531,9 +576,9 @@ each PR. The demo menus are renewed by pg_cron ([backend #12](https://github.com
 | Required evidence | Who | Status |
 |---|---|---|
 | Real Android device run | Team | [#56](https://github.com/cmolina12/UniEat-Android/issues/56), pending |
-| Screenshots of the offline scenarios above | Camilo | [#53](https://github.com/cmolina12/UniEat-Android/issues/53), done (§5) |
+| Offline scenarios and behavior | Camilo | Documented in §5; original optional images retained in the wiki files/history |
 | APK through Firebase to the 7 TAs and Teams message | Team | [#57](https://github.com/cmolina12/UniEat-Android/issues/57), pending |
-| Samuel's and Juan José's BQs and strategies | Each author | [#50](https://github.com/cmolina12/UniEat-Android/issues/50), [#51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
+| Samuel's and Juan José's BQs and strategies | Each author | Samuel [#89](https://github.com/cmolina12/UniEat-Android/issues/89)–[#95](https://github.com/cmolina12/UniEat-Android/issues/95); Juan José [#79](https://github.com/cmolina12/UniEat-Android/issues/79)–[#86](https://github.com/cmolina12/UniEat-Android/issues/86) |
 | Bloque Neón submission | Team | [#58](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
 
 ## 8. Individual explanation and delivery checklist
@@ -543,11 +588,11 @@ each PR. The demo menus are renewed by pg_cron ([backend #12](https://github.com
 | Deliverable / viva voce requirement | Where it is consolidated | Remaining acceptance |
 |---|---|---|
 | All Sprint 2 and Sprint 3 features and feedback corrections | §1-§2 | Verify on device with the submitted commit |
-| New BQ per student, author/type/rationale, original Sprint 1 question | §3 | Juan BQ-07 end-to-end and each Android author's own completion; real results if claimed |
+| New BQ per student, author/type/rationale, original Sprint 1 question | §3 | Document revised Juan BQ-07's Sprint 1 mapping/type rationale and each Android author's own completion; real results if claimed |
 | DB-connected analytics and GUI in the same dashboard/pipeline | §3, §7 | Actual app/panel demonstration; no manual data files replacing the pipeline |
 | Concurrency per author: scope, I/O/Main separation, results/cancellation | §4 | Each student explains their own and their partner's implementation |
 | Local relational storage, files and preferences/Keychain | §4 | Show persistence/relaunch and ownership; explain recoverable cache versus user/pending data |
-| Eventual connectivity for each feature, useful offline navigation/actions | §5 and capture slots §7 | Real scenarios/captures; a generic app-wide message alone is insufficient |
+| Eventual connectivity for each feature, useful offline navigation/actions | §5 and demonstration guidance §7 | Show the documented behavior and useful offline features; screenshots are optional |
 | Image library and cache structure/parameters/decisions | §6 | Explain eviction/TTL/keys/costs; physical measurements where claimed |
 | Collaboration: issues, milestones, Kanban, commits and PR review | §1 links and repository history | Preserve authentic authorship/reviews and update actual task criteria |
 | Real devices, video, distribution and submission | Checklist below | Human actions and accessible links still required |
@@ -559,29 +604,29 @@ and parameters support preparation; they do not certify individual understanding
 
 ### Remaining Android author spaces
 
-The Android subsections already contain their subgroup's published material; they were preserved from wiki
+The Android subsections contain their subgroup's published text; optional screenshot embeds were removed without deleting their files. This text comes from wiki
 revisions `e975dd2`/`84d7381`/`13c06c7`, not independently re-audited as iOS work. Extend those sections with each
 remaining author's real implementation/evidence. The slots below reserve that work without overwriting Camilo.
 
 | Author | New BQ and analytics slot | Concurrency / storage / caching slot | Per-view connectivity and device evidence slot |
 |---|---|---|---|
-| Samuel Rozen | **TO COMPLETE:** Sprint 3 question, identifier/type/rationale, app → database → shared panel, code/PR; [Android #50](https://github.com/cmolina12/UniEat-Android/issues/50) | **TO COMPLETE:** own scopes/results, actual local models/files/preferences and cache structure/parameters with source links | **TO COMPLETE:** own screens, scenarios, original captures, device/OS/commit and observed results |
-| Juan José Murillo | **TO COMPLETE:** BQ-11 question/type/rationale, aggregation and shared panel; [Android #51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80) | **TO COMPLETE:** individual evidence for [#82](https://github.com/cmolina12/UniEat-Android/issues/82), [#83](https://github.com/cmolina12/UniEat-Android/issues/83), [#84](https://github.com/cmolina12/UniEat-Android/issues/84) | **TO COMPLETE:** [#85](https://github.com/cmolina12/UniEat-Android/issues/85), [#86](https://github.com/cmolina12/UniEat-Android/issues/86), authentic own-screen/device evidence |
-| Camilo Molina | Published BQ-10 comparison/design decision in §3 | Published Kotlin/Room/DataStore/files/Coil/LruCache/SparseArray decisions in §4/§6 | Published emulator captures in §5; physical-device/distribution evidence remains in §7 |
+| Samuel Rozen | **TO COMPLETE:** BQ-13 app → database → shared panel and actual code/PR; [#89](https://github.com/cmolina12/UniEat-Android/issues/89)–[#91](https://github.com/cmolina12/UniEat-Android/issues/91) | **TO COMPLETE:** storage [#92](https://github.com/cmolina12/UniEat-Android/issues/92), concurrency [#93](https://github.com/cmolina12/UniEat-Android/issues/93), cache [#94](https://github.com/cmolina12/UniEat-Android/issues/94), with source/decisions | **TO COMPLETE:** own-screen connectivity [#95](https://github.com/cmolina12/UniEat-Android/issues/95), device/OS/commit and observed behavior; optional supporting media |
+| Juan José Murillo | **TO COMPLETE:** BQ-11 question/type/rationale, aggregation and shared panel; [Android #51](https://github.com/cmolina12/UniEat-Android/issues/51), [#79](https://github.com/cmolina12/UniEat-Android/issues/79), [#80](https://github.com/cmolina12/UniEat-Android/issues/80) | **TO COMPLETE:** individual evidence for [#82](https://github.com/cmolina12/UniEat-Android/issues/82), [#83](https://github.com/cmolina12/UniEat-Android/issues/83), [#84](https://github.com/cmolina12/UniEat-Android/issues/84) | **TO COMPLETE:** [#85](https://github.com/cmolina12/UniEat-Android/issues/85), [#86](https://github.com/cmolina12/UniEat-Android/issues/86), own-screen/device demonstration |
+| Camilo Molina | Published BQ-10 comparison/design decision in §3 | Published Kotlin/Room/DataStore/files/Coil/LruCache/SparseArray decisions in §4/§6 | Published emulator scenarios in §5; physical-device/distribution follow-up remains in §7 |
 
 ### Final delivery actions and links
 
 - [x] Consolidated Sprint 3 wiki page with iOS ownership, code, decisions, current CI and preserved Android sections.
-- [x] iOS implementation/optimization PRs through #74 integrated into `main`; 12 core + 69 app tests and build passed at the recorded revision.
-- [ ] Complete Juan's BQ-07 and the remaining individual Android work; update author/type/rationale/source and actual tests.
-- [ ] Attach iPhone evidence IOS-01–IOS-08 and record the real-device demonstration for each platform.
-- [ ] Attach Instruments/cross-review results in #59/#60 and update any resulting corrections.
+- [x] iOS implementation/optimization PRs through #77 integrated into `main`; 12 core + 71 app tests and build passed at the recorded revision.
+- [ ] Align the revised BQ-07 definition with Sprint 1 identifiers/type limits and document its replacement rationale; complete remaining individual Android material.
+- [ ] Complete the real-device demonstration for each platform using the scenarios in §5; screenshots are optional, with no mandatory upload slots.
+- [ ] Complete the team's cross-review/QA follow-ups in #59/#60 and document corrections; no separate Instruments upload requirement is claimed.
 - [ ] Record and link the **six-minute ethics video**: **PENDING LINK**. Add authors, duration and access verification. Discuss consent, user-linked events, retention/account isolation, estimation uncertainty, participant withdrawal and responsible interpretation; align the final video with the course competences sheet.
 - [ ] Rehearse each author's own four strategy groups and explanation of the same-platform partner's code.
 - [ ] iOS: team sends the required Teams notice/coordinates the TA's physical-device test: **PENDING RECORD**.
 - [ ] Android: team sends Firebase invitations/APK to the assigned TAs and the required Teams notice: **PENDING RECORD**; see the Android issues in §7 and the activity's recipient list.
 - [ ] Team submits the **group repository link in Bloque Neón before the deadline** and records confirmation: **PENDING RECORD**.
-- [ ] Verify public wiki/project access, repository/source permissions, original screenshot readability and video link permissions before submission.
+- [ ] Verify public wiki/project access, repository/source permissions, video link permissions and legibility of any optional visual material before submission.
 
 The activity provides a ten-minute grace period for the distribution/coordination messages after the deadline;
 this is not an extension of the wiki/repository submission deadline. GitHub edit timestamps are part of the
@@ -591,7 +636,7 @@ as completed by writing this page.
 ## 9. References and maintenance
 
 - Course references supplied to the team: **ISIS3510-SPRINT3-Activity description**, pp. 1–6, and **VivaVoce3**.
-  They define the inventory/justifications, individual implementation/explanation, real-device evidence,
+  They define the inventory/justifications, individual implementation/explanation, real-device demonstration,
   collaboration, ethics video and submission requirements mapped in §8.
 - [Sprint 1 definitions and original BQs](../wiki/Sprint-1#6-business-questions), [Sprint 2 implementation](../wiki/Sprint-2).
 - [Current iOS architecture][ios-architecture], [iOS source snapshot][ios-tree], [shared BQ-08 contract][back-bq08],
@@ -602,17 +647,17 @@ recorded commit and test link together. Replace pending slots only when the arti
 closed for implementation is not a substitute for a pending device/video/delivery record.
 
 [ios-repo]: https://github.com/k-alvarezr/UniEat---iOS
-[ios-tree]: https://github.com/k-alvarezr/UniEat---iOS/tree/516255c0d5300660fdbc15d9d531f6b46a62f297
-[ios-ci]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41145884740
+[ios-tree]: https://github.com/k-alvarezr/UniEat---iOS/tree/fb8854e06206a1e70413e26b56c0b52f9b2ac99d
+[ios-ci]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/41155343708
 [back-repo]: https://github.com/EstebanRojas01/UniEat---iOS-Back
-[back-ci]: https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41145707612
+[back-ci]: https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/41152829321
 [kanban]: https://github.com/users/k-alvarezr/projects/2/views/6
 [ios-milestone]: https://github.com/k-alvarezr/UniEat---iOS/milestone/4
 [back-milestone]: https://github.com/EstebanRojas01/UniEat---iOS-Back/milestone/1
 [back-i15]: https://github.com/EstebanRojas01/UniEat---iOS-Back/issues/15
-[back-bq08]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/1da6c87486eb6caf1a48b1e40f07c21a45383f94/docs/sprint3-bq08.md
-[back-deployment]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/1da6c87486eb6caf1a48b1e40f07c21a45383f94/docs/supabase-deployment-2026-10-30.md
-[ios-architecture]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/docs/architecture.md
+[back-bq08]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/2c1ca98ec479731c072284a160de457b4cb007ef/docs/sprint3-bq08.md
+[back-deployment]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/2c1ca98ec479731c072284a160de457b4cb007ef/docs/supabase-deployment-2026-10-30.md
+[ios-architecture]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/docs/architecture.md
 [i36-close]: https://github.com/k-alvarezr/UniEat---iOS/issues/36#issuecomment-6529555543
 [i29]: https://github.com/k-alvarezr/UniEat---iOS/issues/29
 [i30]: https://github.com/k-alvarezr/UniEat---iOS/issues/30
@@ -646,39 +691,43 @@ closed for implementation is not a substitute for a pending device/video/deliver
 [pr72]: https://github.com/k-alvarezr/UniEat---iOS/pull/72
 [pr73]: https://github.com/k-alvarezr/UniEat---iOS/pull/73
 [pr74]: https://github.com/k-alvarezr/UniEat---iOS/pull/74
-[src-container]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/App/AppContainer.swift
-[src-session]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/App/SessionStore.swift
-[src-clock]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/App/ServerClock.swift
-[src-auth]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Auth/AuthViewModel.swift
-[src-profile]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Profile/ProfileView.swift
-[src-feed-view]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Feed/FeedView.swift
-[src-feed]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Feed/FeedViewModel.swift
-[src-filters]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Feed/FiltersViewModel.swift
-[src-filter-rules]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/Packages/UniEatCore/Sources/UniEatCore/OfflineMenuFiltering.swift
-[src-recommend]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Recommend/RecommendationViewModel.swift
-[src-saved]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Profile/SavedMenusViewModel.swift
-[src-local-models]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/LocalContentModels.swift
-[src-detail]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Detail/MenuDetailViewModel.swift
-[src-detail-service]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Services/MenuDetailService.swift
-[src-wait-card]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Detail/WaitTimeCard.swift
-[src-pilot]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Services/WaitIndicatorPilot.swift
-[src-events]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Services/EventService.swift
-[src-reports]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Services/ReportFacade.swift
-[src-database]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/LocalDatabase.swift
-[src-publish]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Publish/PublishViewModel.swift
-[src-publish-service]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Services/PublishService.swift
-[src-establishment]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Establishment/EstablishmentViewModel.swift
-[src-roles]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Admin/AdminRolesViewModel.swift
-[src-approvals]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Admin/AdminApprovalsViewModel.swift
-[src-performance-view]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Performance/PerformanceView.swift
-[src-performance]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Features/Performance/PerformanceViewModel.swift
-[src-images]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Cache/FeedImageStore.swift
-[src-content]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/LocalContentService.swift
-[src-content-store]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/LocalContentStore.swift
-[src-files]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/FileStore.swift
-[src-defaults]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Storage/UserDefaultsStore.swift
-[src-connectivity]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Network/ConnectivityService.swift
-[src-feed-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Cache/FeedMemoryCache.swift
-[src-filter-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Cache/OfflineFilterCache.swift
-[src-detail-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Cache/DetailMemoryCache.swift
-[src-panel-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/516255c0d5300660fdbc15d9d531f6b46a62f297/UniEatApp/Cache/PanelMemoryCache.swift
+[src-container]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/App/AppContainer.swift
+[src-session]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/App/SessionStore.swift
+[src-clock]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/App/ServerClock.swift
+[src-auth]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Auth/AuthViewModel.swift
+[src-profile]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Profile/ProfileView.swift
+[src-feed-view]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Feed/FeedView.swift
+[src-feed]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Feed/FeedViewModel.swift
+[src-filters]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Feed/FiltersViewModel.swift
+[src-filter-rules]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/Packages/UniEatCore/Sources/UniEatCore/OfflineMenuFiltering.swift
+[src-recommend]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Recommend/RecommendationViewModel.swift
+[src-saved]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Profile/SavedMenusViewModel.swift
+[src-local-models]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/LocalContentModels.swift
+[src-detail]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Detail/MenuDetailViewModel.swift
+[src-detail-service]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Services/MenuDetailService.swift
+[src-wait-card]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Detail/WaitTimeCard.swift
+[src-pilot]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Services/WaitIndicatorPilot.swift
+[src-events]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Services/EventService.swift
+[src-reports]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Services/ReportFacade.swift
+[src-database]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/LocalDatabase.swift
+[src-publish]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Publish/PublishViewModel.swift
+[src-publish-service]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Services/PublishService.swift
+[src-establishment]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Establishment/EstablishmentViewModel.swift
+[src-roles]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Admin/AdminRolesViewModel.swift
+[src-approvals]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Admin/AdminApprovalsViewModel.swift
+[src-performance-view]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Performance/PerformanceView.swift
+[src-performance]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Features/Performance/PerformanceViewModel.swift
+[src-images]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Cache/FeedImageStore.swift
+[src-content]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/LocalContentService.swift
+[src-content-store]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/LocalContentStore.swift
+[src-files]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/FileStore.swift
+[src-defaults]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Storage/UserDefaultsStore.swift
+[src-connectivity]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Network/ConnectivityService.swift
+[src-feed-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Cache/FeedMemoryCache.swift
+[src-filter-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Cache/OfflineFilterCache.swift
+[src-detail-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Cache/DetailMemoryCache.swift
+[src-panel-cache]: https://github.com/k-alvarezr/UniEat---iOS/blob/fb8854e06206a1e70413e26b56c0b52f9b2ac99d/UniEatApp/Cache/PanelMemoryCache.swift
+
+[pr75]: https://github.com/k-alvarezr/UniEat---iOS/pull/75
+[pr77]: https://github.com/k-alvarezr/UniEat---iOS/pull/77
+[back-pr18]: https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/18
