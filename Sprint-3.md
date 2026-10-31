@@ -55,6 +55,7 @@ does not establish completion of those actions.
 5. [[Eventual connectivity by feature](https://github.com/EstebanRojas01/Moviles/wiki/Sprint-3/_edit#5-eventual-connectivity-by-feature)](#5-eventual-connectivity-by-feature)
 6. [[Caching policies](https://github.com/EstebanRojas01/Moviles/wiki/Sprint-3/_edit#6-caching-policies)](#6-caching-policies)
 7. [[Verification and evidence register](https://github.com/EstebanRojas01/Moviles/wiki/Sprint-3/_edit#7-verification-and-evidence-register)](#7-verification-and-evidence-register)
+8. [Ethics video](#8-ethics-video)
 
 ## 1. Plan, ownership and integration
 
@@ -690,6 +691,10 @@ project is pending with Kevin. Manual checks on an **Android 15 emulator (Pixel 
 | Juan José's BQ and strategies | Juan José | Juan José [[#79](https://github.com/cmolina12/UniEat-Android/issues/79)](https://github.com/cmolina12/UniEat-Android/issues/79)–[[#86](https://github.com/cmolina12/UniEat-Android/issues/86)](https://github.com/cmolina12/UniEat-Android/issues/86) |
 | Bloque Neón submission | Team | [[#58](https://github.com/cmolina12/UniEat-Android/issues/58)](https://github.com/cmolina12/UniEat-Android/issues/58), pending |
 
+
+## 8. Ethics video
+
+[Sprint 3 ethics video](<https://drive.google.com/file/d/1GA1ZKozNdxpsNzjByV1e1SqTxCEF3Gg2/view?usp=sharing>)
 
 [ios-repo]: https://github.com/k-alvarezr/UniEat---iOS
 [ios-tree]: https://github.com/k-alvarezr/UniEat---iOS/tree/572559b
