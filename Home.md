@@ -16,6 +16,7 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 | Sprint 1 | Solution context and design | [Sprint 1](../wiki/Sprint-1) |
 | Sprint 2 | App implementation, analytics pipeline, architecture, views and evidence | [Sprint 2](../wiki/Sprint-2) |
 | Sprint 3 | Complete feature inventory, individual BQs/strategies, iOS and Android evidence | [Sprint 3](../wiki/Sprint-3) |
+| Sprint 4 | TODO (team): short description | [Sprint 4](../wiki/Sprint-4) |
 | Prototipo | Demo navegable del daily menu feed | [Prototipo](../wiki/Prototipo) |
 
 ## Accesos directos
@@ -32,6 +33,10 @@ día; los estudiantes comparan precio, dieta, ubicación y fila antes de desplaz
 - [Sprint 3: business questions and shared analytics](../wiki/Sprint-3#3-business-questions)
 - [Sprint 3: per-view offline behavior and scenarios](../wiki/Sprint-3#5-eventual-connectivity-by-feature)
 - [Sprint 3: verification and evidence](../wiki/Sprint-3#7-verification-and-evidence-register)
+- [Sprint 4: ownership and integration](../wiki/Sprint-4)
+- [Sprint 4: business questions](../wiki/Sprint-4#5-business-questions)
+- [Sprint 4: micro-optimizations measured with profiling](../wiki/Sprint-4#10-micro-optimizations-measured-with-profiling)
+- [Sprint 4: verification and evidence](../wiki/Sprint-4#11-verification-and-evidence-register)
 
 ## Equipo
 
