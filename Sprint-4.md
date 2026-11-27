@@ -210,17 +210,7 @@ Origin: BQ-19 is a new question, not one of the fourteen in [Sprint 1 §6](../wi
 
 It is Type 4 because its value is for businesses outside the app: a ranking of which restaurants and areas students save tells a food business where and what kind of place attracts them. It is not shown to a student while using the app, and it does not diagnose anything technical.
 
-Pipeline, same five layers as the other BQs and the same database. Solid arrows are in `main`; the dashed part is pending in the backend repo ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)).
-
-```mermaid
-flowchart TD
-    Tap["Detail: heart tapped"] --> Ev["EventTracker: kind favorite, menu and version"]
-    Ev --> Q["Event queue on disk, flushed by EventFlushWorker"]
-    Q --> API["POST /events/batch"]
-    API -.-> IE[(interaction_events, kind favorite)]
-    IE -.-> SQL["bq19_snapshot(p_days): distinct students per restaurant and area"]
-    SQL -.-> Dash["GET /admin/dashboard, BQ-19 section in the shared dashboard"]
-```
+Pipeline, same five layers as the other BQs and the same database. The first three rows are in `main`; the rest is pending in the backend repo ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)).
 
 | Layer | What |
 |---|---|
