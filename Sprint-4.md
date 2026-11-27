@@ -65,10 +65,11 @@
 
 ### Android: plan and ownership
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
 
 | Owner | Sprint 4 implementation | Evidence / remaining work |
 |---|---|---|
+| Samuel | Menús guardados: save a menu from the detail and list it offline (Room, `menu_save` event); BQ-02 crash telemetry with its upload and the Rendimiento card; micro-optimization of the BQ-01 records and the saved-feed lookup | Issues TODO · PRs TODO |
 | Juan José | Favorite restaurants: heart in the menu detail, new Favoritos tab, BQ-19 `favorite` event, SharedPreferences, one IO coroutine, Coil cache, offline notice with reload on reconnect, micro-optimization of the Favoritos load | Issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118), [#119](https://github.com/cmolina12/UniEat-Android/issues/119), [#120](https://github.com/cmolina12/UniEat-Android/issues/120), [#121](https://github.com/cmolina12/UniEat-Android/issues/121), [#122](https://github.com/cmolina12/UniEat-Android/issues/122), [#123](https://github.com/cmolina12/UniEat-Android/issues/123), [#125](https://github.com/cmolina12/UniEat-Android/issues/125), [#126](https://github.com/cmolina12/UniEat-Android/issues/126) · PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133), all merged into `main` (`9dc5d1f`). Three issues were planned with a different approach than what was shipped (#119 Room → SharedPreferences, #120 parallel loads → one IO coroutine, #121 menu map → Coil photo cache); the simpler option was chosen each time and the PRs document the final one. |
 
 #### Android: changes after the Sprint 3 oral exam feedback
