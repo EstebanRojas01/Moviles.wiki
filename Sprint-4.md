@@ -129,21 +129,35 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 
 | Feature | Sprint | Owner | Notes |
 |---|---|---|---|
-| TODO | Sprint 2 | TODO | TODO |
+| Supabase login with validation and idle/loading/error/success states; demo entry when no backend is configured | Sprint 2 | Samuel | [PR #23](https://github.com/cmolina12/UniEat-Android/pull/23). Carried, see [Sprint 2](../wiki/Sprint-2) |
+| Session management: persisted session, token refresh with a one-minute margin and a `Mutex`, local credentials always cleared on sign-out | Sprint 2 | Samuel | `SessionManager`. Carried |
+| Profile from `GET /me` and role-adaptive tabs | Sprint 2 | Samuel | Retry on failure, no silent role assumption. Carried |
+| Shake-to-refresh (accelerometer) | Sprint 2 | Samuel | Ignored while a load is running. Carried |
+| "Menor fila" recommendation criterion | Sprint 2 | Samuel | An extra `RecommendationStrategy`, backend order as tie-breaker. Carried |
+| BQ-01 feed-load instrumentation | Sprint 2 | Samuel | Load records buffered locally; abandoned loads separated from failures. Carried |
+| Android base project, `ApiClient`, `MenuRepository`, navigation and theme | Sprint 2 | Camilo | Carried, see [Sprint 2](../wiki/Sprint-2) |
+| Menu detail with the BQ-05 location card (view 03), GPS walking distance and arrival prompt, report a change (view 06) | Sprint 2 | Camilo | Carried |
+| Session expiry in the detail, recommendation reason in the detail, platform attribution, `location_open` and BQ-05 card in Rendimiento | Sprint 2 | Camilo | Carried |
 | Feed tab "Hoy" with the BQ-06 wait estimate (views 01 and 08) | Sprint 2 | Juan José | Menus in backend `rank-v1` order; each card shows restaurant, dish, price, area, the BQ-06 wait sticker, a near-expiry warning and the backend explanation. Empty, offline, server-error and expired-session states have their own screens. Carried, see [Sprint 2](../wiki/Sprint-2) |
 | Filters sheet (view 02) | Sprint 2 | Juan José | Budget slider plus time, diet, area and payment chips, the five parameters `GET /feed` accepts; shared between the feed and "Elige por mí". Carried |
 | Recommendation tab "Elige por mí" (view 04) | Sprint 2 | Juan José | Filter summary, interchangeable criteria (Strategy pattern), the recommended menu with its explanation and "Elegir otra opción". Carried |
 | Live expiry with the server clock | Sprint 2 | Juan José | Menus disappear when their valid-until passes, judged with the server clock; stale responses are discarded when the filters change mid-request. Carried |
 | Performance tab "Rendimiento" (view 10) | Sprint 2 | Juan José (tab), Camilo (BQ-05 card) | Metrics from `GET /performance` or `GET /restaurant/performance`, 7/28-day selector, insufficient-data notice and restricted state. Carried |
 | Feed analytics events | Sprint 2 | Juan José | `feed_impression` once per menu per session and `selection` from the detail, through the shared `EventTracker` queue. Carried |
-| TODO | Sprint 3 | TODO | TODO |
+| BQ-13 cache pilot: opt-in in Perfil, two feed cache policies, one record per visit, upload, admin card | Sprint 3 | Samuel | Carried, see `docs/sprint3-samuel.md` in the Android repository |
+| 24 h limit for the saved feed | Sprint 3 | Samuel | Carried |
+| Login and sign-up aware of connectivity | Sprint 3 | Samuel | Carried |
+| TODO | Sprint 3 | Camilo | TODO |
 | BQ-06 measured wait | Sprint 3 | Juan José | After "Sí, llegué" the arrival is saved; while it is fresh (45 min) the detail shows "Ya me atendieron", which computes the wait in whole minutes (1 to 45) and stores it as a pending report. Carried, see [Sprint 3](../wiki/Sprint-3) |
 | Pending wait report | Sprint 3 | Juan José | Sent as a `long_line` report with `observedWaitMinutes` on the tap and again each time a detail opens until it goes through, with a Toast in both cases. Carried |
 | "Elige por mí" pick cache | Sprint 3 | Juan José | The option already chosen for a position is reused instead of sorting the list again (`SparseArrayCompat`). Carried |
 | "Menor fila" offline notice | Sprint 3 | Juan José | When the saved copy has no recent wait data, "Menor fila" falls back to the backend order and says so. Carried |
 | Wait history and sent-reports log | Sprint 3 | Juan José | Each finished measurement goes to Room (`wait_history.db`) and each report that reached the server to a local log file; cleared on sign-out. Carried |
 | BQ-15 card in Rendimiento (admin) | Sprint 3 | Juan José | Longest lines by campus area and price range, from the current feed. Carried |
-| TODO | Sprint 4 | TODO | TODO |
+| Menús guardados: "Guardar este menú" in the detail and a list in Perfil, offline, with the `menu_save` event | Sprint 4 | Samuel | New in Sprint 4 (§4). Android counterpart of the iOS saved menus |
+| BQ-02 crash telemetry: last screen, preceding action, device, Android and app version; upload and Rendimiento card | Sprint 4 | Samuel | New in Sprint 4 (§5) |
+| Micro-optimization of the BQ-01 records and the saved-feed lookup | Sprint 4 | Samuel | New in Sprint 4 (§10) |
+| TODO | Sprint 4 | Camilo | TODO |
 | Favorite restaurants: heart in the detail and Favoritos tab with today's menu per restaurant | Sprint 4 | Juan José | New in Sprint 4, PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (§4) |
 
 ## 4. New views and features per teammate
