@@ -167,7 +167,7 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 | Juan Esteban | TODO | TODO | TODO |
 | Kevin | TODO | TODO | TODO |
 | Camilo | TODO | TODO | TODO |
-| Samuel | TODO | TODO | TODO |
+| Samuel | Menús guardados (`SavedMenusScreen`) | Saved menus: "Guardar este menú" in the menu detail, the list in Perfil, `menu_save` event | Mutex and IO coroutines (§6), Room (§7), offline list and queued events (§9) |
 | Juan José | Favoritos tab (`FavoritesScreen`) | Favorite restaurants: heart in the menu detail, list with today's menu per restaurant, `favorite` event for BQ-19 | One IO coroutine (§6), SharedPreferences (§7), Coil image cache (§8), offline notice and reload on reconnect (§9) |
 
 ### Juan Esteban: TODO feature name
@@ -177,6 +177,16 @@ TODO
 ### Kevin: TODO
 
 > TODO (Kevin).
+
+### Samuel: Menús guardados
+
+A student saves the menu they are looking at with "Guardar este menú" in the detail and finds it again in **Perfil → Ver mis menús guardados**. Each row shows the restaurant, the dish title, the lowest price, the area, "Hasta HH:MM" or "Posiblemente vencido", and when it was saved; tapping opens the detail, which uses the saved copy of the feed when there is no signal. A saved menu can be removed from the list or from the same button in the detail.
+
+It is the Android counterpart of the iOS saved menus (Kevin, Sprint 2) and sends the same `menu_save` event when a menu is added. It is different from Juan José's Favoritos: the heart in the detail saves the *restaurant* and stays after the menu expires; this button saves *that day's menu*, so the list is cleaned up when a menu ended more than a day ago, and it keeps at most 50.
+
+Why it makes sense: a student compares options during a short break and decides a few minutes later, often with weak signal; the menu they were considering should not depend on the connection at that moment.
+
+Files: `data/saved/BookmarkedMenu.kt` (Room entity, DAO and migration), `data/saved/SavedMenus.kt` (repository), `ui/saved/SavedMenusViewModel.kt` and `SavedMenusScreen.kt` (list, button and the entry in Perfil), the button in `ui/detail/MenuDetailScreen.kt`, the `MENU_SAVE` kind in `data/analytics/EventTracker.kt`. Unit tests: `SavedMenusTest` (8). Tested on the Android emulator and on TODO (physical device and Android version). TODO: screenshots of the button, the list and the list without signal.
 
 ### Juan José: Favorite restaurants
 
@@ -197,6 +207,7 @@ The apps are mirror apps: each Sprint 4 feature and view must exist on both plat
 | Mis reportes (list and restaurant detail) | Juan Esteban | TODO | TODO |
 | TODO (Kevin's feature) | Kevin | TODO | TODO |
 | Favorite restaurants (heart and Favoritos tab) | Kevin | Juan José | Done |
+| Saved menus (button in the detail and list in Perfil) | Kevin (Sprint 2) | Samuel | Done; Android sends the same `menu_save` event |
 | TODO (Android features) | TODO | TODO | TODO |
 
 ## 5. Business questions
@@ -224,7 +235,10 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 
 | BQ | Author / type | Answer, relevance and status |
 |---|---|---|
-| TODO | TODO / TODO / Sprint 4 | TODO |
+| BQ-01 | Samuel / Type 1 / Sprint 2 | Over seven days, which connection type, device model and OS version have the highest feed-loading failure rates and slowest request-to-render times? Load records are kept on the phone, uploaded in the background, and shown to admins in Rendimiento. Unchanged in Sprint 4 apart from the micro-optimization of §10. |
+| BQ-13 | Samuel / Type 5 / Sprint 3 | In a controlled pilot, how do feed-rendering time and the share of sessions that end without a selection differ between the cache-enabled and the online-only group? Opt-in pilot in Perfil. Unchanged in Sprint 4. |
+| **BQ-02** | **Samuel / Type 1 / Sprint 4** | Over the last seven days, which screens and preceding actions had the highest crash rates per 1,000 sessions visiting those screens, by device model, Android version and app version? Type 1 because it is technical diagnosis for the team, not information shown to a student. It is different from BQ-01 (Sprint 2, how the feed loads) and BQ-13 (Sprint 3, whether the cache changes decisions): BQ-01 says where the app is slow, BQ-02 says where it stops. Status: the app records, queues and uploads crashes and shows the answer in Rendimiento to admins; the shared ingestion and the summary endpoint are pending in the backend (see the pipeline below). |
+| TODO | Camilo / TODO / Sprint 4 | TODO |
 | BQ-06 | Juan José / Type 2 / Sprint 2 | How long would a student wait in line, and how reliable is that estimate? Shown on the feed card and the detail as "~N min de fila" only with 3 or more reports, the newest within 30 minutes; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron"). Unchanged in Sprint 4. |
 | BQ-15 | Juan José / Type 4 / Sprint 3 (replaces BQ-11) | Right now, which combinations of campus area and price range have the longest lines? Card in Rendimiento for admins, grouped in the app over the current feed. Unchanged in Sprint 4. |
 | **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 30 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged)([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
@@ -252,6 +266,32 @@ Pipeline, same five layers as the other BQs and the same database. The first thr
 Everything runs on Supabase. An event is stored when it arrives and the function is computed when the dashboard asks; there is no nightly batch.
 
 Definitions: a favorite counts once per student and restaurant, so tapping the heart twice does not inflate the count; removing a favorite is not sent, so the question reads "saved at least once in the last 30 days". Every restaurant with at least one save is listed with its number of students, so a small sample is visible as small numbers instead of an empty section.
+
+#### BQ-02 pipeline and definitions (Samuel)
+
+Question: over the last seven days, which screens and preceding actions had the highest crash rates per 1,000 sessions visiting those screens, segmented by device model, Android version and app version?
+
+Origin: BQ-02 is one of the fourteen questions of [Sprint 1 §6.1](../wiki/Sprint-1#61-type-1--app-telemetry) and its data source is D02 (crash and navigation records collected through mobile instrumentation). It is Type 1: the answer is a ranked list of failure points for the developers, not something shown to a student.
+
+Pipeline, same five layers as the other BQs:
+
+| Layer | What | Status |
+|---|---|---|
+| Data source | The Android app. An `OnDestinationChangedListener` in `UniEatNavHost` records the last screen and the screens each session visited; the existing event tracker is decorated so the last tracked event (`selection`, `location_open`, `menu_save`…) is the preceding action; an uncaught-exception handler writes a crash record to disk before the system's handler runs. | In the app |
+| Ingestion | `POST /telemetry/crashes` with `{ platform, crashes[], sessions[] }`, idempotent by `crashId` and `sessionId`. `WorkManager` sends it when there is network, in batches of 100, with exponential backoff; nothing is marked as sent until the server accepts it. | Client done; endpoint pending in the backend |
+| Storage | Two PostgreSQL tables in the shared Supabase project, one row per crash and one per session, with the platform so iOS can use the same tables. | Pending |
+| Processing | On the phone, `CrashTelemetry.buildReport` computes the answer for this device. In the backend, a SQL function `crash_summary(days)` will compute it for all devices with the same definition. | Phone done; backend pending |
+| Presentation | A BQ-02 card in Rendimiento for admins, in the same request that loads the other cards. If the server cannot be reached or the endpoint is not deployed, the card shows this device's crashes and says "Solo este dispositivo". | In the app |
+
+Definitions:
+
+- **Crash:** an uncaught exception on any thread. Only the exception class is stored, never the message or the stack trace, which may contain data about the student.
+- **Screen:** the navigation destination open when the exception happened (`Feed`, `Detail`, `Saved`…).
+- **Preceding action:** the last tracked event before the crash; `screen_open` if the student only opened the screen, `app_start` if nothing happened yet.
+- **Session:** the life of the app process. Each session stores the screens it visited the first time it opens each one, so a session that is killed still counts.
+- **Rate:** crashes of a group divided by the sessions that visited that screen on the same device model, Android version and app version, times 1,000. The denominator is never smaller than the number of crashes.
+- **Period:** the last seven days; records older than eight days are deleted on the phone.
+- **Reading small samples:** each group shows its crashes and its sessions next to the rate, so one crash among three sessions (333 per 1,000) is visibly a small sample.
 
 ## 6. Multithreading strategies
 
