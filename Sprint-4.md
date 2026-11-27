@@ -79,26 +79,40 @@
 | TODO | TODO | TODO |
 
 ## 2. Value proposition: initial vs delivered
-
-> TODO (team, 10 pts): argue that the value proposition is delivered, based on implemented features, business questions, revenue model and collected data; compare the initial proposition with the final app.
-
 ### Initial value proposition
 
-TODO
+Stated in [Sprint 1 §1.5](../wiki/Sprint-1#15-value-proposition) and [MS7 §1](../wiki/MS7#1-enhanced-value-proposition).
+
+- **Students:** choose a food option that fits budget, diet, location and available time before travelling, with less effort gathering information and fewer unnecessary trips.
+- **Establishments:** a channel to present current offers to students nearby, and publication performance (impressions, detail openings, reported arrivals) to see whether their posts attract attention.
+- **Differentiation:** campus relevance, time-bounded publications, comparable prices and dietary information, location references and wait estimates in one decision flow.
+- **Honesty about evidence:** estimates are labelled as estimates; missing information is shown as missing, never as zero.
 
 ### What the final app delivers
 
 | Value proposition element | Implemented features | Business questions | Collected data |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Decide under budget, diet, time and area | Feed "Hoy" with the five filters and backend ranking; "Elige por mí" with its explanation (iOS and Android) | BQ-03 | Filters of each feed request, `feed_impression` and `selection` events |
+| Only valid information | Menus leave the feed when they expire, judged with the server clock; versioned detail with reported changes | BQ-04 | Publication versions, report categories and resolution |
+| Know where to go | Location card with pin, entrance and walking distance; "¿Ya llegaste?" | BQ-05 | `location_open` events, location reports |
+| Know how long the line is | Wait estimate with its evidence level; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron") | BQ-06 | `arrival` events, reports with `observedWaitMinutes` |
+| Keep the options being considered | Menús guardados (a menu) and Favoritos (a restaurant), both usable without signal | BQ-19 | `menu_save` and `favorite` events |
+| Decide with weak or no signal | Saved feed copy with a 24 h limit, queued reports and events, offline notices, reload on reconnect | BQ-13, BQ-01 | Cache pilot visits, feed-load records |
+| Restaurants see the effect of publishing | Publish tab, Rendimiento with metrics scoped to the restaurant | BQ-04, BQ-05 | Impressions, detail openings, reported arrivals |
+| Aggregated demand for outside businesses | Admin dashboard and Rendimiento cards with area and restaurant rankings | BQ-12, BQ-15, BQ-19 (Type 4) | Aggregates from the events above |
+| A team that can find and fix failures | Feed-load telemetry and crash telemetry with admin cards | BQ-01, BQ-02 | Load records, crash records with screen, action, device, Android and app version |
 
 ### Revenue model and data
 
-TODO
+The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) keeps discovery, reporting and basic publication free and proposes an optional monthly subscription for advanced analytics for establishments. The app collects what that paid report would be made of: impressions, detail openings, selections, reported arrivals, and saves and favorites by restaurant and area. Everything is aggregated by the backend and shown to admins in the dashboard; restaurants see only their own establishments. What is **not** built: a payment or subscription flow. What is **not** validated: willingness to pay or a price. The app shows that the data exists and can be aggregated, not that anyone would buy it.
 
 ### Differences from the initial proposition
 
-TODO
+- The wait estimate is no longer only a count of reports: since Sprint 3 it is measured from the student's arrival to being served.
+- Saving a menu (iOS Sprint 2, Android Sprint 4) and saving a restaurant (Sprint 4) are not in the Sprint 1 statement. They came from the same need, deciding with little time, and they are the first signal of what students want to come back to.
+- Offline behaviour became a feature of its own: what is shown without signal is dated, limited to 24 h and labelled, and what the student does offline is sent later.
+- Technical telemetry (BQ-01, BQ-02) was added for the team. It does not change what the student sees; it tells us where the app is slow or stops.
+- Advanced paid analytics stay a hypothesis; the Type 4 questions are the closest implemented evidence.
 
 ## 3. Feature inventory by sprint
 
