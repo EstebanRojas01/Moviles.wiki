@@ -17,7 +17,7 @@
 | Juan Esteban | TODO (§2, §4) | TODO (§4) | **BQ-16** · Type 3 (§5) | TODO (§6) | TODO (§7) | TODO (§8) | TODO (§9) |
 | Kevin | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 | Camilo | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
-| Samuel | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+| Samuel | Saved menus with the `menu_save` event (§4) | Menús guardados (§4) | **BQ-02** · Type 1 (§5) | Mutex over save/remove, IO coroutines, background upload worker (§6) | Room table, database 2 → 3 (§7) | In-memory cache of the BQ-01 records, early exit on the saved feeds (§8) | Menús guardados offline, crash records queued and uploaded later (§9) |
 | Juan José | Favorite restaurants (§4) | Favoritos tab (§4) | **BQ-19** · Type 4 (§5) | One IO coroutine for the Favoritos load (§6) | SharedPreferences for the favorites (§7) | Coil memory and disk cache for the restaurant photos (§8) | Favoritos offline with reload on reconnect (§9) |
 
 ## Contents
