@@ -309,7 +309,18 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
+
+#### Samuel
+
+| Where | Strategy | Scope (which thread) | Why |
+|---|---|---|---|
+| `SavedMenus.toggle` | `Mutex` around "is it saved? then add or remove" | Any caller; the work runs inside `withContext(Dispatchers.IO)` | Two quick taps cannot both read "not saved" and add twice or cancel each other. Test: `twoQuickTapsLeaveTheMenuAddedThenRemoved`. |
+| `SavedMenus` and the list | Coroutines with dispatchers: writes on IO; Room exposes a `Flow`; `SavedMenusViewModel` turns it into a `StateFlow` with `stateIn(WhileSubscribed(5 s))` | IO for Room; the screen collects on Main | The main thread never waits for the disk, and the list updates by itself when the detail button changes it. |
+| `CrashUploadWorker` | Background worker (`CoroutineWorker`) with a network constraint | WorkManager thread; disk reads inside `withContext(IO)` | The upload runs outside any screen and survives the app closing. |
+| `CrashTelemetry` | A single lock (`synchronized`) over the crash and session files | The crash handler (any thread), the navigation listener (Main) and the worker (IO) | The three write the same files; the lock stops one from overwriting another. Plain blocking I/O is deliberate: the handler runs on a dying thread, and a coroutine launched there would not finish before the process ends. |
+| `PerformanceViewModel.load` | A seventh `async` for the BQ-02 card (seven requests in parallel in total) | IO, child of the load coroutine | The dashboard waits for the slowest request, not the sum; a failure in the BQ-02 request leaves the rest of the dashboard intact. |
+| Carried from Sprints 2 and 3: `SessionManager` `Mutex`, `CachePilot` `Mutex` | See `docs/sprint3-samuel.md` | | |
 
 #### Juan José
 
