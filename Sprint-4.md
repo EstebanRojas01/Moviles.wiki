@@ -173,6 +173,7 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 | Mis reportes: places where the student reported and what happened to each report, with filters and a detail per place, also without signal | Sprint 4 | Camilo | New in Sprint 4 (§4), PRs [#147](https://github.com/cmolina12/UniEat-Android/pull/147)–[#151](https://github.com/cmolina12/UniEat-Android/pull/151). Android counterpart of the iOS Mis reportes |
 | BQ-17: opens of Mis reportes, comparison in Rendimiento and in the HTML dashboard | Sprint 4 | Camilo | New in Sprint 4 (§5), [#152](https://github.com/cmolina12/UniEat-Android/pull/152), [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
 | Report actions only for students (the backend answers 403 to restaurants and admins) | Sprint 4 | Camilo | [#146](https://github.com/cmolina12/UniEat-Android/pull/146) |
+| Cuándo publicar: publication timing guidance for restaurants, from Rendimiento, with a dated offline copy | Sprint 4 | Kevin | Android version of the iOS view, [#117](https://github.com/cmolina12/UniEat-Android/pull/117) |
 | Micro-optimization of the analytics event queue | Sprint 4 | Camilo | New in Sprint 4 (§10), [#153](https://github.com/cmolina12/UniEat-Android/pull/153) |
 | Favorite restaurants: heart in the detail and Favoritos tab with today's menu per restaurant | Sprint 4 | Juan José | New in Sprint 4, PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (§4) |
 
@@ -232,15 +233,14 @@ Files: `data/local/Favorites.kt` (storage), `ui/favorites/FavoritesViewModel.kt`
 
 ### Mirror apps: same features and views on iOS and Android
 
-The apps are mirror apps: each Sprint 4 feature and view must exist on both platforms. The iOS subgroup has two students and the Android subgroup three, so TODO (team): explain how the five new features and views are mirrored.
+The apps are mirror apps: each Sprint 4 feature and view must exist on both platforms. The iOS subgroup has two students and the Android subgroup three. Each of the five new features exists on both platforms: the two iOS features have an Android version (Mis reportes by Camilo, Cuándo publicar by Kevin), and the three Android features have an iOS version (favorites by Kevin; saved menus existed on iOS since Sprint 2).
 
 | Feature / view | iOS (owner) | Android (owner) | Status |
 |---|---|---|---|
 | Mis reportes (list and restaurant detail) | Juan Esteban | Camilo | Done, [#147](https://github.com/cmolina12/UniEat-Android/pull/147)–[#151](https://github.com/cmolina12/UniEat-Android/pull/151); same endpoints and status wording |
-| TODO (Kevin's feature) | Kevin | TODO | TODO |
+| Cuándo publicar (restaurants, from Rendimiento / Mis métricas) | Kevin | Kevin | Done, [#117](https://github.com/cmolina12/UniEat-Android/pull/117); same endpoint, dated offline copy per account |
 | Favorite restaurants (heart and Favoritos tab) | Kevin | Juan José | Done |
 | Saved menus (button in the detail and list in Perfil) | Kevin (Sprint 2) | Samuel | Done; Android sends the same `menu_save` event |
-| TODO (Android features) | TODO | TODO | TODO |
 
 ## 5. Business questions
 
