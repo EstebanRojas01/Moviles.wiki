@@ -1,4 +1,4 @@
-# Sprint 4: TODO title
+# Sprint 4: App Implementation and Definition
 
 > TODO (team): short introduction, written by the team.
 
@@ -19,7 +19,7 @@
 | Kevin | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 | Camilo | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 | Samuel | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
-| Juan José | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+| Juan José | Favorite restaurants (§4) | Favoritos tab (§4) | **BQ-19** · Type 4 (§5) | One IO coroutine for the Favoritos load (§6) | SharedPreferences for the favorites (§7) | Coil memory and disk cache for the restaurant photos (§8) | Favoritos offline with reload on reconnect (§9) |
 
 ## Contents
 
@@ -68,6 +68,10 @@
 
 > TODO (Camilo, Samuel, Juan José).
 
+| Owner | Sprint 4 implementation | Evidence / remaining work |
+|---|---|---|
+| Juan José | Favorite restaurants: heart in the menu detail, new Favoritos tab, BQ-19 `favorite` event, SharedPreferences, one IO coroutine, Coil cache, offline notice with reload on reconnect, micro-optimization of the Favoritos load | Issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118), [#119](https://github.com/cmolina12/UniEat-Android/issues/119), [#120](https://github.com/cmolina12/UniEat-Android/issues/120), [#121](https://github.com/cmolina12/UniEat-Android/issues/121), [#122](https://github.com/cmolina12/UniEat-Android/issues/122), [#123](https://github.com/cmolina12/UniEat-Android/issues/123), [#125](https://github.com/cmolina12/UniEat-Android/issues/125), [#126](https://github.com/cmolina12/UniEat-Android/issues/126) · PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133), all merged into `main` (`9dc5d1f`). Three issues were planned with a different approach than what was shipped (#119 Room → SharedPreferences, #120 parallel loads → one IO coroutine, #121 menu map → Coil photo cache); the simpler option was chosen each time and the PRs document the final one. Pending: BQ-19 backend aggregation and dashboard section ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)), wiki ([#126](https://github.com/cmolina12/UniEat-Android/issues/126)), video ([#127](https://github.com/cmolina12/UniEat-Android/issues/127)) |
+
 #### Android: changes after the Sprint 3 oral exam feedback
 
 | Feedback received | Change made | Evidence |
@@ -112,8 +116,21 @@ TODO
 | Feature | Sprint | Owner | Notes |
 |---|---|---|---|
 | TODO | Sprint 2 | TODO | TODO |
+| Feed tab "Hoy" with the BQ-06 wait estimate (views 01 and 08) | Sprint 2 | Juan José | Menus in backend `rank-v1` order; each card shows restaurant, dish, price, area, the BQ-06 wait sticker, a near-expiry warning and the backend explanation. Empty, offline, server-error and expired-session states have their own screens. Carried, see [Sprint 2](../wiki/Sprint-2) |
+| Filters sheet (view 02) | Sprint 2 | Juan José | Budget slider plus time, diet, area and payment chips, the five parameters `GET /feed` accepts; shared between the feed and "Elige por mí". Carried |
+| Recommendation tab "Elige por mí" (view 04) | Sprint 2 | Juan José | Filter summary, interchangeable criteria (Strategy pattern), the recommended menu with its explanation and "Elegir otra opción". Carried |
+| Live expiry with the server clock | Sprint 2 | Juan José | Menus disappear when their valid-until passes, judged with the server clock; stale responses are discarded when the filters change mid-request. Carried |
+| Performance tab "Rendimiento" (view 10) | Sprint 2 | Juan José (tab), Camilo (BQ-05 card) | Metrics from `GET /performance` or `GET /restaurant/performance`, 7/28-day selector, insufficient-data notice and restricted state. Carried |
+| Feed analytics events | Sprint 2 | Juan José | `feed_impression` once per menu per session and `selection` from the detail, through the shared `EventTracker` queue. Carried |
 | TODO | Sprint 3 | TODO | TODO |
+| BQ-06 measured wait | Sprint 3 | Juan José | After "Sí, llegué" the arrival is saved; while it is fresh (45 min) the detail shows "Ya me atendieron", which computes the wait in whole minutes (1 to 45) and stores it as a pending report. Carried, see [Sprint 3](../wiki/Sprint-3) |
+| Pending wait report | Sprint 3 | Juan José | Sent as a `long_line` report with `observedWaitMinutes` on the tap and again each time a detail opens until it goes through, with a Toast in both cases. Carried |
+| "Elige por mí" pick cache | Sprint 3 | Juan José | The option already chosen for a position is reused instead of sorting the list again (`SparseArrayCompat`). Carried |
+| "Menor fila" offline notice | Sprint 3 | Juan José | When the saved copy has no recent wait data, "Menor fila" falls back to the backend order and says so. Carried |
+| Wait history and sent-reports log | Sprint 3 | Juan José | Each finished measurement goes to Room (`wait_history.db`) and each report that reached the server to a local log file; cleared on sign-out. Carried |
+| BQ-15 card in Rendimiento (admin) | Sprint 3 | Juan José | Longest lines by campus area and price range, from the current feed. Carried |
 | TODO | Sprint 4 | TODO | TODO |
+| Favorite restaurants: heart in the detail and Favoritos tab with today's menu per restaurant | Sprint 4 | Juan José | New in Sprint 4, PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (§4) |
 
 ## 4. New views and features per teammate
 
@@ -123,7 +140,7 @@ TODO
 | Kevin | TODO | TODO | TODO |
 | Camilo | TODO | TODO | TODO |
 | Samuel | TODO | TODO | TODO |
-| Juan José | TODO | TODO | TODO |
+| Juan José | Favoritos tab (`FavoritesScreen`) | Favorite restaurants: heart in the menu detail, list with today's menu per restaurant, `favorite` event for BQ-19 | One IO coroutine (§6), SharedPreferences (§7), Coil image cache (§8), offline notice and reload on reconnect (§9) |
 
 ### Juan Esteban: TODO feature name
 
@@ -133,6 +150,16 @@ TODO
 
 > TODO (Kevin).
 
+### Juan José: Favorite restaurants
+
+A student marks a restaurant as favorite from the menu detail (a heart next to the title) and finds it later in a new Favoritos tab. The tab lists the saved restaurants with their area and, if the restaurant published a menu today, the menu title, the lowest price and the photo; tapping the card opens the detail. It is different from the iOS saved menus of Sprint 2: what is saved is the restaurant, not one day's menu, so the entry stays after the menu expires and the next day it says whether the place published again.
+
+Why it makes sense: students eat at the same two or three places, and today the only way to find them again is to scroll the feed every day. The feature also feeds BQ-19 (§5): each saved favorite queues a `favorite` event, which the backend will count once it accepts that kind.
+
+Files: `data/local/Favorites.kt` (storage), `ui/favorites/FavoritesViewModel.kt` and `FavoritesScreen.kt` (tab), the heart in `ui/detail/MenuDetailScreen.kt` and `MenuDetailViewModel.toggleFavorite`, and the `FAVORITE` kind in `data/analytics/EventTracker.kt`. PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) (feature and event), [#129](https://github.com/cmolina12/UniEat-Android/pull/129) (storage), [#130](https://github.com/cmolina12/UniEat-Android/pull/130) (coroutine), [#131](https://github.com/cmolina12/UniEat-Android/pull/131) (cache), [#132](https://github.com/cmolina12/UniEat-Android/pull/132) (connectivity), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (micro-optimization). Unit tests: 307 passing. Tested on a Samsung Galaxy A32 (Android 13).
+
+<img src="assets/sprint4-android/favoritos-corazon.png" width="210" alt="Heart in the menu detail"> <img src="assets/sprint4-android/favoritos-lista.png" width="210" alt="Favoritos tab with today's menus">
+
 ### Mirror apps: same features and views on iOS and Android
 
 The apps are mirror apps: each Sprint 4 feature and view must exist on both platforms. The iOS subgroup has two students and the Android subgroup three, so TODO (team): explain how the five new features and views are mirrored.
@@ -141,6 +168,7 @@ The apps are mirror apps: each Sprint 4 feature and view must exist on both plat
 |---|---|---|---|
 | Mis reportes (list and restaurant detail) | Juan Esteban | TODO | TODO |
 | TODO (Kevin's feature) | Kevin | TODO | TODO |
+| Favorite restaurants (heart and Favoritos tab) | TODO (not assigned yet) | Juan José | Android merged; iOS mirror pending |
 | TODO (Android features) | TODO | TODO | TODO |
 
 ## 5. Business questions
@@ -169,8 +197,43 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 | BQ | Author / type | Answer, relevance and status |
 |---|---|---|
 | TODO | TODO / TODO / Sprint 4 | TODO |
+| BQ-06 | Juan José / Type 2 / Sprint 2 | How long would a student wait in line, and how reliable is that estimate? Shown on the feed card and the detail as "~N min de fila" only with 3 or more reports, the newest within 30 minutes; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron"). Unchanged in Sprint 4. |
+| BQ-15 | Juan José / Type 4 / Sprint 3 (replaces BQ-11) | Right now, which combinations of campus area and price range have the longest lines? Card in Rendimiento for admins, grouped in the app over the current feed. Unchanged in Sprint 4. |
+| **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 7 or 28 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged); the backend migration, SQL function and dashboard section are pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
 > TODO (Camilo, Samuel, Juan José): pipeline and definitions of each Sprint 4 BQ.
+
+#### BQ-19 pipeline and definitions (Juan José)
+
+Question: in the last 7 or 28 days, which restaurants were saved as favorite by the most students, and in which area are they?
+
+Origin: BQ-19 is a new question, not one of the fourteen in [Sprint 1 §6](../wiki/Sprint-1#6-business-questions). Juan José's Sprint 1 questions were BQ-09 (Type 3, a pilot comparing a structured and a free-text publication form) and BQ-11 (Type 4, replaced by BQ-15 in Sprint 3 because dishes have no category). BQ-09 needs two form variants and a pilot with restaurant owners, which could not run in this sprint, so the question was built on the new favorites feature instead. With BQ-12 and BQ-15 the project now has three Type 4 questions.
+
+It is Type 4 because its value is for businesses outside the app: a ranking of which restaurants and areas students save tells a food business where and what kind of place attracts them. It is not shown to a student while using the app, and it does not diagnose anything technical.
+
+Pipeline, same five layers as the other BQs and the same database. Solid arrows are in `main`; the dashed part is pending in the backend repo ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)).
+
+```mermaid
+flowchart TD
+    Tap["Detail: heart tapped"] --> Ev["EventTracker: kind favorite, menu and version"]
+    Ev --> Q["Event queue on disk, flushed by EventFlushWorker"]
+    Q --> API["POST /events/batch"]
+    API -.-> IE[(interaction_events, kind favorite)]
+    IE -.-> SQL["bq19_snapshot(p_days): distinct students per restaurant and area"]
+    SQL -.-> Dash["GET /admin/dashboard, BQ-19 section in the shared dashboard"]
+```
+
+| Layer | What |
+|---|---|
+| Data source | The Android app. When the student taps the heart, `MenuDetailViewModel.toggleFavorite` sends an event of kind `favorite` with the menu and version shown in the detail, through the existing `EventTracker` queue ([#128](https://github.com/cmolina12/UniEat-Android/pull/128)). |
+| Ingestion | `POST /events/batch`, the same endpoint as `feed_impression`, `selection` and `arrival`. It validates the token, the menu version and the kind, and ignores duplicates by `eventId`. Today it rejects `favorite` as an unsupported kind and the app's uploader drops the event, so nothing is stored yet. Pending: add `favorite` to `EVENT_KINDS` in `domain/catalog.ts` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Storage | The `interaction_events` table in PostgreSQL (Supabase), one row per event. Pending: a migration that allows the new kind in the `kind` check. |
+| Processing | A SQL function `bq19_snapshot(p_days)` on demand, like `bq16_snapshot`: filters `favorite` events of the last 7 or 28 days, joins the menu version to its establishment and area, and counts distinct students per restaurant, ordered from most to least. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Presentation | The shared admin dashboard (`GET /admin/dashboard` and `dashboard/index.html`), a new BQ-19 section next to BQ-12, BQ-14 and BQ-16. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+
+Everything runs on Supabase. An event is stored when it arrives and the function is computed when the dashboard asks; there is no nightly batch.
+
+Definitions: a favorite counts once per student and restaurant, so tapping the heart twice does not inflate the count; removing a favorite is not sent, so the question reads "saved at least once in the period". A restaurant needs at least 5 distinct students to show in the ranking, borrowing the `minimumSampleSize` of 5 that BQ-16 applies to report counts.
 
 ## 6. Multithreading strategies
 
@@ -190,6 +253,13 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 
 > TODO (Camilo, Samuel, Juan José).
 
+#### Juan José
+
+| Where | Strategy | Scope (which thread) | Why |
+|---|---|---|---|
+| Carried from Sprint 3: `WaitMeasurementViewModel` | Three `async` reads awaited together in `finishMeasurement` (arrival, menu id, version); `tryAgain` on `Dispatchers.IO` with `withContext(Dispatchers.Main)` for the Toast; `Mutex` around the check-then-write of the arrival cache; sixth parallel `async` for the BQ-15 card in `PerformanceViewModel` | IO for DataStore, Room and network; Main only for the Toast; `viewModelScope` | Unchanged, see [Sprint 3 §4](../wiki/Sprint-3) |
+| `FavoritesViewModel.load()` ([#130](https://github.com/cmolina12/UniEat-Android/pull/130)) | One coroutine with one dispatcher: `viewModelScope.launch(Dispatchers.IO)`. Inside it the feed is requested from the server, the favorites are read from SharedPreferences and the rows are built; then the state is set. | `viewModelScope`, so the work lives as long as the ViewModel and is cancelled when the ViewModel is cleared. `Dispatchers.IO` because the body does network (`GET /feed`) and disk (SharedPreferences). The state is a `StateFlow`, which is thread-safe, so it is updated from IO and the screen collects it on Main. | It keeps network and disk off the main thread with the least code. A previous `loadJob` is cancelled before starting a new one, so an old answer never overwrites a newer one when the user switches tabs fast. |
+
 ## 7. Local storage strategies
 
 ### iOS: Juan Esteban
@@ -205,6 +275,15 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 ### Android
 
 > TODO (Camilo, Samuel, Juan José).
+
+#### Juan José
+
+| Data | Store | Lifetime / isolation | Why |
+|---|---|---|---|
+| Carried from Sprint 3: current arrival and pending measurement | DataStore Preferences `unieat_wait_measurement` (`WaitMeasurementStore.kt`) | One of each at a time; cleared on sign-out | A few scalar values with no relations. See [Sprint 3 §4](../wiki/Sprint-3) |
+| Carried from Sprint 3: wait history | Room `wait_history.db`, table `wait_records` (`WaitHistory.kt`) | One row per finished measurement; cleared on sign-out | Its own database, so the team's `unieat.db` needs no migration |
+| Carried from Sprint 3: sent reports log | App-private file `wait_reports.log` (`SentReportsLog.kt`) | One line per report that reached the server; cleared on sign-out | Append-only record of what was actually sent |
+| Favorite restaurants: one entry per restaurant, key = establishment id, value = `name\|area` | SharedPreferences file `favorites` (`MODE_PRIVATE`), class `Favorites` in `data/local/Favorites.kt` ([#129](https://github.com/cmolina12/UniEat-Android/pull/129)). Written with `edit().putString().apply()`, so the write does not block the main thread (course slides on `apply()` vs `commit()`). | Survives closing the app and rebooting. Cleared on sign-out in `AppContainer`, so one account's favorites never show for the next one. | A student has a handful of favorites and the only reads are listing them and checking one key to draw the heart, so a small key-value file is enough and needs no schema, DAO or migrations. The name and area are stored because the feed only brings restaurants that published today; with them the list can still say "Hoy no ha publicado menú". |
 
 ## 8. Caching strategies
 
@@ -224,6 +303,14 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 
 > TODO (Camilo, Samuel, Juan José).
 
+#### Juan José
+
+| Cache | Structure and parameters | Decision | Measurement |
+|---|---|---|---|
+| Carried from Sprint 3: arrivals `LruCache` | `androidx.collection.LruCache<String, Long>(20)` in `AppContainer`, key = menu id, value = arrival time, 0L when none; 20 because the campus has few restaurants | Emptied with `evictAll()` whenever an arrival is saved or cleared; protected by a `Mutex` because the look-up and the store are two steps | See [Sprint 3 §6](../wiki/Sprint-3) |
+| Carried from Sprint 3: "Elige por mí" picks | `SparseArrayCompat<DailyMenu>` in `RecommendScreen`, key = `index % menus.size`, created with `remember(content.menus, strategy)` | Reused while the list and the criterion are the same; emptied when either changes | Logcat `PickCache` hit/miss |
+| Restaurant photos in the Favoritos cards | Coil (`io.coil-kt:coil-compose` 2.7.0, already in the app) through the shared `FoodArtwork` composable, which uses `AsyncImage` ([#131](https://github.com/cmolina12/UniEat-Android/pull/131)). No custom `ImageLoader` is configured anywhere in the app, so Coil's default one is used; it keeps a memory cache and a disk cache keyed by the photo URL. On the test phone the disk cache is the folder `cache/image_cache` inside the app's data. | The photo is downloaded once; coming back to the tab reads it from memory, and after closing the app it comes from disk, so the list does not download the same photos every day. No custom `ImageLoader`: the defaults (memory cache sized as a share of the app's heap, disk cache under the app's cache folder) are enough for a few favorites. | On the Galaxy A32, `cache/image_cache` had the photo files after the first load (one `.0` metadata file and one `.1` image file per photo, 25 to 54 KB each). Opening the Favoritos tab again added no new files, so the photo came from the cache. |
+
 ## 9. Eventual connectivity by feature
 
 ### iOS: Juan Esteban
@@ -239,6 +326,18 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 ### Android
 
 > TODO (Camilo, Samuel, Juan José).
+
+#### Juan José
+
+| View | Online | Offline | Recovery |
+|---|---|---|---|
+| Carried from Sprint 3: "Ya me atendieron" in the detail | Measurement sent as a `long_line` report on the tap. | Arrival and minutes saved on the phone (DataStore); the report stays pending with the Toast "Sin señal: tu medición quedó guardada y se enviará al abrir un menú con conexión". | Retried on the tap and each time a detail opens with signal. See [Sprint 3 §5](../wiki/Sprint-3) |
+| Carried from Sprint 3: "Elige por mí" with "Menor fila" | Backend order with wait data. | Saved copy plus the notice "Sin conexión y sin datos de fila recientes en esta copia: te mostramos el orden normal". | The notice goes away when the list reloads with signal |
+| Carried from Sprint 3: BQ-15 card | Requested with the dashboard. | Not saved offline; the card does not appear. | Comes back when the dashboard reloads with signal |
+| Favoritos tab ([#132](https://github.com/cmolina12/UniEat-Android/pull/132)) | The saved restaurants are listed with today's menu from `GET /feed`. | The list still shows, because the favorites live in SharedPreferences, with the notice "Sin conexión. Tus favoritos están guardados en el teléfono. Los menús de hoy aparecen cuando vuelva la señal." Each card says "No sabemos si publicó menú hoy" instead of pretending there is no menu. | `FavoritesViewModel` collects the app's `ConnectivityMonitor.online` flow; when the signal comes back and the list is showing an error, it calls `load()` by itself and the menus and photos appear without any tap. The screen also calls `load()` each time it comes to the front, subject to the 60 s skip of §10. |
+| Heart in the menu detail | Saves the favorite and queues the `favorite` event. | Works the same: the favorite is written locally, and the event waits in the existing disk-backed event queue. | The queue is uploaded by the existing `EventFlushWorker` when there is a connection. Until the backend accepts the kind `favorite` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)), the server answers with a validation error and the uploader drops the event, so BQ-19 starts counting only once that change is deployed. |
+
+<img src="assets/sprint4-android/favoritos-sin-conexion.png" width="210" alt="Favoritos offline"> <img src="assets/sprint4-android/favoritos-reconexion.png" width="210" alt="Favoritos after the signal came back">
 
 ## 10. Micro-optimizations measured with profiling
 
@@ -263,11 +362,26 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 
 > TODO (Camilo, Samuel, Juan José).
 
+#### Juan José
+
+| | Description |
+|---|---|
+| Problem | Every time the Favoritos tab comes to the front, `FavoritesViewModel.load()` runs again (it is called from a `LifecycleResumeEffect`) and sends a new `GET /feed?refresh=auto`, even if the tab was opened two seconds ago. Switching tabs a few times downloads the same feed over and over. |
+| Profiling tool and scenario | Network traffic of the app on a Samsung Galaxy A32 (Android 13, Wi-Fi), measured with `adb shell dumpsys netstats --poll` and `dumpsys netstats detail` (bytes and packets of the app's uid before and after the scenario; a 30 s idle control gave 0 bytes; script and raw numbers in `sprint 4/micro-optimizacion`). Scenario: open Favoritos 5 times in a row going through Perfil, 4 s on Favoritos each time. The same scenario is visible in the Android Studio Profiler, Network view (course slides, pages 21 and 35), since the app's HTTP client is Ktor over OkHttp; its screenshots are the two TODO files below. |
+| Before | 5 requests, one per opening. `dumpsys netstats`, three runs: 28 984 B, 29 032 B and 29 543 B received, about 5.8 KB per request. TODO: `antes-profiler.png` (Android Studio Network view, 5 `feed` rows). |
+| Change | `FavoritesViewModel.kt` ([#133](https://github.com/cmolina12/UniEat-Android/pull/133)): remember when the last successful load finished (`lastLoadedAt`) and, if the list is already shown without error and less than 60 s went by, `load()` returns without touching the network. `private var lastLoadedAt = 0L` · in `load()`: `if (current is Content) { if (current.error == null) { if (System.currentTimeMillis() - lastLoadedAt < 60_000) return } }` · after setting the state: `lastLoadedAt = System.currentTimeMillis()`. |
+| After | 1 request for the same 5 openings. `dumpsys netstats`, three runs: 5 721 B, 5 728 B and 6 184 B received. TODO: `despues-profiler.png` (Android Studio Network view, 1 `feed` row). |
+| Conclusion | Same screen and data with 4 of 5 requests removed, about 80 % less traffic for the scenario (29 KB to 5.7–6.2 KB), and the tab opens from the state in memory instead of showing a spinner. A failed or offline result never causes a skip, because the check only applies when `error == null`, so the reconnect reload of §9 keeps working. The cost is that a menu published in the last minute can take up to 60 s to show in Favoritos. |
+
 ## 11. Verification and evidence register
 
 | Check | Result | Evidence |
 |---|---|---|
 | TODO | TODO | TODO |
+| Android unit tests on the final `main` (`9dc5d1f`) | 307 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) |
+| Favorites survive closing the app (Android) | Saved Subway Uniandes, force-stopped the app, reopened: still listed with today's menu; `shared_prefs/favorites.xml` contains the entry | §7, `favoritos-lista.png` |
+| Favoritos offline and reconnect (Android) | Wi-Fi and data off: list shown with the offline notice; back on: list reloaded by itself with photo and menu | §9 screenshots |
+| Favoritos network traffic before and after the micro-optimization (Android) | 29 KB → 5.7–6.2 KB for 5 openings, three runs each | §10 |
 
 ## 12. Collaboration and repository practices
 
@@ -275,10 +389,10 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 
 | Practice | iOS / shared backend | Android |
 |---|---|---|
-| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | TODO |
+| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · TODO (Camilo, Samuel) |
 | Kanban board | [Public iOS Kanban][kanban] | TODO |
-| Pull requests, review and squash merge | TODO | TODO |
-| Commits by each teammate | TODO | TODO |
+| Pull requests, review and squash merge | TODO | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · TODO (Camilo, Samuel) |
+| Commits by each teammate | TODO | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · TODO (Camilo, Samuel) |
 
 ## 13. Ethics video
 
