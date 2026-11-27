@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|
 | Juan Esteban | Student report history | Mis reportes, restaurant list and detail | **BQ-16** · Type 3 (§5) | Bounded `TaskGroup` | SwiftData 1:N and UserDefaults | LRU of two restaurant details | Offline list, detail and Por enviar |
 | Kevin | Publication timing guidance | Cuándo publicar, under Mis métricas | **BQ-14** · Type 5 (2 + 4) (§5) | `async let` and SwiftData model actor | Dated snapshot by account | Persisted last response | Offline snapshot and reload on reconnect |
-| Camilo | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+| Camilo | Mis reportes: what happened to each report the student sent (§4) | Mis reportes list and place detail (§4) | **BQ-17** · Type 3 (§5) | List on IO, first three places prefetched in parallel (§6) | Room tables, database 3 → 4 (§7) | `LruCache` of opened places, 10 entries, 60 s (§8) | Room copy, offline notices, reload on reconnect, "Por enviar" queue (§9) |
 | Samuel | Saved menus with the `menu_save` event (§4) | Menús guardados (§4) | **BQ-02** · Type 1 (§5) | Mutex over save/remove, IO coroutines, background upload worker (§6) | Room table, database 2 → 3 (§7) | In-memory cache of the BQ-01 records, early exit on the saved feeds (§8) | Menús guardados offline, crash records queued and uploaded later (§9) |
 | Juan José | Favorite restaurants (§4) | Favoritos tab (§4) | **BQ-19** · Type 4 (§5) | One IO coroutine for the Favoritos load (§6) | SharedPreferences for the favorites (§7) | Coil memory and disk cache for the restaurant photos (§8) | Favoritos offline with reload on reconnect (§9) |
 
@@ -70,10 +70,11 @@
 
 ### Android: plan and ownership
 
-> TODO (Camilo).
+Three students, one feature, one view and one BQ each. Every task is an issue assigned to its author in the [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) and on the [Android Kanban](https://github.com/users/cmolina12/projects/4), with one branch and one pull request per deliverable, squash-merged into `main`.
 
 | Owner | Sprint 4 implementation | Evidence / remaining work |
 |---|---|---|
+| Camilo | Mis reportes (Android mirror of the iOS view): list and place detail, Room copy (database 3 → 4), `LruCache` of places, parallel prefetch on IO, offline states and the "Por enviar" queue; BQ-17 with its backend function, HTML dashboard section and Rendimiento card; report actions only for students; micro-optimization of the event queue | Issues [#135](https://github.com/cmolina12/UniEat-Android/issues/135)–[#145](https://github.com/cmolina12/UniEat-Android/issues/145) · PRs [#146](https://github.com/cmolina12/UniEat-Android/pull/146)–[#153](https://github.com/cmolina12/UniEat-Android/pull/153) · [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
 | Samuel | Menús guardados: save a menu from the detail and list it offline (Room, `menu_save` event); BQ-02 crash telemetry with its upload and the Rendimiento card; micro-optimization of the BQ-01 records and the saved-feed lookup | Issues TODO · PRs TODO |
 | Juan José | Favorite restaurants: heart in the menu detail, new Favoritos tab, BQ-19 `favorite` event, SharedPreferences, one IO coroutine, Coil cache, offline notice with reload on reconnect, micro-optimization of the Favoritos load | Issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118), [#119](https://github.com/cmolina12/UniEat-Android/issues/119), [#120](https://github.com/cmolina12/UniEat-Android/issues/120), [#121](https://github.com/cmolina12/UniEat-Android/issues/121), [#122](https://github.com/cmolina12/UniEat-Android/issues/122), [#123](https://github.com/cmolina12/UniEat-Android/issues/123), [#125](https://github.com/cmolina12/UniEat-Android/issues/125), [#126](https://github.com/cmolina12/UniEat-Android/issues/126) · PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133), all merged into `main` (`9dc5d1f`). Three issues were planned with a different approach than what was shipped (#119 Room → SharedPreferences, #120 parallel loads → one IO coroutine, #121 menu map → Coil photo cache); the simpler option was chosen each time and the PRs document the final one. |
 
@@ -156,7 +157,10 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 | BQ-13 cache pilot: opt-in in Perfil, two feed cache policies, one record per visit, upload, admin card | Sprint 3 | Samuel | Carried, see `docs/sprint3-samuel.md` in the Android repository |
 | 24 h limit for the saved feed | Sprint 3 | Samuel | Carried |
 | Login and sign-up aware of connectivity | Sprint 3 | Samuel | Carried |
-| TODO | Sprint 3 | Camilo | TODO |
+| Offline report queue: a report made without signal waits in Room (`pending_reports`) and WorkManager sends it when the signal returns | Sprint 3 | Camilo | Carried, see [Sprint 3](../wiki/Sprint-3) |
+| BQ-10 "No encontré el local" report and the BQ-10 card in Rendimiento | Sprint 3 | Camilo | Carried |
+| Detail and Rendimiento without signal: `LruCache` of details, saved copy with its time, one result per period (`SparseArrayCompat`), offline states in Publicar, Perfil and Admin | Sprint 3 | Camilo | Carried |
+| "Elegir este menú" turns into a confirmation and is counted once | Sprint 3 | Camilo | Carried, change after the Sprint 2 review |
 | BQ-06 measured wait | Sprint 3 | Juan José | After "Sí, llegué" the arrival is saved; while it is fresh (45 min) the detail shows "Ya me atendieron", which computes the wait in whole minutes (1 to 45) and stores it as a pending report. Carried, see [Sprint 3](../wiki/Sprint-3) |
 | Pending wait report | Sprint 3 | Juan José | Sent as a `long_line` report with `observedWaitMinutes` on the tap and again each time a detail opens until it goes through, with a Toast in both cases. Carried |
 | "Elige por mí" pick cache | Sprint 3 | Juan José | The option already chosen for a position is reused instead of sorting the list again (`SparseArrayCompat`). Carried |
@@ -166,7 +170,10 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 | Menús guardados: "Guardar este menú" in the detail and a list in Perfil, offline, with the `menu_save` event | Sprint 4 | Samuel | New in Sprint 4 (§4). Android counterpart of the iOS saved menus |
 | BQ-02 crash telemetry: last screen, preceding action, device, Android and app version; upload and Rendimiento card | Sprint 4 | Samuel | New in Sprint 4 (§5) |
 | Micro-optimization of the BQ-01 records and the saved-feed lookup | Sprint 4 | Samuel | New in Sprint 4 (§10) |
-| TODO | Sprint 4 | Camilo | TODO |
+| Mis reportes: places where the student reported and what happened to each report, with filters and a detail per place, also without signal | Sprint 4 | Camilo | New in Sprint 4 (§4), PRs [#147](https://github.com/cmolina12/UniEat-Android/pull/147)–[#151](https://github.com/cmolina12/UniEat-Android/pull/151). Android counterpart of the iOS Mis reportes |
+| BQ-17: opens of Mis reportes, comparison in Rendimiento and in the HTML dashboard | Sprint 4 | Camilo | New in Sprint 4 (§5), [#152](https://github.com/cmolina12/UniEat-Android/pull/152), [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
+| Report actions only for students (the backend answers 403 to restaurants and admins) | Sprint 4 | Camilo | [#146](https://github.com/cmolina12/UniEat-Android/pull/146) |
+| Micro-optimization of the analytics event queue | Sprint 4 | Camilo | New in Sprint 4 (§10), [#153](https://github.com/cmolina12/UniEat-Android/pull/153) |
 | Favorite restaurants: heart in the detail and Favoritos tab with today's menu per restaurant | Sprint 4 | Juan José | New in Sprint 4, PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (§4) |
 
 ## 4. New views and features per teammate
@@ -175,7 +182,7 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 |---|---|---|---|
 | Juan Esteban | Mis reportes list and restaurant detail | Account-scoped history of student reports | Prefetch, SwiftData, preferences, LRU and offline outbox (§6–9) |
 | Kevin | Cuándo publicar | Publication timing guidance per approved establishment | Concurrent fetch and disk read, dated local snapshot and reconnect (§6–9) |
-| Camilo | TODO | TODO | TODO |
+| Camilo | Mis reportes list and place detail (`MyReportsScreen`, `ReportedPlaceScreen`) | Mis reportes: what happened to each report the student sent, grouped by place, with Todos / En revisión / Resueltos filters | Parallel prefetch on IO (§6), Room (§7), `LruCache` (§8), offline states, reload on reconnect and the "Por enviar" queue (§9) |
 | Samuel | Menús guardados (`SavedMenusScreen`) | Saved menus: "Guardar este menú" in the menu detail, the list in Perfil, `menu_save` event | Mutex and IO coroutines (§6), Room (§7), offline list and queued events (§9) |
 | Juan José | Favoritos tab (`FavoritesScreen`) | Favorite restaurants: heart in the menu detail, list with today's menu per restaurant, `favorite` event for BQ-19 | One IO coroutine (§6), SharedPreferences (§7), Coil image cache (§8), offline notice and reload on reconnect (§9) |
 
@@ -190,6 +197,18 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 - Restaurant route · **Mis métricas → Cuándo publicar**. Approved establishments, 28-day publication windows, exposure sample, opening rate and dated offline copy.
 - Admin benchmark by area in the shared dashboard. The in-app answer covers the signed-in owner's approved establishments.
 - [View and model][timing-code] · [iOS #97][pr97] · [Backend #24][back-pr24].
+
+### Camilo: Mis reportes
+
+From **Perfil → Ver mis reportes** a student sees the places where they reported, with a count per status (in review, confirmed, dismissed), and can filter with *Todos*, *En revisión* or *Resueltos*. Opening a place lists every report sent there: its kind, the menu and version, the wait minutes or the note, the status (*En revisión*, *Confirmado por la comunidad*, *Confirmado por un administrador*, *Descartado* or *Registrado*) and the dates. Reports made without signal show in a *Por enviar* section until the queue sends them.
+
+It is the Android counterpart of the iOS Mis reportes (Juan Esteban): same endpoints (`GET /me/reports/places` and `/me/reports/places/:id`) and the same wording for each status. Only students see it, because only students can report; the same rule hides "Reportar un cambio" for restaurants and admins ([#146](https://github.com/cmolina12/UniEat-Android/pull/146)).
+
+Why it makes sense: until now a student reported a price change or a closed place and never heard back. Seeing that the report was confirmed, and by whom, is what makes reporting again worth it; BQ-17 (§5) measures whether it does.
+
+Files: `ui/myreports/MyReportsScreen.kt`, `MyReportsViewModel.kt`, `ReportedPlaceScreen.kt`, `ReportedPlaceViewModel.kt`, `MyReportsPresentation.kt`; `data/myreports/MyReportsRepository.kt`, `ReportHistory.kt` (Room), `ReportedPlaceCache.kt` (LRU); `core/model/MyReports.kt`. PRs [#147](https://github.com/cmolina12/UniEat-Android/pull/147) (view), [#148](https://github.com/cmolina12/UniEat-Android/pull/148) (storage), [#149](https://github.com/cmolina12/UniEat-Android/pull/149) (connectivity), [#150](https://github.com/cmolina12/UniEat-Android/pull/150) (cache), [#151](https://github.com/cmolina12/UniEat-Android/pull/151) (threads). Tests: `MyReportsViewModelTest`, `ReportHistoryStoreTest`, `ReportedPlaceCacheTest`. Checked on an Android emulator against the shared backend with a student account.
+
+<img src="assets/sprint4-android/mis-reportes-lista.png" width="240" alt="Mis reportes list with filters"> <img src="assets/sprint4-android/mis-reportes-local.png" width="240" alt="Reports of one place">
 
 ### Samuel: Menús guardados
 
@@ -217,7 +236,7 @@ The apps are mirror apps: each Sprint 4 feature and view must exist on both plat
 
 | Feature / view | iOS (owner) | Android (owner) | Status |
 |---|---|---|---|
-| Mis reportes (list and restaurant detail) | Juan Esteban | TODO | TODO |
+| Mis reportes (list and restaurant detail) | Juan Esteban | Camilo | Done, [#147](https://github.com/cmolina12/UniEat-Android/pull/147)–[#151](https://github.com/cmolina12/UniEat-Android/pull/151); same endpoints and status wording |
 | TODO (Kevin's feature) | Kevin | TODO | TODO |
 | Favorite restaurants (heart and Favoritos tab) | Kevin | Juan José | Done |
 | Saved menus (button in the detail and list in Perfil) | Kevin (Sprint 2) | Samuel | Done; Android sends the same `menu_save` event |
@@ -256,12 +275,32 @@ The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions).
 | BQ-01 | Samuel / Type 1 / Sprint 2 | Over seven days, which connection type, device model and OS version have the highest feed-loading failure rates and slowest request-to-render times? Load records are kept on the phone, uploaded in the background, and shown to admins in Rendimiento. Unchanged in Sprint 4 apart from the micro-optimization of §10. |
 | BQ-13 | Samuel / Type 5 / Sprint 3 | In a controlled pilot, how do feed-rendering time and the share of sessions that end without a selection differ between the cache-enabled and the online-only group? Opt-in pilot in Perfil. Unchanged in Sprint 4. |
 | **BQ-02** | **Samuel / Type 1 / Sprint 4** | Over the last seven days, which screens and preceding actions had the highest crash rates per 1,000 sessions visiting those screens, by device model, Android version and app version? Type 1 because it is technical diagnosis for the team, not information shown to a student. It is different from BQ-01 (Sprint 2, how the feed loads) and BQ-13 (Sprint 3, whether the cache changes decisions): BQ-01 says where the app is slow, BQ-02 says where it stops. Status: the app records, queues and uploads crashes and shows the answer in Rendimiento to admins; the shared ingestion and the summary endpoint are pending in the backend (see the pipeline below). |
-| TODO | Camilo / TODO / Sprint 4 | TODO |
+| **BQ-17** | **Camilo / Type 3 / Sprint 4** | Among students who sent at least one report in the last 7 or 28 days, do those who opened Mis reportes report more often than those who did not? Type 3 because it evaluates a feature (showing students what happened to their reports) and decides whether to keep investing in it, for example by notifying when a report is resolved. Different from BQ-05 (Sprint 2) and BQ-10 (Sprint 3). Status: the app records the opens and shows the card ([#152](https://github.com/cmolina12/UniEat-Android/pull/152)); the function, the `bq17` field of the dashboard endpoint and the HTML section are merged ([backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26)). |
 | BQ-06 | Juan José / Type 2 / Sprint 2 | How long would a student wait in line, and how reliable is that estimate? Shown on the feed card and the detail as "~N min de fila" only with 3 or more reports, the newest within 30 minutes; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron"). Unchanged in Sprint 4. |
 | BQ-15 | Juan José / Type 4 / Sprint 3 (replaces BQ-11) | Right now, which combinations of campus area and price range have the longest lines? Card in Rendimiento for admins, grouped in the app over the current feed. Unchanged in Sprint 4. |
 | **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 30 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged)([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
-> TODO (Camilo, Samuel, Juan José): pipeline and definitions of each Sprint 4 BQ.
+#### BQ-17 pipeline and definitions (Camilo)
+
+Question: among the students who sent at least one report in the last 7 or 28 days, do those who opened Mis reportes report more often than those who did not? The Sprint 1 questions still open did not fit this sprint (BQ-09 needs a pilot with restaurant owners, BQ-11 needs dish categories the database does not have), so BQ-17 is a new Type 3 question about the feature built here.
+
+```mermaid
+flowchart LR
+    O[Mis reportes opens<br/>first load only] -->|GET /me/reports/places?opened=1| V[(report_history_views)]
+    R[Reports from the detail<br/>or the offline queue] -->|POST /reports| C[(community_reports)]
+    V --> F["bq17_snapshot(7 or 28)"]
+    C --> F
+    F --> D[GET /admin/dashboard · bq17]
+    D --> H[HTML dashboard<br/>every 3 s]
+    D --> A[Rendimiento card<br/>admins]
+```
+
+1. **Opens.** Event rows must belong to a menu (`interaction_events.publication_id` is not null), and opening Mis reportes is not about a menu, so the server records the open: the app adds `?opened=1` only on the first load of the screen. Reloads after reconnecting, *Reintentar* and the queue sending do not count. If storing the open fails, the list still answers (same rule as the feed telemetry).
+2. **Groups.** Students with at least one report in the period, split by whether they opened Mis reportes in it. Per group: students, reports, students with more than one report, that share, and reports per student.
+3. **Aggregation.** `bq17_snapshot(p_days)` in PostgreSQL (7 or 28, anything else is a validation error); shares are `null` with no students, so 0 % never looks like a result. Only the API can run it.
+4. **Visualization.** Section "BQ-17" in the shared HTML dashboard and a card in Android Rendimiento, both from the same `bq17` of `GET /admin/dashboard`. Android requests BQ-05 and BQ-17 in that one call. With fewer than 5 students in a group the shares are shown but not read as an answer.
+
+It is observational: it shows whether opening the view goes together with reporting again, not that the view causes it (a student who reports a lot may also check more). Tests: pgTAP `bq17_report_history.test.sql` (groups, repeat share, 7 vs 28 days, validation, privileges), two dashboard tests and the Android tests in [#152](https://github.com/cmolina12/UniEat-Android/pull/152).
 
 #### BQ-19 pipeline and definitions (Juan José)
 
@@ -329,7 +368,15 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo).
+#### Camilo
+
+| Where | Strategy | Scope (which thread) | Why |
+|---|---|---|---|
+| `MyReportsViewModel.load` ([#151](https://github.com/cmolina12/UniEat-Android/pull/151)) | `viewModelScope.launch` on Main, the request inside `withContext(io)`, the state set back on Main | Request on IO; `_state` changes only on Main | The main thread never waits for the network; the previous load is cancelled, so two loads never mix. |
+| `MyReportsViewModel.afterLoad` ([#151](https://github.com/cmolina12/UniEat-Android/pull/151)) | Nested coroutines on IO after the list shows: one child saves the list in Room, and one `async` per place fetches the first three in parallel (`awaitAll`); each child catches its own error | `viewModelScope.launch(io)` | Opening those places is then instant (memory) and works without signal (Room), and the list does not wait for it. Three 1 s requests take 1 s, not 3 (test on the virtual clock). |
+| `ReportHistoryStore` ([#148](https://github.com/cmolina12/UniEat-Android/pull/148)) | `withContext(Dispatchers.IO)` on every read and write | IO | Room must never run on the main thread. |
+| `PerformanceViewModel.load` ([#152](https://github.com/cmolina12/UniEat-Android/pull/152)) | One more `async` child for `GET /admin/dashboard`; the BQ-05 child awaits it | IO | One request brings BQ-05 and BQ-17 instead of two calls to the same endpoint. |
+| Carried from Sprint 3 | Rendimiento requests in parallel, report queue on IO, `ReportFlushWorker`, `Mutex` in `FileOfflineStore` | See [Sprint 3](../wiki/Sprint-3) | |
 
 #### Samuel
 
@@ -369,7 +416,14 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo).
+#### Camilo
+
+| Data | Store | Lifetime / isolation | Why |
+|---|---|---|---|
+| Mis reportes list: one row per place with its counts | Room table `reported_places` in `unieat.db`; database version 3 → 4 with `MIGRATION_3_4`, which only creates the new tables ([#148](https://github.com/cmolina12/UniEat-Android/pull/148)) | Replaced in one transaction on each answer; deleted on sign-out | Relational: a place has many reports, and the list reads only the places. The migration keeps the reports waiting for signal, Samuel's pilot visits and saved menus (checked by installing over version 3). |
+| Reports of each place | Room table `my_reports`, indexed by `establishmentId` | Replaced per place; a place that leaves the list takes its reports with it | The detail of a place reads only its rows. |
+| Analytics event queue (Sprint 2, changed in Sprint 4) | App-private file `analytics/pending-events.jsonl`, one event per line (it was one JSON array) | Up to 1,000 events and 7 days; the old file is converted once on update | Adding an event appends one line (§10). |
+| Carried from Sprint 3: `pending_reports` (Room), drafts and lists in files, Rendimiento copies, chosen period (DataStore) | See [Sprint 3](../wiki/Sprint-3) | | |
 
 #### Samuel
 
@@ -405,7 +459,12 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo).
+#### Camilo
+
+| Cache | Structure and parameters | Decision | Measurement |
+|---|---|---|---|
+| Places of Mis reportes already opened ([#150](https://github.com/cmolina12/UniEat-Android/pull/150)) | `androidx.collection.LruCache<String, Entry>` keyed by `establishmentId`, **10 entries**, an entry is **fresh for 60 s**; one per process in `AppContainer`, emptied on sign-out | Access order, so the place opened longest ago leaves first. A student rarely reported in more than a handful of places (the server keeps their 100 newest reports), and a status only changes when a report is resolved, so reopening a place within a minute uses memory and skips the request; an older entry is drawn at once and refreshed. Order: memory → Room → server | `ReportedPlaceCacheTest` (eviction order, freshness, sign-out) and a ViewModel test: reopening within a minute makes no request |
+| Carried from Sprint 3: details `LruCache` (20), one Rendimiento result per period (`SparseArrayCompat`) | See [Sprint 3](../wiki/Sprint-3) | | |
 
 #### Samuel
 
@@ -444,7 +503,16 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo).
+#### Camilo
+
+| View | Online | Offline | Recovery |
+|---|---|---|---|
+| Mis reportes (list) | The list from the server, saved in Room. | The saved list with "Sin conexión · copia guardada el … · se actualiza sola cuando vuelva la señal". Never loaded with signal: a "Sin conexión" card that says so, never the generic error. | Reloads by itself when the signal returns (`ConnectivityMonitor`). |
+| A place | Its reports from the server, saved in memory and Room. | Its saved reports with the same notice; the first three places are prefetched, so they are usually there. A place never opened: its own message. | Reloads by itself when the signal returns. |
+| Reports made without signal | Sent at once. | Listed under "Por enviar (n)" from the Room queue, with "Pendiente de enviar". | WorkManager sends them; when one leaves the queue the list is asked again, so it shows with its status. |
+| BQ-17 card in Rendimiento | Requested with the dashboard. | Shown from the saved copy of Rendimiento with its time, like the other cards. | Reloads with the dashboard. |
+
+Checked on an Android emulator with Wi-Fi and data off: the list opened from Room after closing the app, a place never opened showed its own message, and turning Wi-Fi back on loaded it without touching anything ([#149](https://github.com/cmolina12/UniEat-Android/pull/149)).
 
 #### Samuel
 
@@ -507,7 +575,21 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo).
+#### Camilo
+
+| | Description |
+|---|---|
+| Problem | `EventQueue.add()` (the analytics queue from Sprint 2) re-encoded the whole queue to JSON and rewrote the file for every event. Offline the queue keeps up to 1,000 events, so every feed impression, detail open or selection paid a write that grows with the queue. |
+| Profiling tool and scenario | Perfetto system trace (the engine of Android Studio's System Trace), with a trace section `EventQueue.write` around each disk write, added in its own commit so both builds are traced the same way. Android emulator, offline, 500 events already queued (synthetic, deleted after each run and never sent); launch the app and open and close a menu detail 10 times. Three runs per build, analyzed with Perfetto's trace processor. Traces: [before](assets/sprint4-android/profiling/event-queue-before.pftrace) and [after](assets/sprint4-android/profiling/event-queue-after.pftrace) (open them at ui.perfetto.dev and search `EventQueue.write`). |
+| Before | Median per write 843 ms, 328 ms and 38 ms; total write time 3,207 ms (4 writes), 1,224 ms (3) and 704 ms (12). |
+| Change | `data/analytics/EventQueue.kt` ([#153](https://github.com/cmolina12/UniEat-Android/pull/153)): the queue is stored as JSON Lines, so `add` appends one line (`file.appendText(encode(event) + "\n")`) and the file is rewritten only when events leave (upload, trim, expiry). The old JSON array file is read once, rewritten as lines and deleted. A line cut by a crash in the middle of an append is dropped and the file cleaned, instead of losing the whole queue as a damaged array did before. |
+| After | Median per write 4.4 ms, 4.1 ms and 1.4 ms; total write time 13.9 ms (3 writes), 46.8 ms (4) and 28.1 ms (12). |
+| Conclusion | In the run with the same number of writes (12), the write work went from 704 ms to 28 ms, about 25 times less, and it no longer grows with the queue. The writes run on IO, so this is CPU and disk work saved (and battery), not frame time. Absolute times are high because it is a debuggable emulator build; the comparison is the same scenario on both builds. Tests: appending keeps the old content and adds one line, the old format is converted, a cut line is dropped. |
+
+```
+before3.pftrace: writes=12 total=703.8 ms median=38.28 ms p90=83.82 ms max=164.51 ms
+after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68 ms
+```
 
 #### Samuel
 
@@ -554,10 +636,10 @@ Definitions:
 > TODO (team): evidence for the co-evaluation multipliers (repository management and collaboration practices).
 | Practice | iOS / shared backend | Android |
 |---|---|---|
-| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · Juan Esteban [#83][i83]–[#90][i90] · Kevin [#95][i95], [#96][i96], [#100][i100] | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · TODO (Camilo) |
+| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · Juan Esteban [#83][i83]–[#90][i90] · Kevin [#95][i95], [#96][i96], [#100][i100] | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · Camilo: issues [#135](https://github.com/cmolina12/UniEat-Android/issues/135) to [#145](https://github.com/cmolina12/UniEat-Android/issues/145), one per deliverable |
 | Kanban board | [Public iOS Kanban][kanban] | [Android Kanban](https://github.com/users/cmolina12/projects/4) |
-| Pull requests, review and squash merge | Merged [#91][pr91], [#92][pr92], [#94][pr94], [#97][pr97], [#98][pr98] and [backend #24][back-pr24] · Juan Esteban's review on [#97][pr97] · [#99][pr99] and [#101][pr101] for device profiling | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · TODO (Camilo) |
-| Commits by each teammate | [Juan Esteban](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=EstebanRojas01) · [Kevin](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=k-alvarezr) | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · TODO (Camilo) |
+| Pull requests, review and squash merge | Merged [#91][pr91], [#92][pr92], [#94][pr94], [#97][pr97], [#98][pr98] and [backend #24][back-pr24] · Juan Esteban's review on [#97][pr97] · [#99][pr99] and [#101][pr101] for device profiling | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · Camilo: one branch and one PR per deliverable, squash-merged, [#146](https://github.com/cmolina12/UniEat-Android/pull/146), [#147](https://github.com/cmolina12/UniEat-Android/pull/147), [#148](https://github.com/cmolina12/UniEat-Android/pull/148), [#149](https://github.com/cmolina12/UniEat-Android/pull/149), [#150](https://github.com/cmolina12/UniEat-Android/pull/150), [#151](https://github.com/cmolina12/UniEat-Android/pull/151), [#152](https://github.com/cmolina12/UniEat-Android/pull/152), [#153](https://github.com/cmolina12/UniEat-Android/pull/153) and [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
+| Commits by each teammate | [Juan Esteban](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=EstebanRojas01) · [Kevin](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=k-alvarezr) | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · Camilo: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=cmolina12) |
 
 ## 13. Ethics video
 
