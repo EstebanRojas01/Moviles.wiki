@@ -9,8 +9,7 @@
 | iOS | [SwiftUI app][ios-repo] · [CI][ios-ci] | TODO |
 | Shared backend | [Supabase service][back-repo] · [CI][back-ci] | TODO |
 | Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | TODO |
-| Coordination | [Public iOS Kanban][kanban] · [iOS Sprint 4 milestone][ios-milestone] | TODO |
-
+| Coordination | [Public iOS Kanban][kanban] · [iOS Sprint 4 milestone][ios-milestone] · [Android Kanban](https://github.com/users/cmolina12/projects/4) · [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) | TODO |
 ### At a glance: Sprint 4 by author
 
 | Author | New feature | New view | New BQ | Concurrency | Local storage | Caching | Connectivity |
@@ -390,7 +389,7 @@ Definitions: a favorite counts once per student and restaurant, so tapping the h
 | Practice | iOS / shared backend | Android |
 |---|---|---|
 | Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · TODO (Camilo, Samuel) |
-| Kanban board | [Public iOS Kanban][kanban] | TODO |
+| Kanban board | [Public iOS Kanban][kanban] | [Android Kanban](https://github.com/users/cmolina12/projects/4) |
 | Pull requests, review and squash merge | TODO | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · TODO (Camilo, Samuel) |
 | Commits by each teammate | TODO | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · TODO (Camilo, Samuel) |
 
