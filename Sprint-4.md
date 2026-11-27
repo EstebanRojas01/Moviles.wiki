@@ -6,7 +6,7 @@
 
 | Component | Repository / navigation | Scope of this page |
 |---|---|---|
-| iOS | [SwiftUI app][ios-repo] · [CI][ios-ci] | TODO |
+| iOS | [SwiftUI app][ios-repo] · [CI][ios-ci] | Mis reportes, Cuándo publicar, BQ-14 and BQ-16 evidence, profiling (§4–11) |
 | Shared backend | [Supabase service][back-repo] · [CI][back-ci] | TODO |
 | Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | TODO |
 | Coordination | [Public iOS Kanban][kanban] · [iOS Sprint 4 milestone][ios-milestone] · [Android Kanban](https://github.com/users/cmolina12/projects/4) · [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) | TODO |
@@ -14,8 +14,8 @@
 
 | Author | New feature | New view | New BQ | Concurrency | Local storage | Caching | Connectivity |
 |---|---|---|---|---|---|---|---|
-| Juan Esteban | TODO (§2, §4) | TODO (§4) | **BQ-16** · Type 3 (§5) | TODO (§6) | TODO (§7) | TODO (§8) | TODO (§9) |
-| Kevin | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+| Juan Esteban | Student report history | Mis reportes, restaurant list and detail | **BQ-16** · Type 3 (§5) | Bounded `TaskGroup` | SwiftData 1:N and UserDefaults | LRU of two restaurant details | Offline list, detail and Por enviar |
+| Kevin | Publication timing guidance | Cuándo publicar, under Mis métricas | **BQ-14** · Type 5 (2 + 4) (§5) | `async let` and SwiftData model actor | Dated snapshot by account | Persisted last response | Offline snapshot and reload on reconnect |
 | Camilo | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 | Samuel | Saved menus with the `menu_save` event (§4) | Menús guardados (§4) | **BQ-02** · Type 1 (§5) | Mutex over save/remove, IO coroutines, background upload worker (§6) | Room table, database 2 → 3 (§7) | In-memory cache of the BQ-01 records, early exit on the saved feeds (§8) | Menús guardados offline, crash records queued and uploaded later (§9) |
 | Juan José | Favorite restaurants (§4) | Favoritos tab (§4) | **BQ-19** · Type 4 (§5) | One IO coroutine for the Favoritos load (§6) | SharedPreferences for the favorites (§7) | Coil memory and disk cache for the restaurant photos (§8) | Favoritos offline with reload on reconnect (§9) |
@@ -43,25 +43,30 @@
 
 ### iOS: ownership and current status
 
+**iOS evidence register · 27 November 2026.** [iOS `79a3a25`][ios-base] · [Shared backend `00ba2e3`][back-base] · [Device tests and remaining captures](#11-verification-and-evidence-register).
+
 | Owner | Sprint 4 implementation | Evidence / remaining work |
 |---|---|---|
-| Juan Esteban | TODO | Issues [#83][i83], [#84][i84], [#85][i85], [#86][i86], [#87][i87], [#88][i88], [#89][i89], [#90][i90] · PRs [#91][pr91], [#92][pr92], TODO |
-| Kevin | TODO | TODO |
-| Both | TODO | TODO |
+| Juan Esteban | Mis reportes, BQ-16 and date/JSON profiling | Issues [#83][i83], [#84][i84], [#85][i85], [#86][i86], [#87][i87], [#88][i88], [#89][i89], [#90][i90] · iOS [#91][pr91], [#92][pr92], [#94][pr94], [#98][pr98] · [BQ-16 backend][back-bq16] |
+| Kevin | Cuándo publicar and BQ-14 | iOS [#95][i95] · [#97][pr97] · backend [#24][back-pr24] |
+| iOS profiling | Menús guardados and FoodArtwork on separate branches | [#96][i96] / [#99][pr99] · [#100][i100] / [#101][pr101] · physical profiling pending |
 
 ### iOS: integrated changes and feedback corrections
 
 | Integrated PRs | Result and reason |
 |---|---|
-| [#91][pr91] | TODO |
-| [#92][pr92] | TODO |
-| TODO | TODO |
+| [#91][pr91] | Mis reportes views and feature folder names |
+| [#92][pr92] | Relational local snapshot and history preferences |
+| [#94][pr94] | Bounded prefetch, LRU, queued reports and reconnection |
+| [#97][pr97] | Publication timing view and dated local copy |
+| [#98][pr98] | Reused date formatters and off-main JSON decoding |
+| [Backend #24][back-pr24] · [BQ-16 backend][back-bq16] | Admin dashboard questions and the restaurant timing endpoint |
 
 ### iOS: changes after the Sprint 3 oral exam feedback
 
 | Feedback received | Change made | Evidence |
 |---|---|---|
-| TODO | TODO | TODO |
+| Feedback record pending confirmation by the team | Changes recorded this sprint: clearer feature names and student-only report submission | [iOS #91][pr91] · [iOS #94][pr94] · [API contract][api-contract] |
 
 ### Android: plan and ownership
 
@@ -120,10 +125,14 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 
 | Feature | Sprint | Owner | Notes |
 |---|---|---|---|
-| TODO (carry Sprint 2 rows) | Sprint 2 | TODO | TODO |
-| TODO (carry Sprint 3 rows) | Sprint 3 | TODO | TODO |
-| TODO | Sprint 4 | Juan Esteban | TODO |
-| TODO | Sprint 4 | Kevin | TODO |
+| Sign-in, registration, profile, establishment request and admin approvals/roles | Sprint 2 | iOS team | [Sprint 2 implementation](../wiki/Sprint-2) |
+| Hoy, filters, Elige por mí, Guardados, selection and self-reported arrival | Sprint 2 | iOS team | Discovery, ranking and menu comparison · BQ-03 |
+| Menu detail, validity and reports, queue estimate and insufficient-evidence states | Sprint 2 | iOS team | Publication and report history foundations · BQ-04 |
+| Publish, edit and close menus, administration and restaurant metrics | Sprint 2 | iOS team | Approved establishments and role-aware presentation |
+| Local navigation, compatible cached feeds and filters, report and event retry, publication drafts | Sprint 3 | iOS team | [Per-feature behavior and recovery](../wiki/Sprint-3#2-feature-inventory) |
+| Controlled cache pilot, typical wait and analysis of unmet demand | Sprint 3 | Kevin / Juan Esteban | [BQ-08 and BQ-12](../wiki/Sprint-3#3-business-questions) |
+| Mis reportes, restaurant details, filters, Por enviar and offline recovery | Sprint 4 | Juan Esteban | [#91][pr91], [#92][pr92], [#94][pr94] · [BQ-16][back-bq16] |
+| Cuándo publicar, timed guidance, local snapshot and admin area benchmark | Sprint 4 | Kevin | [iOS #97][pr97] · [Backend #24][back-pr24] · BQ-14 |
 
 ### Android
 
@@ -164,19 +173,23 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 
 | Teammate | New view (15 pts) | New feature (80 pts) | Strategies inside the feature |
 |---|---|---|---|
-| Juan Esteban | TODO | TODO | TODO |
-| Kevin | TODO | TODO | TODO |
+| Juan Esteban | Mis reportes list and restaurant detail | Account-scoped history of student reports | Prefetch, SwiftData, preferences, LRU and offline outbox (§6–9) |
+| Kevin | Cuándo publicar | Publication timing guidance per approved establishment | Concurrent fetch and disk read, dated local snapshot and reconnect (§6–9) |
 | Camilo | TODO | TODO | TODO |
 | Samuel | Menús guardados (`SavedMenusScreen`) | Saved menus: "Guardar este menú" in the menu detail, the list in Perfil, `menu_save` event | Mutex and IO coroutines (§6), Room (§7), offline list and queued events (§9) |
 | Juan José | Favoritos tab (`FavoritesScreen`) | Favorite restaurants: heart in the menu detail, list with today's menu per restaurant, `favorite` event for BQ-19 | One IO coroutine (§6), SharedPreferences (§7), Coil image cache (§8), offline notice and reload on reconnect (§9) |
 
-### Juan Esteban: TODO feature name
+### Juan Esteban: Mis reportes
 
-TODO
+- Student route · **Perfil → Mis reportes → restaurant**. Counts, status filters, restaurant detail and Por enviar.
+- `GET /me/reports/places` returns restaurant summaries and `GET /me/reports/places/:id` returns the detail for a restaurant. Both use the authenticated account's latest 100 reports. `POST /reports` accepts students.
+- [Views and view models][report-history-code] · [API contract][api-contract] · [Physical captures](#11-verification-and-evidence-register).
 
-### Kevin: TODO
+### Kevin: Cuándo publicar
 
-> TODO (Kevin).
+- Restaurant route · **Mis métricas → Cuándo publicar**. Approved establishments, 28-day publication windows, exposure sample, opening rate and dated offline copy.
+- Admin benchmark by area in the shared dashboard. The in-app answer covers the signed-in owner's approved establishments.
+- [View and model][timing-code] · [iOS #97][pr97] · [Backend #24][back-pr24].
 
 ### Samuel: Menús guardados
 
@@ -218,18 +231,23 @@ The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions).
 
 | BQ | Author / type | Answer, relevance and status |
 |---|---|---|
-| BQ-04 | Juan / Type 2 / Sprint 2 | TODO |
-| BQ-12 | Juan / Type 4 / Sprint 3 | TODO |
-| **BQ-16** | **Juan / Type 3 / Sprint 4** | TODO |
-| TODO | Kevin / TODO / Sprint 4 | TODO |
+| BQ-04 | Juan / Type 2 / Sprint 2 | Publication validity, version and reported changes. [Sprint 3 evidence](../wiki/Sprint-3#3-business-questions) |
+| BQ-12 | Juan / Type 4 / Sprint 3 | Unmet demand by search combination. [Sprint 3 pipeline](../wiki/Sprint-3#bq-12-pipeline-and-definitions) |
+| **BQ-16** | **Juan / Type 3 / Sprint 4** | Report resolution by discrepancy type, community and admin. Feature-analysis follow-up to the original BQ-07 topic. [SQL and tests][back-bq16] |
+| **BQ-14** | **Kevin / Type 5 (2 + 4) / Sprint 4** | Publication-time guidance for the owner and a benchmark by zone. [Sprint 1 definition](../wiki/Sprint-1#bq-14--publication-timing-guidance-and-benchmarks) · [Shipped changes][back-pr24] |
 
 ### BQ-16 pipeline and definitions
 
-TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) · dashboard section · evidence (screenshot).
+- `community_reports` → `bq16_snapshot` → `/admin/dashboard` → BQ-16 in the shared dashboard.
+- 7 or 28 days. Discrepancies for sold-out dishes, price or location, grouped by status and who resolved them. Minimum sample of five. Wait reports are tracked separately.
+- Review priorities include report categories and the distribution of community and administrative resolutions.
+- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code] · connected dashboard capture pending.
 
-### TODO (Kevin's Sprint 4 BQ)
+### BQ-14 pipeline and definitions
 
-> TODO (Kevin).
+- Feed impressions and detail openings → `bq14_snapshot` → `/restaurant/publication-timing` and `/admin/dashboard` → Cuándo publicar in iOS and area benchmark in the shared dashboard.
+- Latest 28 days, Bogotá time. Initial publication versions with an observable first hour define the cohort. The opening rate uses unique opening session-publication pairs among eligible exposed pairs. Each window needs five distinct exposed sessions.
+- [API contract][api-contract] · [Dashboard source][dashboard-code] · [Mis Carnes demonstration data][back-base] · view and connected dashboard captures pending.
 
 ### Android: question, author, type and rationale
 
@@ -301,11 +319,13 @@ Definitions:
 
 | Where | Strategy | Scope (which thread) | Why |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| [`ReportHistoryViewModel`][report-history-code] | Parent task plus `TaskGroup`, up to 3 detail requests at once | MainActor view model, async URLSession requests, `for await` results | Prefetches offline details and cancels old work when the account or list changes. |
 
 ### iOS: Kevin
 
-> TODO (Kevin).
+| Where | Strategy | Scope (which thread) | Why |
+|---|---|---|---|
+| [`PublicationTimingViewModel`][timing-code] | Starts remote fetch with `async let` while reading the last copy | MainActor presentation, async network I/O and SwiftData model actor for local work | Can show the dated copy before the network result. Account generation and request ID guard application of old results. |
 
 ### Android
 
@@ -335,11 +355,17 @@ Definitions:
 
 | Data | Store | Lifetime / isolation | Why |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Restaurant summaries and reports | SwiftData 1:N, `ReportedRestaurantRecord` and `UserReportRecord` | By user, detail rows cascade with the restaurant | Restore list and detail offline. |
+| Selected filter and last sync | UserDefaults, `ReportHistoryPreferences` | By user, cleared at sign-out | Restore the filter and show the synchronized date. |
+| Pending reports | Existing SwiftData report outbox | By account until completion | Render Por enviar and retry eligible reports. |
 
 ### iOS: Kevin
 
-> TODO (Kevin).
+| Data | Store | Lifetime / isolation | Why |
+|---|---|---|---|
+| Last publication timing response | SwiftData `PublicationTimingRecord`, one dated snapshot per account | Newer responses replace the copy. Revoked access clears it. | Owners can open their last timing evidence offline. |
+
+[Local content model, actor and service][ios-storage] · [Publication timing storage tests][ios-tests].
 
 ### Android
 
@@ -370,11 +396,12 @@ Definitions:
 
 | Cache | Structure and parameters | Decision | Measurement |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| [`ReportedRestaurantMemoryCache`][report-cache-code] | Dictionary and recency order, capacity 2, account + restaurant key, no TTL | Memory → local store → server. Cleared on account changes. | [#94][pr94] and [cache tests][ios-tests]. |
 
 ### iOS: Kevin
 
-> TODO (Kevin).
+- Publication timing fallback · One dated last response in SwiftData per account (§7). A new remote result may refresh it on reconnect.
+- [Existing image, detail and filter cache policies](../wiki/Sprint-3#6-caching-policies). The FoodArtwork draft in §10 reuses a URL value within the view and uses the existing image loader.
 
 ### Android
 
@@ -403,11 +430,17 @@ Definitions:
 
 | View | Online | Offline | Recovery |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Mis reportes list | Fetch list and prefetch details | Show local rows, filters and last synced timestamp | Refresh list and details. |
+| Restaurant report detail | Memory/local copy followed by authenticated remote response | Open cached report history | Reload when connectivity returns. |
+| Por enviar | Send pending reports through the report facade | Save to the account's outbox and keep visible in the list | Retry eligible reports and remove acknowledged items. |
 
 ### iOS: Kevin
 
-> TODO (Kevin).
+| View | Online | Offline | Recovery |
+|---|---|---|---|
+| Cuándo publicar | Load timings for approved establishments | View the dated snapshot, or show that an initial fetch is needed | Refresh timing, update the copy and apply permission changes. |
+
+[Existing iOS offline behavior by view](../wiki/Sprint-3#5-eventual-connectivity-by-feature) · [Current offline tests][ios-tests].
 
 ### Android
 
@@ -442,18 +475,35 @@ Definitions:
 
 ### iOS: Juan Esteban
 
-| | Description |
+| Evidence | Juan Esteban's profiling record · [iOS #98][pr98] |
 |---|---|
-| Problem | TODO |
-| Profiling tool and scenario | TODO |
-| Before | TODO (Instruments screenshot / numbers) |
-| Change | TODO (code) |
-| After | TODO (Instruments screenshot / numbers) |
-| Conclusion | TODO |
+| Problem | A formatter per parsed date and JSON decoding in MainActor while report detail requests were in flight. |
+| Setup | iPhone 16 Pro · iOS 27.2.1 · Release · base `695f580`, measured branch `eedc6f7` · Time Profiler and Allocations · about 50 seconds through Perfil → Mis reportes → four restaurants. |
+| Change | Two fixed ISO 8601 formatters and JSON decoding off MainActor. [Diff][pr98-files] |
+| Dates, Main Thread Weight | [821 ms before](assets/sprint4-ios/profiling/01-antes-fechas-main.png) · [242 ms with reused formatters](assets/sprint4-ios/profiling/03-despues1-fechas-main.png) · [27 ms after both changes](assets/sprint4-ios/profiling/05-despues6-fechas-main.png) |
+| JSON, Main Thread Weight | [835 ms before](assets/sprint4-ios/profiling/02-antes-json-main.png) · [255 ms with reused formatters](assets/sprint4-ios/profiling/04-despues1-json-main.png) · [32 ms after both changes](assets/sprint4-ios/profiling/06-despues6-json-main.png) |
+| JSON, final run across threads | [289 ms across all threads](assets/sprint4-ios/profiling/07-despues6-json-todos-los-hilos.png), including 32 ms on Main Thread. |
+| Separate device microbenchmark | Three runs with a 100-report response, 35.4–35.6 ms → 7.0–7.1 ms of decoding per response. |
+
+<details>
+<summary>Before and after · Time Profiler captures</summary>
+
+**Date parsing**, before and after.
+
+<img src="assets/sprint4-ios/profiling/01-antes-fechas-main.png" width="430" alt="Date parsing baseline, Main Thread Weight of 821 milliseconds"> <img src="assets/sprint4-ios/profiling/05-despues6-fechas-main.png" width="430" alt="Date parsing after both changes, Main Thread Weight of 27 milliseconds">
+
+**JSON decoding**, before and after.
+
+<img src="assets/sprint4-ios/profiling/02-antes-json-main.png" width="430" alt="JSON decoding baseline, Main Thread Weight of 835 milliseconds"> <img src="assets/sprint4-ios/profiling/06-despues6-json-main.png" width="430" alt="JSON decoding after both changes, Main Thread Weight of 32 milliseconds">
+
+</details>
 
 ### iOS: Kevin
 
-> TODO (Kevin).
+| Candidate | Base and candidate builds | Instrument and scenario | Status |
+|---|---|---|---|
+| Menús guardados · deferred rows using `LazyVStack` | `79a3a25` → `368a7bf` · [#99][pr99] | Time Profiler, Main Thread Weight. Five openings of the same saved list, then functional scroll and offline checks. | [Simulator CI passed][ci99] · before/after on iPhone pending in [#96][i96]. |
+| FoodArtwork · reuse the parsed HTTPS photo URL within a view update | `79a3a25` → `b9bb954` · [#101][pr101] | Instruments SwiftUI, View Body Updates. Five recordings of the same Hoy and menu detail route with warmed image cache. | [Simulator CI passed][ci101] · before/after on iPhone pending in [#100][i100]. |
 
 ### Android
 
@@ -485,7 +535,11 @@ Definitions:
 
 | Check | Result | Evidence |
 |---|---|---|
-| TODO | TODO | TODO |
+| iOS physical XCTest · iPhone 16 Pro, iOS 27.2.1 | Juan reported 81/81 on `695f580` and 83/83 on the `eedc6f7` measurement branch | [iOS #97][pr97] · [iOS #98][pr98] · original profiler captures in §10 |
+| iOS integrated base and shared backend | iOS snapshot `79a3a25`, backend snapshot `00ba2e3` | [iOS CI][ios-ci] · [Backend CI][back-ci] · [Contract][api-contract] |
+| Menús guardados and FoodArtwork | Both independent drafts passed syntax checks, simulator builds and automatic tests. Device profiling pending. | [#99 CI][ci99] · [#101 CI][ci101] · [Guardados issue][i96] · [FoodArtwork issue][i100] |
+| Mis reportes and BQ-16 | Feature and pipeline integrated. Physical captures of list, filters, detail, Por enviar, reconnection and the dashboard pending. | [#94][pr94] · [BQ-16 backend][back-bq16] |
+| Cuándo publicar and BQ-14 | Feature and pipeline integrated. Physical route and dashboard captures pending. Demo fixture is documented separately. | [#95][i95] · [iOS #97][pr97] · [Backend #24][back-pr24] · [Demo][back-base] |
 | Samuel: unit tests of Menús guardados and BQ-02 | Done: `./gradlew :app:testDebugUnitTest` on `feat/samuel-sprint4`, BUILD SUCCESSFUL, 0 failures | `SavedMenusTest` (8), `CrashTelemetryTest` (9), `FileFeedCacheTest` |
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
@@ -500,10 +554,11 @@ Definitions:
 > TODO (team): evidence for the co-evaluation multipliers (repository management and collaboration practices).
 | Practice | iOS / shared backend | Android |
 |---|---|---|
-| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · TODO (Camilo) |
+| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · Juan Esteban [#83][i83]–[#90][i90] · Kevin [#95][i95], [#96][i96], [#100][i100] | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · TODO (Camilo) |
 | Kanban board | [Public iOS Kanban][kanban] | [Android Kanban](https://github.com/users/cmolina12/projects/4) |
-| Pull requests, review and squash merge | TODO | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · TODO (Camilo) |
-| Commits by each teammate | TODO | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · TODO (Camilo) |
+| Pull requests, review and squash merge | Merged [#91][pr91], [#92][pr92], [#94][pr94], [#97][pr97], [#98][pr98] and [backend #24][back-pr24] · Juan Esteban's review on [#97][pr97] · [#99][pr99] and [#101][pr101] for device profiling | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · TODO (Camilo) |
+| Commits by each teammate | [Juan Esteban](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=EstebanRojas01) · [Kevin](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=k-alvarezr) | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · TODO (Camilo) |
+
 ## 13. Ethics video
 
 TODO (link)
@@ -512,8 +567,8 @@ TODO (link)
 [ios-ci]: https://github.com/k-alvarezr/UniEat---iOS/actions
 [back-repo]: https://github.com/EstebanRojas01/UniEat---iOS-Back
 [back-ci]: https://github.com/EstebanRojas01/UniEat---iOS-Back/actions
-[kanban]: https://github.com/users/k-alvarezr/projects/2/views/6
-[ios-milestone]: https://github.com/k-alvarezr/UniEat---iOS/milestones
+[kanban]: https://github.com/users/k-alvarezr/projects/2/views/7
+[ios-milestone]: https://github.com/k-alvarezr/UniEat---iOS/milestone/5
 [i83]: https://github.com/k-alvarezr/UniEat---iOS/issues/83
 [i84]: https://github.com/k-alvarezr/UniEat---iOS/issues/84
 [i85]: https://github.com/k-alvarezr/UniEat---iOS/issues/85
@@ -524,3 +579,25 @@ TODO (link)
 [i90]: https://github.com/k-alvarezr/UniEat---iOS/issues/90
 [pr91]: https://github.com/k-alvarezr/UniEat---iOS/pull/91
 [pr92]: https://github.com/k-alvarezr/UniEat---iOS/pull/92
+[pr94]: https://github.com/k-alvarezr/UniEat---iOS/pull/94
+[pr97]: https://github.com/k-alvarezr/UniEat---iOS/pull/97
+[pr98]: https://github.com/k-alvarezr/UniEat---iOS/pull/98
+[pr98-files]: https://github.com/k-alvarezr/UniEat---iOS/pull/98/files
+[pr99]: https://github.com/k-alvarezr/UniEat---iOS/pull/99
+[pr101]: https://github.com/k-alvarezr/UniEat---iOS/pull/101
+[i95]: https://github.com/k-alvarezr/UniEat---iOS/issues/95
+[i96]: https://github.com/k-alvarezr/UniEat---iOS/issues/96
+[i100]: https://github.com/k-alvarezr/UniEat---iOS/issues/100
+[ci99]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/46052247202
+[ci101]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/46056864036
+[ios-base]: https://github.com/k-alvarezr/UniEat---iOS/commit/79a3a25
+[back-base]: https://github.com/EstebanRojas01/UniEat---iOS-Back/commit/00ba2e3
+[back-pr24]: https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/24
+[back-bq16]: https://github.com/EstebanRojas01/UniEat---iOS-Back/commit/809d1fb
+[api-contract]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/00ba2e3/docs/api-v1.md
+[dashboard-code]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/00ba2e3/dashboard/index.html
+[report-history-code]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Features/ReportHistory
+[timing-code]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Features/PublicationTiming
+[ios-storage]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Storage
+[ios-tests]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatAppTests
+[report-cache-code]: https://github.com/k-alvarezr/UniEat---iOS/blob/79a3a25/UniEatApp/Cache/ReportedRestaurantMemoryCache.swift
