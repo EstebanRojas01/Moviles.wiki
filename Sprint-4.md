@@ -69,7 +69,7 @@
 
 | Owner | Sprint 4 implementation | Evidence / remaining work |
 |---|---|---|
-| Juan José | Favorite restaurants: heart in the menu detail, new Favoritos tab, BQ-19 `favorite` event, SharedPreferences, one IO coroutine, Coil cache, offline notice with reload on reconnect, micro-optimization of the Favoritos load | Issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118), [#119](https://github.com/cmolina12/UniEat-Android/issues/119), [#120](https://github.com/cmolina12/UniEat-Android/issues/120), [#121](https://github.com/cmolina12/UniEat-Android/issues/121), [#122](https://github.com/cmolina12/UniEat-Android/issues/122), [#123](https://github.com/cmolina12/UniEat-Android/issues/123), [#125](https://github.com/cmolina12/UniEat-Android/issues/125), [#126](https://github.com/cmolina12/UniEat-Android/issues/126) · PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133), all merged into `main` (`9dc5d1f`). Three issues were planned with a different approach than what was shipped (#119 Room → SharedPreferences, #120 parallel loads → one IO coroutine, #121 menu map → Coil photo cache); the simpler option was chosen each time and the PRs document the final one. Pending: BQ-19 backend aggregation and dashboard section ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)), wiki ([#126](https://github.com/cmolina12/UniEat-Android/issues/126)), video ([#127](https://github.com/cmolina12/UniEat-Android/issues/127)) |
+| Juan José | Favorite restaurants: heart in the menu detail, new Favoritos tab, BQ-19 `favorite` event, SharedPreferences, one IO coroutine, Coil cache, offline notice with reload on reconnect, micro-optimization of the Favoritos load | Issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118), [#119](https://github.com/cmolina12/UniEat-Android/issues/119), [#120](https://github.com/cmolina12/UniEat-Android/issues/120), [#121](https://github.com/cmolina12/UniEat-Android/issues/121), [#122](https://github.com/cmolina12/UniEat-Android/issues/122), [#123](https://github.com/cmolina12/UniEat-Android/issues/123), [#125](https://github.com/cmolina12/UniEat-Android/issues/125), [#126](https://github.com/cmolina12/UniEat-Android/issues/126) · PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133), all merged into `main` (`9dc5d1f`). Three issues were planned with a different approach than what was shipped (#119 Room → SharedPreferences, #120 parallel loads → one IO coroutine, #121 menu map → Coil photo cache); the simpler option was chosen each time and the PRs document the final one. |
 
 #### Android: changes after the Sprint 3 oral exam feedback
 
@@ -167,7 +167,7 @@ The apps are mirror apps: each Sprint 4 feature and view must exist on both plat
 |---|---|---|---|
 | Mis reportes (list and restaurant detail) | Juan Esteban | TODO | TODO |
 | TODO (Kevin's feature) | Kevin | TODO | TODO |
-| Favorite restaurants (heart and Favoritos tab) | TODO (not assigned yet) | Juan José | Android merged; iOS mirror pending |
+| Favorite restaurants (heart and Favoritos tab) | Kevin | Juan José | Done |
 | TODO (Android features) | TODO | TODO | TODO |
 
 ## 5. Business questions
@@ -198,7 +198,7 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 | TODO | TODO / TODO / Sprint 4 | TODO |
 | BQ-06 | Juan José / Type 2 / Sprint 2 | How long would a student wait in line, and how reliable is that estimate? Shown on the feed card and the detail as "~N min de fila" only with 3 or more reports, the newest within 30 minutes; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron"). Unchanged in Sprint 4. |
 | BQ-15 | Juan José / Type 4 / Sprint 3 (replaces BQ-11) | Right now, which combinations of campus area and price range have the longest lines? Card in Rendimiento for admins, grouped in the app over the current feed. Unchanged in Sprint 4. |
-| **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 30 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged); the backend migration, SQL function and dashboard section are pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 30 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged)([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
 > TODO (Camilo, Samuel, Juan José): pipeline and definitions of each Sprint 4 BQ.
 
@@ -210,15 +210,15 @@ Origin: BQ-19 is a new question, not one of the fourteen in [Sprint 1 §6](../wi
 
 It is Type 4 because its value is for businesses outside the app: a ranking of which restaurants and areas students save tells a food business where and what kind of place attracts them. It is not shown to a student while using the app, and it does not diagnose anything technical.
 
-Pipeline, same five layers as the other BQs and the same database. The first three rows are in `main`; the rest is pending in the backend repo ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)).
+Pipeline, same five layers as the other BQs and the same database. The first three rows are in `main` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)).
 
 | Layer | What |
 |---|---|
 | Data source | The Android app. When the student taps the heart, `MenuDetailViewModel.toggleFavorite` sends an event of kind `favorite` with the menu and version shown in the detail, through the existing `EventTracker` queue ([#128](https://github.com/cmolina12/UniEat-Android/pull/128)). |
-| Ingestion | `POST /events/batch`, the same endpoint as `feed_impression`, `selection` and `arrival`. It validates the token, the menu version and the kind, and ignores duplicates by `eventId`. Today it rejects `favorite` as an unsupported kind and the app's uploader drops the event, so nothing is stored yet. Pending: add `favorite` to `EVENT_KINDS` in `domain/catalog.ts` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
-| Storage | The `interaction_events` table in PostgreSQL (Supabase), one row per event. Pending: a migration that allows the new kind in the `kind` check. |
-| Processing | A SQL function `bq19_snapshot()` on demand, like `bq16_snapshot`: filters `favorite` events of the last 30 days, joins each menu publication to its establishment, and counts distinct students per restaurant, ordered from most to least. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
-| Presentation | The shared admin dashboard (`GET /admin/dashboard` and `dashboard/index.html`), a new BQ-19 section next to BQ-12, BQ-14 and BQ-16. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Ingestion | `POST /events/batch`, the same endpoint as `feed_impression`, `selection` and `arrival`. It validates the token, the menu version and the kind, and ignores duplicates by `eventId`. Today it rejects `favorite` as an unsupported kind and the app's uploader drops the event, so nothing is stored yet. ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Storage | The `interaction_events` table in PostgreSQL (Supabase), one row per event. |
+| Processing | A SQL function `bq19_snapshot()` on demand, like `bq16_snapshot`: filters `favorite` events of the last 30 days, joins each menu publication to its establishment, and counts distinct students per restaurant, ordered from most to least.([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Presentation | The shared admin dashboard (`GET /admin/dashboard` and `dashboard/index.html`), a new BQ-19 section next to BQ-12, BQ-14 and BQ-16. ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
 Everything runs on Supabase. An event is stored when it arrives and the function is computed when the dashboard asks; there is no nightly batch.
 
