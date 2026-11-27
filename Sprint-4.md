@@ -198,13 +198,13 @@ TODO: question · why Type 3 · relation to BQ-07 · data · pipeline (diagram) 
 | TODO | TODO / TODO / Sprint 4 | TODO |
 | BQ-06 | Juan José / Type 2 / Sprint 2 | How long would a student wait in line, and how reliable is that estimate? Shown on the feed card and the detail as "~N min de fila" only with 3 or more reports, the newest within 30 minutes; since Sprint 3 the minutes come from the measured wait ("Sí, llegué" to "Ya me atendieron"). Unchanged in Sprint 4. |
 | BQ-15 | Juan José / Type 4 / Sprint 3 (replaces BQ-11) | Right now, which combinations of campus area and price range have the longest lines? Card in Rendimiento for admins, grouped in the app over the current feed. Unchanged in Sprint 4. |
-| **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 7 or 28 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged); the backend migration, SQL function and dashboard section are pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| **BQ-19** | **Juan José / Type 4 / Sprint 4** | Over the last 30 days, which restaurants did most students save as favorite, and in which campus area are they? Type 4 because the answer is an aggregate report for food businesses outside the app (which places and areas attract students), like BQ-11, BQ-12 and BQ-15. Different from BQ-06 (Sprint 2) and BQ-15 (Sprint 3). Status: the Android app queues and uploads the `favorite` event ([#128](https://github.com/cmolina12/UniEat-Android/pull/128), merged); the backend migration, SQL function and dashboard section are pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
 > TODO (Camilo, Samuel, Juan José): pipeline and definitions of each Sprint 4 BQ.
 
 #### BQ-19 pipeline and definitions (Juan José)
 
-Question: in the last 7 or 28 days, which restaurants were saved as favorite by the most students, and in which area are they?
+Question: in the last 30 days, which restaurants were saved as favorite by the most students, and in which area are they?
 
 Origin: BQ-19 is a new question, not one of the fourteen in [Sprint 1 §6](../wiki/Sprint-1#6-business-questions). Juan José's Sprint 1 questions were BQ-09 (Type 3, a pilot comparing a structured and a free-text publication form) and BQ-11 (Type 4, replaced by BQ-15 in Sprint 3 because dishes have no category). BQ-09 needs two form variants and a pilot with restaurant owners, which could not run in this sprint, so the question was built on the new favorites feature instead. With BQ-12 and BQ-15 the project now has three Type 4 questions.
 
@@ -217,12 +217,12 @@ Pipeline, same five layers as the other BQs and the same database. The first thr
 | Data source | The Android app. When the student taps the heart, `MenuDetailViewModel.toggleFavorite` sends an event of kind `favorite` with the menu and version shown in the detail, through the existing `EventTracker` queue ([#128](https://github.com/cmolina12/UniEat-Android/pull/128)). |
 | Ingestion | `POST /events/batch`, the same endpoint as `feed_impression`, `selection` and `arrival`. It validates the token, the menu version and the kind, and ignores duplicates by `eventId`. Today it rejects `favorite` as an unsupported kind and the app's uploader drops the event, so nothing is stored yet. Pending: add `favorite` to `EVENT_KINDS` in `domain/catalog.ts` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 | Storage | The `interaction_events` table in PostgreSQL (Supabase), one row per event. Pending: a migration that allows the new kind in the `kind` check. |
-| Processing | A SQL function `bq19_snapshot(p_days)` on demand, like `bq16_snapshot`: filters `favorite` events of the last 7 or 28 days, joins the menu version to its establishment and area, and counts distinct students per restaurant, ordered from most to least. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
+| Processing | A SQL function `bq19_snapshot()` on demand, like `bq16_snapshot`: filters `favorite` events of the last 30 days, joins each menu publication to its establishment, and counts distinct students per restaurant, ordered from most to least. The period is fixed in the function and does not follow the dashboard's 7/28-day selector. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 | Presentation | The shared admin dashboard (`GET /admin/dashboard` and `dashboard/index.html`), a new BQ-19 section next to BQ-12, BQ-14 and BQ-16. Pending ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)). |
 
 Everything runs on Supabase. An event is stored when it arrives and the function is computed when the dashboard asks; there is no nightly batch.
 
-Definitions: a favorite counts once per student and restaurant, so tapping the heart twice does not inflate the count; removing a favorite is not sent, so the question reads "saved at least once in the period". A restaurant needs at least 5 distinct students to show in the ranking, borrowing the `minimumSampleSize` of 5 that BQ-16 applies to report counts.
+Definitions: a favorite counts once per student and restaurant, so tapping the heart twice does not inflate the count; removing a favorite is not sent, so the question reads "saved at least once in the last 30 days". Every restaurant with at least one save is listed with its number of students, so a small sample is visible as small numbers instead of an empty section.
 
 ## 6. Multithreading strategies
 
