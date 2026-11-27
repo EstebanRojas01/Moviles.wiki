@@ -343,7 +343,15 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
+
+#### Samuel
+
+| Data | Store | Lifetime / isolation | Why |
+|---|---|---|---|
+| Saved menus: one row per menu (id, restaurant, title, area, lowest price, valid-until, saved-at) | Room table `bookmarked_menus` in `unieat.db`; database version 2 → 3 with `MIGRATION_2_3` (`data/saved/BookmarkedMenu.kt`, `data/local/UniEatDatabase.kt`) | Survives closing the app. Cleared on sign-out in `AppContainer`, so one account's menus never show for the next one. Bounded to 50, and a menu that ended more than 24 h ago is removed when the list opens. | A list that is added to, removed from, ordered by date and observed as a `Flow`: one statement each, and the screen follows it with no refresh code. The migration keeps pending reports and pilot visits on phones that already had version 2. |
+| Crash records and session visits | App-private JSON files `analytics/crash-telemetry.json` and `analytics/session-visits.json` (`data/telemetry/CrashTelemetry.kt`) | Eight days; records are marked as uploaded, not deleted, until they age out. No message or stack trace. | The crash handler needs a synchronous write that finishes before the process dies, which Room with coroutines does not guarantee. The data is small and append-mostly. |
+| Carried from Sprints 2 and 3: BQ-01 load records, pilot visits (Room), pilot consent (DataStore), Supabase session (DataStore) | See `docs/sprint3-samuel.md` | | |
 
 #### Juan José
 
@@ -370,7 +378,16 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
+
+#### Samuel
+
+| Cache | Structure and parameters | Decision | Measurement |
+|---|---|---|---|
+| In-memory copy of the BQ-01 load records | `List<FeedLoadRecord>?` in `FeedLoadTelemetry`, filled on the first read and replaced after each successful write; every access holds the same `Mutex` | Before, every operation (append, render, upload check, mark as sent) read and decoded the whole JSON file and wrote it back. Now the file is decoded once per process. The list is replaced, never mutated, and the cache is updated only after the write succeeds, so a failed write never leaves memory ahead of the disk. | §10 |
+| Saved feed lookup for the offline detail | `FileFeedCache.findMenu`: files sorted newest first, files whose text does not contain the menu id are skipped, and the search stops at the first match | A saved menu opened without signal is found in the newest saved feed that has it; the older ones are not decoded. | §10 |
+| Saved menus as a local copy | Room table `bookmarked_menus` (§7) | Not a cache with eviction: it is what the student chose to keep. Its limits (50 rows, 24 h after the menu ended) bound its size. | n/a |
+| Carried from Sprint 3: 24 h limit of the saved feed, two feed cache policies | `FeedCachePolicy.kt` | See `docs/sprint3-samuel.md` | |
 
 #### Juan José
 
@@ -394,7 +411,18 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
+
+#### Samuel
+
+| View | Online | Offline | Recovery |
+|---|---|---|---|
+| Menús guardados (list) | The saved menus are listed from the phone. | The same list, with the notice "Sin conexión · tu lista está en el teléfono". Nothing is requested, so there is nothing to wait for. | The notice disappears by itself when the signal returns (`ConnectivityMonitor.online`). |
+| "Guardar este menú" in the detail | Saves the menu locally and queues the `menu_save` event. | Works the same: the menu is written to Room and the event waits in the disk-backed event queue. | `EventFlushWorker` uploads the queue when there is a connection; the server ignores repeated `eventId`. |
+| Opening a saved menu | The detail loads from the server and replaces the saved copy. | The detail uses the last saved copy of the feed and says when it was saved. If no saved feed has it, the detail says there is no connection instead of showing an empty screen. | Reloads with the signal. |
+| A crash, with or without signal | n/a | The record is written to disk before the process ends. | `CrashUploadWorker` runs only with network, retries with a 30 s exponential backoff, and the server ignores repeated ids. |
+| BQ-02 card in Rendimiento (admin) | Requested with the dashboard. | If the server cannot be reached or the endpoint is not deployed, the card shows this device's crashes and says "Solo este dispositivo". | Shows all devices when the summary answers. |
+| Login, feed, detail, BQ-01 and BQ-13 cards, cache pilot | As documented in `docs/sprint3-samuel.md` | | |
 
 #### Juan José
 
@@ -429,7 +457,18 @@ Definitions:
 
 ### Android
 
-> TODO (Camilo, Samuel, Juan José).
+> TODO (Camilo).
+
+#### Samuel
+
+| | Description |
+|---|---|
+| Problem | Two paths decoded more JSON than needed. (1) `FeedLoadTelemetry` read and decoded the whole BQ-01 file, and rewrote it, on every operation: opening "Hoy" appends a record, marks the render, checks what is pending and marks what was sent. (2) `FileFeedCache.findMenu`, used when a menu detail opens without signal, decoded every saved feed file until it found the menu, whether it was the newest or not. |
+| Profiling tool and scenario | Android Studio Profiler, CPU (Find CPU hotspots), on a physical device TODO, same device and conditions before and after, five runs each, median. Scenario A: open "Hoy" 20 times. Scenario B: open a saved menu without signal with 10 saved feeds on disk. Measured: time and number of calls in `readFile` / `decodeFromString`. |
+| Before | TODO (`main`: calls and CPU time for scenario A; time for scenario B; screenshot `antes-*.png`) |
+| Change | `FeedLoadTelemetry.kt` and `FileFeedCache.kt`. `private var cache: List<FeedLoadRecord>? = null` · `private fun readUnsafe() = cache ?: readFile().also { cache = it }` · in `writeUnsafe`, after `file.writeText(...)`: `cache = records`. In `findMenu`: `dir.listFiles().orEmpty().sortedByDescending { it.lastModified() }.firstNotNullOfOrNull { file -> ... if (!text.contains(id)) null else decode ... }`. |
+| After | TODO (`feat/samuel-sprint4`: same measurements; screenshot `despues-*.png`) |
+| Conclusion | TODO (fill in with the measured change). Why it is safe: only `FeedLoadTelemetry` writes that file and every access holds the same `Mutex`; the cache is replaced after a successful write, never mutated. Tests: `FileFeedCacheTest` (the newest copy wins; files without the menu are skipped). |
 
 #### Juan José
 
@@ -447,6 +486,10 @@ Definitions:
 | Check | Result | Evidence |
 |---|---|---|
 | TODO | TODO | TODO |
+| Samuel: unit tests of Menús guardados and BQ-02 | Done: `./gradlew :app:testDebugUnitTest` on `feat/samuel-sprint4`, BUILD SUCCESSFUL, 0 failures | `SavedMenusTest` (8), `CrashTelemetryTest` (9), `FileFeedCacheTest` |
+| Samuel: Menús guardados work without signal (Android) | Done | §9 |
+| Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
+| Samuel: a real crash appears in the BQ-02 card (Android) | Done | §5 |
 | Android unit tests on the final `main` (`9dc5d1f`) | 307 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) |
 | Favorites survive closing the app (Android) | Saved Subway Uniandes, force-stopped the app, reopened: still listed with today's menu; `shared_prefs/favorites.xml` contains the entry | §7, `favoritos-lista.png` |
 | Favoritos offline and reconnect (Android) | Wi-Fi and data off: list shown with the offline notice; back on: list reloaded by itself with photo and menu | §9 screenshots |
@@ -455,14 +498,12 @@ Definitions:
 ## 12. Collaboration and repository practices
 
 > TODO (team): evidence for the co-evaluation multipliers (repository management and collaboration practices).
-
 | Practice | iOS / shared backend | Android |
 |---|---|---|
-| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · TODO (Camilo, Samuel) |
+| Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · TODO | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · TODO (Camilo) |
 | Kanban board | [Public iOS Kanban][kanban] | [Android Kanban](https://github.com/users/cmolina12/projects/4) |
-| Pull requests, review and squash merge | TODO | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · TODO (Camilo, Samuel) |
-| Commits by each teammate | TODO | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · TODO (Camilo, Samuel) |
-
+| Pull requests, review and squash merge | TODO | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · TODO (Camilo) |
+| Commits by each teammate | TODO | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · TODO (Camilo) |
 ## 13. Ethics video
 
 TODO (link)
