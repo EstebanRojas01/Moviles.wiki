@@ -617,7 +617,8 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 | After | Network Inspector: 1 traffic spike for the same 5 openings. The request list stays empty because the inspector was attached after the app had created its HTTP client, so it only shows the traffic graph. `dumpsys netstats`, five runs: 5 721 B, 5 728 B, 6 184 B, 6 153 B and 5 705 B received. Screenshot below, right. |
 | Conclusion | Same screen and data with 4 of 5 requests removed, about 80 % less traffic for the scenario (29 KB to 5.7–6.2 KB), and the tab opens from the state in memory instead of showing a spinner. A failed or offline result never causes a skip, because the check only applies when `error == null`, so the reconnect reload of §9 keeps working. The cost is that a menu published in the last minute can take up to 60 s to show in Favoritos. |
 
-<img src="URL-antes-profiler" width="420" alt="Network Inspector before: five feed requests"> <img src="URL-despues-profiler" width="420" alt="Network Inspector after: one traffic spike">
+
+<img src="https://github.com/user-attachments/assets/97be1bd4-06f8-42f8-a33b-9706cc5e59fb" width="420" alt="Network Inspector before: five feed requests"> <img src="https://github.com/user-attachments/assets/993def3c-c644-4ab7-8b9f-f2b01051d3d4" width="420" alt="Network Inspector after: one traffic spike">
 
 ## 11. Verification and evidence register
 
