@@ -195,11 +195,15 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 - `GET /me/reports/places` returns restaurant summaries and `GET /me/reports/places/:id` returns the detail for a restaurant. Both use the authenticated account's latest 100 reports. `POST /reports` accepts students.
 - [Views and view models][report-history-code] · [API contract][api-contract] · [Physical captures](#11-verification-and-evidence-register).
 
+<img src="assets/sprint4-ios/mis-reportes/01-lista-con-red.png" width="230" alt="Mis reportes list with filters"> <img src="assets/sprint4-ios/mis-reportes/02-filtro-en-revision.png" width="230" alt="Mis reportes filtered by En revisión"> <img src="assets/sprint4-ios/mis-reportes/03-detalle-restaurante.png" width="230" alt="Reports of one restaurant">
+
 ### Kevin: Cuándo publicar
 
 - Restaurant route · **Mis métricas → Cuándo publicar**. Approved establishments, 28-day publication windows, exposure sample, opening rate and dated offline copy.
 - Admin benchmark by area in the shared dashboard. The in-app answer covers the signed-in owner's approved establishments.
 - [View and model][timing-code] · [iOS #97][pr97] · [Backend #24][back-pr24].
+
+<img src="assets/sprint4-ios/cuando-publicar/01-con-red.png" width="230" alt="Cuándo publicar online">
 
 ### Camilo: Mis reportes
 
@@ -262,13 +266,13 @@ The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions).
 - `community_reports` → `bq16_snapshot` → `/admin/dashboard` → BQ-16 in the shared dashboard.
 - 7 or 28 days. Discrepancies for sold-out dishes, price or location, grouped by status and who resolved them. Minimum sample of five. Wait reports are tracked separately.
 - Review priorities include report categories and the distribution of community and administrative resolutions.
-- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code] · connected dashboard capture pending.
+- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code].
 
 ### BQ-14 pipeline and definitions
 
 - Feed impressions and detail openings → `bq14_snapshot` → `/restaurant/publication-timing` and `/admin/dashboard` → Cuándo publicar in iOS and area benchmark in the shared dashboard.
 - Latest 28 days, Bogotá time. Initial publication versions with an observable first hour define the cohort. The opening rate uses unique opening session-publication pairs among eligible exposed pairs. Each window needs five distinct exposed sessions.
-- [API contract][api-contract] · [Dashboard source][dashboard-code] · [Mis Carnes demonstration data][back-base] · view and connected dashboard captures pending.
+- [API contract][api-contract] · [Dashboard source][dashboard-code] · [Mis Carnes demonstration data][back-base].
 
 ### Android: question, author, type and rationale
 
@@ -495,11 +499,15 @@ Definitions:
 | Restaurant report detail | Memory/local copy followed by authenticated remote response | Open cached report history | Reload when connectivity returns. |
 | Por enviar | Send pending reports through the report facade | Save to the account's outbox and keep visible in the list | Retry eligible reports and remove acknowledged items. |
 
+<img src="assets/sprint4-ios/mis-reportes/04-sin-red-por-enviar.png" width="230" alt="Offline list with Por enviar"> <img src="assets/sprint4-ios/mis-reportes/05-detalle-sin-red.png" width="230" alt="Offline restaurant detail"> <img src="assets/sprint4-ios/mis-reportes/06-reconexion-reporte-enviado.png" width="230" alt="After reconnecting the pending report was sent">
+
 ### iOS: Kevin
 
 | View | Online | Offline | Recovery |
 |---|---|---|---|
 | Cuándo publicar | Load timings for approved establishments | View the dated snapshot, or show that an initial fetch is needed | Refresh timing, update the copy and apply permission changes. |
+
+<img src="assets/sprint4-ios/cuando-publicar/02-sin-red-copia.png" width="230" alt="Cuándo publicar offline copy">
 
 [Existing iOS offline behavior by view](../wiki/Sprint-3#5-eventual-connectivity-by-feature) · [Current offline tests][ios-tests].
 
@@ -622,8 +630,8 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 | iOS physical XCTest · iPhone 16 Pro, iOS 27.2.1 | Juan reported 81/81 on `695f580` and 83/83 on the `eedc6f7` measurement branch | [iOS #97][pr97] · [iOS #98][pr98] · original profiler captures in §10 |
 | iOS integrated base and shared backend | iOS snapshot `79a3a25`, backend snapshot `00ba2e3` | [iOS CI][ios-ci] · [Backend CI][back-ci] · [Contract][api-contract] |
 | Menús guardados and FoodArtwork | Both independent drafts passed syntax checks, simulator builds and automatic tests. Device profiling pending. | [#99 CI][ci99] · [#101 CI][ci101] · [Guardados issue][i96] · [FoodArtwork issue][i100] |
-| Mis reportes and BQ-16 | Feature and pipeline integrated. Physical captures of list, filters, detail, Por enviar, reconnection and the dashboard pending. | [#94][pr94] · [BQ-16 backend][back-bq16] |
-| Cuándo publicar and BQ-14 | Feature and pipeline integrated. Physical route and dashboard captures pending. Demo fixture is documented separately. | [#95][i95] · [iOS #97][pr97] · [Backend #24][back-pr24] · [Demo][back-base] |
+| Mis reportes and BQ-16 | Done on iPhone 16 Pro (iOS 27.2.1) with `demo.e@unieat.app`: list, filter, detail, offline list with Por enviar, offline detail, and the pending report sent after reconnecting. | §4 and §9 captures · [#94][pr94] · [BQ-16 backend][back-bq16] |
+| Cuándo publicar and BQ-14 | Done on iPhone 16 Pro (iOS 27.2.1) with `carnes@uniandes.edu.co`: online timings and the dated copy offline. Demo fixture is documented separately. | §4 and §9 captures · [#95][i95] · [iOS #97][pr97] · [Backend #24][back-pr24] · [Demo][back-base] |
 | Samuel: unit tests of Menús guardados and BQ-02 | Done: `./gradlew :app:testDebugUnitTest` on `feat/samuel-sprint4`, BUILD SUCCESSFUL, 0 failures | `SavedMenusTest` (8), `CrashTelemetryTest` (9), `FileFeedCacheTest` |
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
