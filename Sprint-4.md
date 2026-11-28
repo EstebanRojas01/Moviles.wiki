@@ -1,15 +1,15 @@
 # Sprint 4: App Implementation and Definition
 
-> TODO (team): short introduction, written by the team.
+UniEat helps students near Universidad de los Andes compare the menus available right now and decide where to eat with little time and weak signal. This page is the Sprint 4 deliverable: one new feature, view and business question per teammate, each feature with its threading, storage, caching and connectivity strategies, one micro-optimization per teammate measured with a profiling tool, and the value proposition compared with what was built. [Sprint 3](../wiki/Sprint-3) remains the record of the previous sprint.
 
-**Implementation snapshot: TODO date.** TODO: iOS `main` commit, backend `main` commit, test results on a physical device.
+**Implementation snapshot: 27 November 2026.** Android `main` at `1cf5569`: 358 JVM unit tests pass (`./gradlew testDebugUnitTest`). Backend `main` at `025c8c4` with passing CI (BQ-17). iOS `main` commit and physical-device results: TODO (iOS).
 
 | Component | Repository / navigation | Scope of this page |
 |---|---|---|
 | iOS | [SwiftUI app][ios-repo] · [CI][ios-ci] | Mis reportes, Cuándo publicar, BQ-14 and BQ-16 evidence, profiling (§4–11) |
-| Shared backend | [Supabase service][back-repo] · [CI][back-ci] | TODO |
-| Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | TODO |
-| Coordination | [Public iOS Kanban][kanban] · [iOS Sprint 4 milestone][ios-milestone] · [Android Kanban](https://github.com/users/cmolina12/projects/4) · [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) | TODO |
+| Shared backend | [Supabase service][back-repo] · [CI][back-ci] | Auth, one PostgreSQL database, `api-v1` and the shared HTML dashboard with BQ-03, 04, 05, 08, 10, 12, 14, 16 and 17 |
+| Android | [Kotlin app](https://github.com/cmolina12/UniEat-Android) | Mis reportes, Menús guardados, Favoritos and Cuándo publicar; BQ-02, BQ-17 and BQ-19; strategies and profiling (§4–11) |
+| Coordination | [Public iOS Kanban][kanban] · [iOS Sprint 4 milestone][ios-milestone] · [Android Kanban](https://github.com/users/cmolina12/projects/4) · [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) | Issues, owners, reviews and merge history (§12) |
 ### At a glance: Sprint 4 by author
 
 | Author | New feature | New view | New BQ | Concurrency | Local storage | Caching | Connectivity |
@@ -106,6 +106,7 @@ Stated in [Sprint 1 §1.5](../wiki/Sprint-1#15-value-proposition) and [MS7 §1](
 | Decide with weak or no signal | Saved feed copy with a 24 h limit, queued reports and events, offline notices, reload on reconnect | BQ-13, BQ-01 | Cache pilot visits, feed-load records |
 | Restaurants see the effect of publishing | Publish tab, Rendimiento with metrics scoped to the restaurant | BQ-04, BQ-05 | Impressions, detail openings, reported arrivals |
 | Aggregated demand for outside businesses | Admin dashboard and Rendimiento cards with area and restaurant rankings | BQ-12, BQ-15, BQ-19 (Type 4) | Aggregates from the events above |
+| Know what happened to a report | Mis reportes on iOS and Android: each report with its status and who resolved it, also without signal | BQ-16, BQ-17 | Report status and resolution, opens of Mis reportes |
 | A team that can find and fix failures | Feed-load telemetry and crash telemetry with admin cards | BQ-01, BQ-02 | Load records, crash records with screen, action, device, Android and app version |
 
 ### Revenue model and data
@@ -117,6 +118,7 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 - The wait estimate is no longer only a count of reports: since Sprint 3 it is measured from the student's arrival to being served.
 - Saving a menu (iOS Sprint 2, Android Sprint 4) and saving a restaurant (Sprint 4) are not in the Sprint 1 statement. They came from the same need, deciding with little time, and they are the first signal of what students want to come back to.
 - Offline behaviour became a feature of its own: what is shown without signal is dated, limited to 24 h and labelled, and what the student does offline is sent later.
+- Reporting became a two-way loop: Mis reportes shows each student what happened to their reports, and BQ-17 checks whether that keeps them reporting. Without reports the menus go stale, so this protects the "only valid information" promise.
 - Technical telemetry (BQ-01, BQ-02) was added for the team. It does not change what the student sees; it tells us where the app is slow or stops.
 - Advanced paid analytics stay a hypothesis; the Type 4 questions are the closest implemented evidence.
 
@@ -626,10 +628,16 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
 | Samuel: a real crash appears in the BQ-02 card (Android) | Done | §5 |
-| Android unit tests on the final `main` (`9dc5d1f`) | 307 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133) |
+| Android unit tests on the final `main` (`1cf5569`) | 358 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133), [#134](https://github.com/cmolina12/UniEat-Android/pull/134), [#146](https://github.com/cmolina12/UniEat-Android/pull/146) to [#153](https://github.com/cmolina12/UniEat-Android/pull/153), [#117](https://github.com/cmolina12/UniEat-Android/pull/117) |
 | Favorites survive closing the app (Android) | Saved Subway Uniandes, force-stopped the app, reopened: still listed with today's menu; `shared_prefs/favorites.xml` contains the entry | §7, `favoritos-lista.png` |
 | Favoritos offline and reconnect (Android) | Wi-Fi and data off: list shown with the offline notice; back on: list reloaded by itself with photo and menu | §9 screenshots |
 | Favoritos network traffic before and after the micro-optimization (Android) | 29 KB → 5.7–6.2 KB for 5 openings, three runs each | §10 |
+| Camilo: Mis reportes against the shared backend (Android) | Done: student account on an Android 15 emulator; the list, filters and place detail match the account's reports, including "No encontré el local" | §4 screenshots, [#147](https://github.com/cmolina12/UniEat-Android/pull/147) |
+| Camilo: database 3 → 4 keeps the existing data (Android) | Done: installed over the version 3 build; `unieat.db` opened as version 4 with every old table intact and the two new tables filled | §7, [#148](https://github.com/cmolina12/UniEat-Android/pull/148) |
+| Camilo: Mis reportes without signal and on reconnect (Android) | Done: Wi-Fi and data off, app closed: list from Room with its time; a place never opened showed its own message; Wi-Fi on: it loaded by itself | §9, [#149](https://github.com/cmolina12/UniEat-Android/pull/149) |
+| Camilo: BQ-17 aggregation | Done: pgTAP test of `bq17_snapshot` (groups, repeat share, 7 vs 28 days, validation, privileges) and dashboard tests pass in the backend CI | [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
+| Camilo: event queue micro-optimization | Done: Perfetto traces before and after, three runs each | §10, [#153](https://github.com/cmolina12/UniEat-Android/pull/153) |
+| Kevin's Cuándo publicar on Android | Done: demo restaurant account; the 8 establishments with their slots; without signal the dated copy | [#117](https://github.com/cmolina12/UniEat-Android/pull/117) |
 
 ## 12. Collaboration and repository practices
 
