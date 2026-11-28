@@ -568,9 +568,22 @@ Checked on an Android emulator with Wi-Fi and data off: the list opened from Roo
 |---|---|
 | Setup | Juan Esteban measured both changes on **27 November 2026** using an **iPhone 16 Pro**, **iOS 27.2.1** and a **Release** build. Instruments SwiftUI, View Body Updates, one 50-second recording per build. The route scrolled Hoy and Menús guardados from top to bottom and back. The baseline was [`79a3a25`][ios-base]. The second build applied both diffs together. |
 | Change | Deferred row creation in `SavedMenusView` via `LazyVStack` ([PR #99 diff][pr99-files]) and reused the parsed photo URL within each `FoodArtwork` view update ([PR #101 diff][pr101-files]). |
-| `SavedMenusView`, View Body Updates | Before · 160 updates and 4.11 ms total. After · 128 updates and 3.16 ms total. This run recorded 20% fewer updates and 23% less time in this view. |
-| `FoodArtwork`, View Body Updates | Before · 48 updates and 1.20 ms total. After · 41 updates and 1.32 ms total. No detectable performance gain in this comparison. |
-| Interpretation | The single manual recording per build shows a preliminary reduction for Guardados. Repeat recordings with each diff isolated would establish its contribution and the run-to-run variation. The values are accumulated time in each SwiftUI view body during the route. |
+| `SavedMenusView`, View Body Updates | [Before · 160 updates and 4.11 ms total](assets/sprint4-ios/profiling/kevin-01-antes-savedmenus.png). [After · 128 updates and 3.16 ms total](assets/sprint4-ios/profiling/kevin-02-despues-savedmenus.png). This run recorded 20% fewer updates and 23% less time in this view. |
+| `FoodArtwork`, View Body Updates | [Before · 48 updates and 1.20 ms total](assets/sprint4-ios/profiling/kevin-03-antes-foodartwork.png). [After · 41 updates and 1.32 ms total](assets/sprint4-ios/profiling/kevin-04-despues-foodartwork.png). No detectable performance gain in this comparison. |
+| Interpretation | The single manual recording per build shows a preliminary reduction for Guardados. Repeat recordings with each diff isolated would establish its contribution and the run-to-run variation. The values are accumulated time in each SwiftUI view body during the route. Instruments lists `SavedMenusView` in two rows (`libswiftCore.dylib` and `UniEat`); the totals add both, 157 + 3 before and 125 + 3 after. |
+
+<details>
+<summary>Before and after · SwiftUI View Body Updates captures</summary>
+
+**`SavedMenusView`**, before and after.
+
+<img src="assets/sprint4-ios/profiling/kevin-01-antes-savedmenus.png" width="430" alt="SavedMenusView before, 157 plus 3 updates"> <img src="assets/sprint4-ios/profiling/kevin-02-despues-savedmenus.png" width="430" alt="SavedMenusView after, 125 plus 3 updates">
+
+**`FoodArtwork`**, before and after.
+
+<img src="assets/sprint4-ios/profiling/kevin-03-antes-foodartwork.png" width="430" alt="FoodArtwork before, 48 updates, 1.20 ms"> <img src="assets/sprint4-ios/profiling/kevin-04-despues-foodartwork.png" width="430" alt="FoodArtwork after, 41 updates, 1.32 ms">
+
+</details>
 
 [Juan's device profiling record][ios-profile-record] includes the method, raw table values and comparison views. The original Instruments recordings are held by Juan. The two PRs were reviewed, squash-merged and passed [CI on iOS main][ci-ios-final].
 
