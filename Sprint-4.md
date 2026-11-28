@@ -652,7 +652,7 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 
 ## 13. Ethics video
 
-TODO (link)
+[link](https://drive.google.com/file/d/1ER-P331etPkoZdJkegsp6LolaIOWc-qz/view?usp=sharing)
 
 [ios-repo]: https://github.com/k-alvarezr/UniEat---iOS
 [ios-ci]: https://github.com/k-alvarezr/UniEat---iOS/actions
