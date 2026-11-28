@@ -229,7 +229,7 @@ Why it makes sense: students eat at the same two or three places, and today the 
 
 Files: `data/local/Favorites.kt` (storage), `ui/favorites/FavoritesViewModel.kt` and `FavoritesScreen.kt` (tab), the heart in `ui/detail/MenuDetailScreen.kt` and `MenuDetailViewModel.toggleFavorite`, and the `FAVORITE` kind in `data/analytics/EventTracker.kt`. PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) (feature and event), [#129](https://github.com/cmolina12/UniEat-Android/pull/129) (storage), [#130](https://github.com/cmolina12/UniEat-Android/pull/130) (coroutine), [#131](https://github.com/cmolina12/UniEat-Android/pull/131) (cache), [#132](https://github.com/cmolina12/UniEat-Android/pull/132) (connectivity), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) (micro-optimization). Unit tests: 307 passing. Tested on a Samsung Galaxy A32 (Android 13).
 
-<img src="assets/sprint4-android/favoritos-corazon.png" width="210" alt="Heart in the menu detail"> <img src="assets/sprint4-android/favoritos-lista.png" width="210" alt="Favoritos tab with today's menus">
+<img src="https://github.com/user-attachments/assets/31026f2d-bb68-4602-8041-3885b54d4371" width="210" alt="Heart in the menu detail"> <img src="[assets/sprint4-android/favoritos-lista.png](https://github.com/user-attachments/assets/34ec476c-fc57-477b-805f-1ab188c1e43a)" width="210" alt="Favoritos tab with today's menus">
 
 ## 5. Business questions
 
