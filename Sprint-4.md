@@ -2,7 +2,7 @@
 
 UniEat helps students near Universidad de los Andes compare the menus available right now and decide where to eat with little time and weak signal. This page is the Sprint 4 deliverable: one new feature, view and business question per teammate, each feature with its threading, storage, caching and connectivity strategies, one micro-optimization per teammate measured with a profiling tool, and the value proposition compared with what was built. [Sprint 3](../wiki/Sprint-3) remains the record of the previous sprint.
 
-**Implementation snapshot: 27 November 2026.** Android `main` at `1cf5569`: 358 JVM unit tests pass (`./gradlew testDebugUnitTest`). Backend `main` at `025c8c4` with passing CI (BQ-17). iOS `main` at [`62ebcbc`][ios-final] with [passing CI][ci-ios-final]. Juan recorded 83/83 XCTest on iPhone with the same two profiling changes that are now merged (§11).
+**Implementation snapshot: 27 November 2026.** Android `main` at `ade53dc`: 358 JVM unit tests pass (`./gradlew testDebugUnitTest`). Backend `main` at `025c8c4` with passing CI (BQ-17). iOS `main` at [`62ebcbc`][ios-final] with [passing CI][ci-ios-final]. Juan recorded 83/83 XCTest on iPhone with the same two profiling changes that are now merged (§11).
 
 | Component | Repository / navigation | Scope of this page |
 |---|---|---|
@@ -633,7 +633,7 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
 | Samuel: a real crash appears in the BQ-02 card (Android) | Done | §5 |
-| Android unit tests on the final `main` (`1cf5569`) | 358 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133), [#134](https://github.com/cmolina12/UniEat-Android/pull/134), [#146](https://github.com/cmolina12/UniEat-Android/pull/146) to [#153](https://github.com/cmolina12/UniEat-Android/pull/153), [#117](https://github.com/cmolina12/UniEat-Android/pull/117) |
+| Android unit tests on the final `main` (`ade53dc`) | 358 tests, 0 failures (`./gradlew testDebugUnitTest`, run locally; the Android repo has no CI) | PRs [#128](https://github.com/cmolina12/UniEat-Android/pull/128) to [#133](https://github.com/cmolina12/UniEat-Android/pull/133), [#134](https://github.com/cmolina12/UniEat-Android/pull/134), [#146](https://github.com/cmolina12/UniEat-Android/pull/146) to [#153](https://github.com/cmolina12/UniEat-Android/pull/153), [#117](https://github.com/cmolina12/UniEat-Android/pull/117) |
 | Favorites survive closing the app (Android) | Saved Subway Uniandes, force-stopped the app, reopened: still listed with today's menu; `shared_prefs/favorites.xml` contains the entry | §7, `favoritos-lista.png` |
 | Favoritos offline and reconnect (Android) | Wi-Fi and data off: list shown with the offline notice; back on: list reloaded by itself with photo and menu | §9 screenshots |
 | Favoritos network traffic before and after the micro-optimization (Android) | 29 KB → 5.7–6.2 KB for 5 openings, three runs each | §10 |
