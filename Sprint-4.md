@@ -531,7 +531,9 @@ Checked on an Android emulator with Wi-Fi and data off: the list opened from Roo
 | Favoritos tab ([#132](https://github.com/cmolina12/UniEat-Android/pull/132)) | The saved restaurants are listed with today's menu from `GET /feed`. | The list still shows, because the favorites live in SharedPreferences, with the notice "Sin conexión. Tus favoritos están guardados en el teléfono. Los menús de hoy aparecen cuando vuelva la señal." Each card says "No sabemos si publicó menú hoy" instead of pretending there is no menu. | `FavoritesViewModel` collects the app's `ConnectivityMonitor.online` flow; when the signal comes back and the list is showing an error, it calls `load()` by itself and the menus and photos appear without any tap. The screen also calls `load()` each time it comes to the front, subject to the 60 s skip of §10. |
 | Heart in the menu detail | Saves the favorite and queues the `favorite` event. | Works the same: the favorite is written locally, and the event waits in the existing disk-backed event queue. | The queue is uploaded by the existing `EventFlushWorker` when there is a connection. Until the backend accepts the kind `favorite` ([#124](https://github.com/cmolina12/UniEat-Android/issues/124)), the server answers with a validation error and the uploader drops the event, so BQ-19 starts counting only once that change is deployed. |
 
-<img src="assets/sprint4-android/favoritos-sin-conexion.png" width="210" alt="Favoritos offline"> <img src="assets/sprint4-android/favoritos-reconexion.png" width="210" alt="Favoritos after the signal came back">
+
+
+<img src="https://github.com/user-attachments/assets/5517b449-7aba-4c09-8c6f-cf06a6901d46" width="210" alt="Favoritos offline"> <img src="https://github.com/user-attachments/assets/b624be00-c7cf-449d-b10a-c96181dcbc8c" width="210" alt="Favoritos after the signal came back">
 
 ## 10. Micro-optimizations measured with profiling
 
