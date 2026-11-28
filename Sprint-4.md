@@ -2,7 +2,7 @@
 
 UniEat helps students near Universidad de los Andes compare the menus available right now and decide where to eat with little time and weak signal. This page is the Sprint 4 deliverable: one new feature, view and business question per teammate, each feature with its threading, storage, caching and connectivity strategies, one micro-optimization per teammate measured with a profiling tool, and the value proposition compared with what was built. [Sprint 3](../wiki/Sprint-3) remains the record of the previous sprint.
 
-**Implementation snapshot: 27 November 2026.** Android `main` at `1cf5569`: 358 JVM unit tests pass (`./gradlew testDebugUnitTest`). Backend `main` at `025c8c4` with passing CI (BQ-17). iOS `main` commit and physical-device results: TODO (iOS).
+**Implementation snapshot: 27 November 2026.** Android `main` at `1cf5569`: 358 JVM unit tests pass (`./gradlew testDebugUnitTest`). Backend `main` at `025c8c4` with passing CI (BQ-17). iOS `main` at [`62ebcbc`][ios-final] with [passing CI][ci-ios-final]. Juan recorded 83/83 XCTest on iPhone with the same two profiling changes that are now merged (§11).
 
 | Component | Repository / navigation | Scope of this page |
 |---|---|---|
@@ -43,13 +43,13 @@ UniEat helps students near Universidad de los Andes compare the menus available 
 
 ### iOS: ownership and current status
 
-**iOS evidence register · 27 November 2026.** [iOS `79a3a25`][ios-base] · [Shared backend `00ba2e3`][back-base] · [Device tests and remaining captures](#11-verification-and-evidence-register).
+**iOS evidence register · 27 November 2026.** [iOS `62ebcbc`][ios-final] · [Shared backend `025c8c4`][back-final] · [Device tests and captures](#11-verification-and-evidence-register).
 
 | Owner | Sprint 4 implementation | Evidence / remaining work |
 |---|---|---|
 | Juan Esteban | Mis reportes, BQ-16 and date/JSON profiling | Issues [#83][i83], [#84][i84], [#85][i85], [#86][i86], [#87][i87], [#88][i88], [#89][i89], [#90][i90] · iOS [#91][pr91], [#92][pr92], [#94][pr94], [#98][pr98] · [BQ-16 backend][back-bq16] |
 | Kevin | Cuándo publicar and BQ-14 | iOS [#95][i95] · [#97][pr97] · backend [#24][back-pr24] |
-| iOS profiling | Menús guardados and FoodArtwork on separate branches | [#96][i96] / [#99][pr99] · [#100][i100] / [#101][pr101] · physical profiling pending |
+| Kevin · iOS profiling | Menús guardados and FoodArtwork merged after iPhone testing | [#99][pr99] / [#96][i96] · [#101][pr101] / [#100][i100] · [Juan's device record][ios-profile-record] |
 
 ### iOS: integrated changes and feedback corrections
 
@@ -60,6 +60,8 @@ UniEat helps students near Universidad de los Andes compare the menus available 
 | [#94][pr94] | Bounded prefetch, LRU, queued reports and reconnection |
 | [#97][pr97] | Publication timing view and dated local copy |
 | [#98][pr98] | Reused date formatters and off-main JSON decoding |
+| [#99][pr99] · [`522c5ec`][merge99] | Deferred saved-menu rows with `LazyVStack` |
+| [#101][pr101] · [`62ebcbc`][ios-final] | Reused the parsed image URL inside `FoodArtwork.body` |
 | [Backend #24][back-pr24] · [BQ-16 backend][back-bq16] | Admin dashboard questions and the restaurant timing endpoint |
 
 ### iOS: changes after the Sprint 3 oral exam feedback
@@ -197,6 +199,8 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 
 <img src="assets/sprint4-ios/mis-reportes/01-lista-con-red.png" width="230" alt="Mis reportes list with filters"> <img src="assets/sprint4-ios/mis-reportes/02-filtro-en-revision.png" width="230" alt="Mis reportes filtered by En revisión"> <img src="assets/sprint4-ios/mis-reportes/03-detalle-restaurante.png" width="230" alt="Reports of one restaurant">
 
+Juan Esteban's iPhone captures show 16 reports across four restaurants, the En revisión filter and the Hornitos City U report history.
+
 ### Kevin: Cuándo publicar
 
 - Restaurant route · **Mis métricas → Cuándo publicar**. Approved establishments, 28-day publication windows, exposure sample, opening rate and dated offline copy.
@@ -204,6 +208,8 @@ The model in [Sprint 1 §1.6](../wiki/Sprint-1#16-business-and-revenue-model) ke
 - [View and model][timing-code] · [iOS #97][pr97] · [Backend #24][back-pr24].
 
 <img src="assets/sprint4-ios/cuando-publicar/01-con-red.png" width="230" alt="Cuándo publicar online">
+
+In the Mis Carnes demo, the 10:00–12:00 window shows a 71% opening rate and 24 exposures. The 00:00–08:00 and 16:00–24:00 windows show insufficient sample.
 
 ### Camilo: Mis reportes
 
@@ -266,13 +272,13 @@ The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions).
 - `community_reports` → `bq16_snapshot` → `/admin/dashboard` → BQ-16 in the shared dashboard.
 - 7 or 28 days. Discrepancies for sold-out dishes, price or location, grouped by status and who resolved them. Minimum sample of five. Wait reports are tracked separately.
 - Review priorities include report categories and the distribution of community and administrative resolutions.
-- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code].
+- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code] · [Dashboard setup][dashboard-setup]. The admin dashboard capture is pending.
 
 ### BQ-14 pipeline and definitions
 
 - Feed impressions and detail openings → `bq14_snapshot` → `/restaurant/publication-timing` and `/admin/dashboard` → Cuándo publicar in iOS and area benchmark in the shared dashboard.
 - Latest 28 days, Bogotá time. Initial publication versions with an observable first hour define the cohort. The opening rate uses unique opening session-publication pairs among eligible exposed pairs. Each window needs five distinct exposed sessions.
-- [API contract][api-contract] · [Dashboard source][dashboard-code] · [Mis Carnes demonstration data][back-base].
+- [API contract][api-contract] · [Owner view on iPhone](assets/sprint4-ios/cuando-publicar/01-con-red.png) · [Mis Carnes demonstration data][back-base] · [Dashboard source][dashboard-code]. The admin dashboard capture is pending.
 
 ### Android: question, author, type and rationale
 
@@ -501,6 +507,8 @@ Definitions:
 
 <img src="assets/sprint4-ios/mis-reportes/04-sin-red-por-enviar.png" width="230" alt="Offline list with Por enviar"> <img src="assets/sprint4-ios/mis-reportes/05-detalle-sin-red.png" width="230" alt="Offline restaurant detail"> <img src="assets/sprint4-ios/mis-reportes/06-reconexion-reporte-enviado.png" width="230" alt="After reconnecting the pending report was sent">
 
+The local list and restaurant detail stayed accessible in airplane mode. After reconnecting, Por enviar cleared and the total increased from 16 to 17.
+
 ### iOS: Kevin
 
 | View | Online | Offline | Recovery |
@@ -508,6 +516,8 @@ Definitions:
 | Cuándo publicar | Load timings for approved establishments | View the dated snapshot, or show that an initial fetch is needed | Refresh timing, update the copy and apply permission changes. |
 
 <img src="assets/sprint4-ios/cuando-publicar/02-sin-red-copia.png" width="230" alt="Cuándo publicar offline copy">
+
+The offline Mis Carnes copy shows its date and retains the publication windows from the online view. The [automated regression][timing-offline-test] also covers refreshing on reconnect and clearing the copy if access is revoked.
 
 [Existing iOS offline behavior by view](../wiki/Sprint-3#5-eventual-connectivity-by-feature) · [Current offline tests][ios-tests].
 
@@ -578,10 +588,16 @@ Checked on an Android emulator with Wi-Fi and data off: the list opened from Roo
 
 ### iOS: Kevin
 
-| Candidate | Base and candidate builds | Instrument and scenario | Status |
+Juan Esteban measured both changes on **27 November 2026**, using an **iPhone 16 Pro**, **iOS 27.2.1** and a **Release** build. The comparison used one 50-second recording per build in Instruments with the SwiftUI template and View Body Updates. The route scrolled Hoy and Menús guardados from top to bottom and back. The baseline was [`79a3a25`][ios-base]. The second build applied the two PR diffs together.
+
+| View and change | Before · View Body Updates | After both diffs · View Body Updates | Observation |
 |---|---|---|---|
-| Menús guardados · deferred rows using `LazyVStack` | `79a3a25` → `368a7bf` · [#99][pr99] | Time Profiler, Main Thread Weight. Five openings of the same saved list, then functional scroll and offline checks. | [Simulator CI passed][ci99] · before/after on iPhone pending in [#96][i96]. |
-| FoodArtwork · reuse the parsed HTTPS photo URL within a view update | `79a3a25` → `b9bb954` · [#101][pr101] | Instruments SwiftUI, View Body Updates. Five recordings of the same Hoy and menu detail route with warmed image cache. | [Simulator CI passed][ci101] · before/after on iPhone pending in [#100][i100]. |
+| `SavedMenusView` · defer row creation via `LazyVStack` · [PR #99 diff][pr99-files] | 160 updates · 4.11 ms total | 128 updates · 3.16 ms total | This run recorded 20% fewer updates and 23% less time in this view. |
+| `FoodArtwork` · reuse the parsed photo URL within a view update · [PR #101 diff][pr101-files] | 48 updates · 1.20 ms total | 41 updates · 1.32 ms total | No detectable performance gain in this comparison. |
+
+The single manual recording per build shows a preliminary reduction for Guardados. Repeat recordings with each diff isolated would establish its contribution and the run-to-run variation. The values are accumulated time in each SwiftUI view body during the route.
+
+[Juan's device profiling record][ios-profile-record] includes the method, raw table values and comparison views. The original Instruments recordings are held by Juan. The two PRs were reviewed, squash-merged and passed [CI on iOS main][ci-ios-final].
 
 ### Android
 
@@ -627,11 +643,12 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 
 | Check | Result | Evidence |
 |---|---|---|
-| iOS physical XCTest · iPhone 16 Pro, iOS 27.2.1 | Juan reported 81/81 on `695f580` and 83/83 on the `eedc6f7` measurement branch | [iOS #97][pr97] · [iOS #98][pr98] · original profiler captures in §10 |
-| iOS integrated base and shared backend | iOS snapshot `79a3a25`, backend snapshot `00ba2e3` | [iOS CI][ios-ci] · [Backend CI][back-ci] · [Contract][api-contract] |
-| Menús guardados and FoodArtwork | Both independent drafts passed syntax checks, simulator builds and automatic tests. Device profiling pending. | [#99 CI][ci99] · [#101 CI][ci101] · [Guardados issue][i96] · [FoodArtwork issue][i100] |
-| Mis reportes and BQ-16 | Done on iPhone 16 Pro (iOS 27.2.1) with `demo.e@unieat.app`: list, filter, detail, offline list with Por enviar, offline detail, and the pending report sent after reconnecting. | §4 and §9 captures · [#94][pr94] · [BQ-16 backend][back-bq16] |
-| Cuándo publicar and BQ-14 | Done on iPhone 16 Pro (iOS 27.2.1) with `carnes@uniandes.edu.co`: online timings and the dated copy offline. Demo fixture is documented separately. | §4 and §9 captures · [#95][i95] · [iOS #97][pr97] · [Backend #24][back-pr24] · [Demo][back-base] |
+| iOS physical XCTest · iPhone 16 Pro, iOS 27.2.1 | Juan reported 81/81 on `695f580`, 83/83 on the `eedc6f7` measurement branch, and 83/83 with both #99 and #101 applied to `79a3a25`. | [iOS #97][pr97] · [iOS #98][pr98] · [#99 approval][review99] · [#101 approval][review101] · [Device record][ios-profile-record] |
+| Final commits and CI | iOS `main` [`62ebcbc`][ios-final] contains the two tested patches. Shared backend `main` at [`025c8c4`][back-final]. | [Final iOS CI][ci-ios-final] · [Final backend CI][ci-back-final] · [Contract][api-contract] |
+| Menús guardados and FoodArtwork | The physical device comparison recorded lower overall view body time for Guardados and no detectable gain for FoodArtwork. Both PRs passed simulator CI. | [§10 comparison](#10-micro-optimizations-measured-with-profiling) · [#99 CI][ci99] · [#101 CI][ci101] |
+| Mis reportes | Six iPhone captures show the list, filter, detail, offline list with Por enviar, offline detail and the pending report sent after reconnecting. | [§4](#4-new-views-and-features-per-teammate) · [§9](#9-eventual-connectivity-by-feature) · [#94][pr94] |
+| Cuándo publicar | Two iPhone captures show online timings and the dated copy offline for the Mis Carnes demo. | [§4](#4-new-views-and-features-per-teammate) · [§9](#9-eventual-connectivity-by-feature) · [iOS #97][pr97] · [Backend #24][back-pr24] |
+| BQ-14 and BQ-16 admin dashboard | Source and backend evidence linked. Live admin captures pending. | [§5](#5-business-questions) · [Dashboard setup][dashboard-setup] |
 | Samuel: unit tests of Menús guardados and BQ-02 | Done: `./gradlew :app:testDebugUnitTest` on `feat/samuel-sprint4`, BUILD SUCCESSFUL, 0 failures | `SavedMenusTest` (8), `CrashTelemetryTest` (9), `FileFeedCacheTest` |
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
@@ -654,7 +671,7 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 |---|---|---|
 | Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · Juan Esteban [#83][i83]–[#90][i90] · Kevin [#95][i95], [#96][i96], [#100][i100] | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · Camilo: issues [#135](https://github.com/cmolina12/UniEat-Android/issues/135) to [#145](https://github.com/cmolina12/UniEat-Android/issues/145), one per deliverable |
 | Kanban board | [Public iOS Kanban][kanban] | [Android Kanban](https://github.com/users/cmolina12/projects/4) |
-| Pull requests, review and squash merge | Merged [#91][pr91], [#92][pr92], [#94][pr94], [#97][pr97], [#98][pr98] and [backend #24][back-pr24] · Juan Esteban's review on [#97][pr97] · [#99][pr99] and [#101][pr101] for device profiling | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · Camilo: one branch and one PR per deliverable, squash-merged, [#146](https://github.com/cmolina12/UniEat-Android/pull/146), [#147](https://github.com/cmolina12/UniEat-Android/pull/147), [#148](https://github.com/cmolina12/UniEat-Android/pull/148), [#149](https://github.com/cmolina12/UniEat-Android/pull/149), [#150](https://github.com/cmolina12/UniEat-Android/pull/150), [#151](https://github.com/cmolina12/UniEat-Android/pull/151), [#152](https://github.com/cmolina12/UniEat-Android/pull/152), [#153](https://github.com/cmolina12/UniEat-Android/pull/153) and [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
+| Pull requests, review and squash merge | Merged [#91][pr91], [#92][pr92], [#94][pr94], [#97][pr97], [#98][pr98] and [backend #24][back-pr24] · Juan Esteban approved [#97][pr97], [#99][pr99] and [#101][pr101]. The latter two were squash-merged as [522c5ec][merge99] and [62ebcbc][ios-final]. | Juan José: one branch and one PR per strategy, [#128](https://github.com/cmolina12/UniEat-Android/pull/128), [#129](https://github.com/cmolina12/UniEat-Android/pull/129), [#130](https://github.com/cmolina12/UniEat-Android/pull/130), [#131](https://github.com/cmolina12/UniEat-Android/pull/131), [#132](https://github.com/cmolina12/UniEat-Android/pull/132), [#133](https://github.com/cmolina12/UniEat-Android/pull/133) · Samuel: [#N](https://github.com/cmolina12/UniEat-Android/pull/N) (`feat/samuel-sprint4`) · Camilo: one branch and one PR per deliverable, squash-merged, [#146](https://github.com/cmolina12/UniEat-Android/pull/146), [#147](https://github.com/cmolina12/UniEat-Android/pull/147), [#148](https://github.com/cmolina12/UniEat-Android/pull/148), [#149](https://github.com/cmolina12/UniEat-Android/pull/149), [#150](https://github.com/cmolina12/UniEat-Android/pull/150), [#151](https://github.com/cmolina12/UniEat-Android/pull/151), [#152](https://github.com/cmolina12/UniEat-Android/pull/152), [#153](https://github.com/cmolina12/UniEat-Android/pull/153) and [backend #26](https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/26) |
 | Commits by each teammate | [Juan Esteban](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=EstebanRojas01) · [Kevin](https://github.com/k-alvarezr/UniEat---iOS/commits/main?author=k-alvarezr) | Juan José: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=juanjomurillo12) · Samuel: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=srozen-ai) · Camilo: [commits](https://github.com/cmolina12/UniEat-Android/commits/main?author=cmolina12) |
 
 ## 13. Ethics video
@@ -689,13 +706,25 @@ TODO (link)
 [ci99]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/46052247202
 [ci101]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/46056864036
 [ios-base]: https://github.com/k-alvarezr/UniEat---iOS/commit/79a3a25
+[ios-final]: https://github.com/k-alvarezr/UniEat---iOS/commit/62ebcbcb8a36c7faeef1a6647aac3086eb4e8d2d
+[ci-ios-final]: https://github.com/k-alvarezr/UniEat---iOS/actions/runs/46089978835
+[merge99]: https://github.com/k-alvarezr/UniEat---iOS/commit/522c5ec3826ad73c602cd58f824a7d3c7eddec65
+[pr99-files]: https://github.com/k-alvarezr/UniEat---iOS/pull/99/files
+[pr101-files]: https://github.com/k-alvarezr/UniEat---iOS/pull/101/files
+[review99]: https://github.com/k-alvarezr/UniEat---iOS/pull/99#pullrequestreview-6094743180
+[review101]: https://github.com/k-alvarezr/UniEat---iOS/pull/101#pullrequestreview-6094744579
+[ios-profile-record]: ../wiki/Sprint-4-iOS-Profiling-Result
 [back-base]: https://github.com/EstebanRojas01/UniEat---iOS-Back/commit/00ba2e3
+[back-final]: https://github.com/EstebanRojas01/UniEat---iOS-Back/commit/025c8c406b00aaa27fba5febf707360931fc35cd
+[ci-back-final]: https://github.com/EstebanRojas01/UniEat---iOS-Back/actions/runs/46080098111
 [back-pr24]: https://github.com/EstebanRojas01/UniEat---iOS-Back/pull/24
 [back-bq16]: https://github.com/EstebanRojas01/UniEat---iOS-Back/commit/809d1fb
 [api-contract]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/00ba2e3/docs/api-v1.md
 [dashboard-code]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/00ba2e3/dashboard/index.html
+[dashboard-setup]: https://github.com/EstebanRojas01/UniEat---iOS-Back/blob/025c8c4/dashboard/README.md
 [report-history-code]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Features/ReportHistory
 [timing-code]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Features/PublicationTiming
 [ios-storage]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatApp/Storage
 [ios-tests]: https://github.com/k-alvarezr/UniEat---iOS/tree/79a3a25/UniEatAppTests
+[timing-offline-test]: https://github.com/k-alvarezr/UniEat---iOS/blob/62ebcbc/UniEatAppTests/OfflineScreenTests.swift#L133-L171
 [report-cache-code]: https://github.com/k-alvarezr/UniEat---iOS/blob/79a3a25/UniEatApp/Cache/ReportedRestaurantMemoryCache.swift
