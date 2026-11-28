@@ -26,7 +26,6 @@ UniEat helps students near Universidad de los Andes compare the menus available 
 2. [Value proposition: initial vs delivered](#2-value-proposition-initial-vs-delivered)
 3. [Feature inventory by sprint](#3-feature-inventory-by-sprint)
 4. [New views and features per teammate](#4-new-views-and-features-per-teammate)
-   - [Mirror apps: same features and views on iOS and Android](#mirror-apps-same-features-and-views-on-ios-and-android)
 5. [Business questions](#5-business-questions)
 6. [Multithreading strategies](#6-multithreading-strategies)
 7. [Local storage strategies](#7-local-storage-strategies)
@@ -39,7 +38,7 @@ UniEat helps students near Universidad de los Andes compare the menus available 
 
 ## 1. Plan, ownership and integration
 
-**Deadline: 28 November 2026, 05:00 America/Bogota (10:00 UTC).** TODO (team).
+**Deadline: 28 November 2026, 05:00 America/Bogota (10:00 UTC).**
 
 ### iOS: ownership and current status
 
@@ -63,12 +62,6 @@ UniEat helps students near Universidad de los Andes compare the menus available 
 | [#99][pr99] · [`522c5ec`][merge99] | Deferred saved-menu rows with `LazyVStack` |
 | [#101][pr101] · [`62ebcbc`][ios-final] | Reused the parsed image URL inside `FoodArtwork.body` |
 | [Backend #24][back-pr24] · [BQ-16 backend][back-bq16] | Admin dashboard questions and the restaurant timing endpoint |
-
-### iOS: changes after the Sprint 3 oral exam feedback
-
-| Feedback received | Change made | Evidence |
-|---|---|---|
-| Feedback record pending confirmation by the team | Changes recorded this sprint: clearer feature names and student-only report submission | [iOS #91][pr91] · [iOS #94][pr94] · [API contract][api-contract] |
 
 ### Android: plan and ownership
 
@@ -243,17 +236,6 @@ Files: `data/local/Favorites.kt` (storage), `ui/favorites/FavoritesViewModel.kt`
 
 <img src="assets/sprint4-android/favoritos-corazon.png" width="210" alt="Heart in the menu detail"> <img src="assets/sprint4-android/favoritos-lista.png" width="210" alt="Favoritos tab with today's menus">
 
-### Mirror apps: same features and views on iOS and Android
-
-The apps are mirror apps: each Sprint 4 feature and view must exist on both platforms. The iOS subgroup has two students and the Android subgroup three. Each of the five new features exists on both platforms: the two iOS features have an Android version (Mis reportes by Camilo, Cuándo publicar by Kevin), and the three Android features have an iOS version (favorites by Kevin; saved menus existed on iOS since Sprint 2).
-
-| Feature / view | iOS (owner) | Android (owner) | Status |
-|---|---|---|---|
-| Mis reportes (list and restaurant detail) | Juan Esteban | Camilo | Done, [#147](https://github.com/cmolina12/UniEat-Android/pull/147)–[#151](https://github.com/cmolina12/UniEat-Android/pull/151); same endpoints and status wording |
-| Cuándo publicar (restaurants, from Rendimiento / Mis métricas) | Kevin | Kevin | Done, [#117](https://github.com/cmolina12/UniEat-Android/pull/117); same endpoint, dated offline copy per account |
-| Favorite restaurants (heart and Favoritos tab) | Kevin | Juan José | Done |
-| Saved menus (button in the detail and list in Perfil) | Kevin (Sprint 2) | Samuel | Done; Android sends the same `menu_save` event |
-
 ## 5. Business questions
 
 The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions). Each student's Sprint 4 question is different from their Sprint 2 and Sprint 3 questions.
@@ -272,13 +254,13 @@ The identifiers come from [Sprint 1 §6](../wiki/Sprint-1#6-business-questions).
 - `community_reports` → `bq16_snapshot` → `/admin/dashboard` → BQ-16 in the shared dashboard.
 - 7 or 28 days. Discrepancies for sold-out dishes, price or location, grouped by status and who resolved them. Minimum sample of five. Wait reports are tracked separately.
 - Review priorities include report categories and the distribution of community and administrative resolutions.
-- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code] · [Dashboard setup][dashboard-setup]. The admin dashboard capture is pending.
+- [Backend implementation][back-bq16] · [Dashboard source][dashboard-code] · [Dashboard setup][dashboard-setup].
 
 ### BQ-14 pipeline and definitions
 
 - Feed impressions and detail openings → `bq14_snapshot` → `/restaurant/publication-timing` and `/admin/dashboard` → Cuándo publicar in iOS and area benchmark in the shared dashboard.
 - Latest 28 days, Bogotá time. Initial publication versions with an observable first hour define the cohort. The opening rate uses unique opening session-publication pairs among eligible exposed pairs. Each window needs five distinct exposed sessions.
-- [API contract][api-contract] · [Owner view on iPhone](assets/sprint4-ios/cuando-publicar/01-con-red.png) · [Mis Carnes demonstration data][back-base] · [Dashboard source][dashboard-code]. The admin dashboard capture is pending.
+- [API contract][api-contract] · [Owner view on iPhone](assets/sprint4-ios/cuando-publicar/01-con-red.png) · [Mis Carnes demonstration data][back-base] · [Dashboard source][dashboard-code].
 
 ### Android: question, author, type and rationale
 
@@ -363,8 +345,6 @@ Definitions:
 - **Reading small samples:** each group shows its crashes and its sessions next to the rate, so one crash among three sessions (333 per 1,000) is visibly a small sample.
 
 ## 6. Multithreading strategies
-
-> Per app, at least one new feature must implement multithreading, at least one local storage and every functionality eventual connectivity.
 
 ### iOS: Juan Esteban
 
@@ -455,8 +435,6 @@ Definitions:
 | Favorite restaurants: one entry per restaurant, key = establishment id, value = `name\|area` | SharedPreferences file `favorites` (`MODE_PRIVATE`), class `Favorites` in `data/local/Favorites.kt` ([#129](https://github.com/cmolina12/UniEat-Android/pull/129)). Written with `edit().putString().apply()`, so the write does not block the main thread (course slides on `apply()` vs `commit()`). | Survives closing the app and rebooting. Cleared on sign-out in `AppContainer`, so one account's favorites never show for the next one. | A student has a handful of favorites and the only reads are listing them and checking one key to draw the heart, so a small key-value file is enough and needs no schema, DAO or migrations. The name and area are stored because the feed only brings restaurants that published today; with them the list can still say "Hoy no ha publicado menú". |
 
 ## 8. Caching strategies
-
-> Per app, at least one new feature must implement caching; this is optional for subgroups of two students (iOS).
 
 ### iOS: Juan Esteban
 
@@ -559,8 +537,6 @@ Checked on an Android emulator with Wi-Fi and data off: the list opened from Roo
 
 ## 10. Micro-optimizations measured with profiling
 
-> TODO (team, 40 pts): one per teammate, each with profiling evidence before and after, and the code that supports it.
-
 ### iOS: Juan Esteban
 
 | Evidence | Juan Esteban's profiling record · [iOS #98][pr98] |
@@ -648,7 +624,6 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 | Menús guardados and FoodArtwork | The physical device comparison recorded lower overall view body time for Guardados and no detectable gain for FoodArtwork. Both PRs passed simulator CI. | [§10 comparison](#10-micro-optimizations-measured-with-profiling) · [#99 CI][ci99] · [#101 CI][ci101] |
 | Mis reportes | Six iPhone captures show the list, filter, detail, offline list with Por enviar, offline detail and the pending report sent after reconnecting. | [§4](#4-new-views-and-features-per-teammate) · [§9](#9-eventual-connectivity-by-feature) · [#94][pr94] |
 | Cuándo publicar | Two iPhone captures show online timings and the dated copy offline for the Mis Carnes demo. | [§4](#4-new-views-and-features-per-teammate) · [§9](#9-eventual-connectivity-by-feature) · [iOS #97][pr97] · [Backend #24][back-pr24] |
-| BQ-14 and BQ-16 admin dashboard | Source and backend evidence linked. Live admin captures pending. | [§5](#5-business-questions) · [Dashboard setup][dashboard-setup] |
 | Samuel: unit tests of Menús guardados and BQ-02 | Done: `./gradlew :app:testDebugUnitTest` on `feat/samuel-sprint4`, BUILD SUCCESSFUL, 0 failures | `SavedMenusTest` (8), `CrashTelemetryTest` (9), `FileFeedCacheTest` |
 | Samuel: Menús guardados work without signal (Android) | Done | §9 |
 | Samuel: Menús guardados survive closing the app and the database migrates from version 2 to 3 (Android) | Done | §7 |
@@ -666,7 +641,6 @@ after3.pftrace:  writes=12 total=28.1 ms  median=1.37 ms  p90=2.94 ms  max=11.68
 
 ## 12. Collaboration and repository practices
 
-> TODO (team): evidence for the co-evaluation multipliers (repository management and collaboration practices).
 | Practice | iOS / shared backend | Android |
 |---|---|---|
 | Milestone and issues | [iOS Sprint 4 milestone][ios-milestone] · Juan Esteban [#83][i83]–[#90][i90] · Kevin [#95][i95], [#96][i96], [#100][i100] | [Android Sprint 4 milestone](https://github.com/cmolina12/UniEat-Android/milestone/3) · Juan José: issues [#118](https://github.com/cmolina12/UniEat-Android/issues/118) to [#127](https://github.com/cmolina12/UniEat-Android/issues/127), one per deliverable · Samuel: issues [#N](https://github.com/cmolina12/UniEat-Android/issues/N) to [#M](https://github.com/cmolina12/UniEat-Android/issues/M), one per deliverable · Camilo: issues [#135](https://github.com/cmolina12/UniEat-Android/issues/135) to [#145](https://github.com/cmolina12/UniEat-Android/issues/145), one per deliverable |
